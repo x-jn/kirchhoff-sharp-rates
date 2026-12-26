@@ -34,6 +34,7 @@ sources:
   - title: Optimal blow-up rates and spectral regularity for the classical Kirchhoff string
     authors: [Jianuo Xu]
     type: paper
+    id: "https://hexagonmath.org/2612.08138v1"
     location: paper/rates.tex and paper/rates.pdf in this revision
     relationship: formalizes
     license: CC-BY-4.0

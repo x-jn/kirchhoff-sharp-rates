@@ -17,7 +17,7 @@ incremental build.
 | `lake build +Challenge:olean` | Successful, with 31 intentional placeholder warnings |
 | `lake build +Kirchhoff.Sharp.Core:olean` | Realization from the certified connections and all its dependencies built |
 | `lake build` | Successful, 8,576 Lake jobs including dependencies and reused results |
-| `python3 scripts/check.py` | 1,045 reachable project proof modules. All 162 axiom checks passed |
+| `python3 scripts/check.py` | 1,045 reachable project proof modules. All 188 axiom checks passed |
 
 The default build target is `Solution`. It includes the proof modules
 in the [theorem map](THEOREMS.md). The entry point for arbitrary power
@@ -32,6 +32,31 @@ axioms and native decision calls in the proof modules. The separate
 statement module imports Mathlib. It contains one placeholder for each
 comparison target. The transitive `#print axioms` reports for the proved
 results used only members of `{propext, Classical.choice, Quot.sound}`.
+
+An additional Lean inventory collected the axiom dependencies of all
+31,500 declarations in the 1,045 project modules, including 23,652
+theorems. It found no project axiom, no inaccessible declaration and no
+dependency outside the same three permitted axioms.
+
+## Comparing the exports
+
+On the [first public revision](https://github.com/x-jn/kirchhoff-sharp-rates/tree/5d4821c39f0c2daaadfecf8fc1a7a0fe173f30a3),
+Lake Comparator 0.1.0 accepted all 31 configured statements. The
+statement and axiom checks succeeded, as did the default Lean kernel
+replay. This comparison used separate `leanexport` outputs from the
+already built modules. The Solution export included the 162 roots in
+the original theorem map. The comparison still targeted the 31 statements
+in `comparator.json`. The local run used no Linux sandbox.
+The bundled `con-ron` checker also accepted the two exports in
+verified comparison mode with one worker.
+
+This revision changes one Lean documentation comment and leaves all
+declarations and the comparison configuration unchanged. We also compared
+the elaborated types, definition bodies where applicable and direct
+project references of 145 selected declarations in the statement and
+proof environments. All 145 fingerprints agreed. The expanded map lists
+188 results for the separate axiom check. An axiom report is distinct
+from a kernel replay or a comparison against an independent statement.
 
 ## Reading the results
 
@@ -57,8 +82,14 @@ Three pdfLaTeX passes with shell escape disabled produced a 67-page
 PDF. A separate extraction of the manuscript-only archive and three
 more passes produced a byte-identical PDF with the same TeX Live 2026
 installation. The archive has 15 TeX sources. The reproduction script
-is [scripts/package.py](scripts/package.py). SHA-256 digests of the
-checked files follow.
+is [scripts/package.py](scripts/package.py).
+
+All 15 files in the [Hexagon version 1 source](https://hexagonmath.org/src/2612.08138v1)
+matched their counterparts in `paper/` byte for byte. Hexagon packages
+the files in its own ZIP. The [online PDF](https://hexagonmath.org/pdf/2612.08138v1)
+has the same 67 pages. Text extracted by `pdftotext -layout` agrees
+page by page after ignoring whitespace and the added Hexagon identifier
+on the first page. SHA-256 digests of the local files follow.
 
 | File | SHA-256 |
 | --- | --- |

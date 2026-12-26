@@ -2,7 +2,7 @@
 
 Jianuo Xu
 
-[Paper](paper/rates.pdf) · [TeX](paper/rates.tex) · [Theorem map](THEOREMS.md) · [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Verification](VERIFICATION.md)
+[Hexagon 2612.08138v1](https://hexagonmath.org/2612.08138v1) · [Paper](paper/rates.pdf) · [TeX](paper/rates.tex) · [Theorem map](THEOREMS.md) · [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Verification](VERIFICATION.md)
 
 For the real unforced string on $(0,\pi)$ with zero boundary values we study
 
@@ -61,9 +61,13 @@ are
 
 These hypotheses imply convergence of the series defining
 $Q_v(x)=\sum_{n>x}v_n/n^2$. The constructed solution has
-$h\asymp Q_v(M(T-h))$. For general solutions a related lower bound on
-$h$ holds at a cutoff determined by $I(h)$. The paper treats precisely
-when multiplicative estimates can be inverted and gives examples
+$h\asymp Q_v(M(T-h))\asymp Q_v(N(h))$, where $N(h)$ is the frequency
+cutoff determined by $I(h)$ in Theorem 37. For every smooth solution
+on a finite interval with unbounded $M$ and positive initial radius at
+$v$, the universal estimate is $h\gtrsim Q_v(N(h))$ for all sufficiently
+small $h>0$. Here one fixes an admitted radius $r>0$, a cutoff parameter
+$0<z<4r$ and a logarithmic floor parameter $K_0\ge 0$. The paper gives
+criteria for inverting multiplicative estimates and treats examples
 at every finite logarithmic depth. The criterion concerns a particular
 transfer argument. A classification of all weights admitting blow-up
 is open.
@@ -134,7 +138,8 @@ To reproduce the manuscript-only ZIP, run `python3 scripts/package.py`
 from the repository root. It writes `rates-hexagon.zip` in the current
 directory. The archive contains `rates.tex` and the fourteen sections
 it loads. The PDF, Lean sources and verification materials stay outside
-the archive.
+the archive. The recorded ZIP digest was obtained with Python 3.13.5
+and zlib 1.2.12. Other compression libraries may produce different bytes.
 
 ## Authorship and licence
 

@@ -129,8 +129,8 @@ theorem invert {α : Type*} {l : Filter α} {x h : α → ℝ}
   · rw [mul_comm B]
     exact (div_le_iff₀ hB₀).mp (le_csSup (H.bounded hpos) hz)
 
-/-- Even a discontinuous weight takes values of the right order at the
-supremum. The endpoint itself need not belong to the superlevel set. -/
+/-- Bracketing the supremum gives the comparison without assuming
+continuity of the weight or using attainment of the supremum. -/
 theorem crossing :
     ∀ᶠ h in 𝓝[>] (0:ℝ), h/2 ≤ φ (inverse φ h) / inverse φ h ∧
       φ (inverse φ h) / inverse φ h ≤ 2*h := by
