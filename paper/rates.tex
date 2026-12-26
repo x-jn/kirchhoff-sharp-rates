@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype,booktabs,array}
+\usepackage[hmargin=27mm,top=26mm,bottom=23mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{link}{HTML}{00615D}
+\definecolor{muted}{HTML}{475663}
+\usepackage[unicode,bookmarksnumbered,colorlinks,
+  linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Optimal blow-up rates and spectral regularity for the classical Kirchhoff string},
+  pdfauthor={Jianuo Xu},
+  pdfsubject={Analysis of PDEs, nonlinear waves, spectral regularity},
+  pdfcreator={},pdfproducer={}]{hyperref}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+  \pdfgentounicode=1
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \newcommand{\mapdelimiters}[1]{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{radical#1}{221A}%
+  }
+  \mapdelimiters{big}\mapdelimiters{Big}
+  \mapdelimiters{bigg}\mapdelimiters{Bigg}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{muted}Optimal rates for the classical Kirchhoff string}
+\fancyhead[R]{\small\color{muted}Jianuo Xu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\rot}{\mathcal R}
+\newcommand{\op}{\operatorname}
+\newcommand{\mt}{\mathsf T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ph}{\varphi}
+\newcommand{\sm}{\mathfrak s}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\mbar}{\overline c}
+\newcommand{\NC}{\mathcal C}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\ol}{\overline}
+\newcommand{\ttt}[1]{\texttt{\small #1}}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Optimal blow-up rates and spectral regularity\\[3pt]
+for the classical Kirchhoff string\par}
+\vspace{10pt}
+{\large Jianuo Xu\par}
+\end{center}
+\input{sections/abstract}
+\begingroup
+\setcounter{tocdepth}{1}
+\tableofcontents
+\endgroup
+\clearpage
+\input{sections/results}
+\input{sections/previous}
+\input{sections/schedules}
+\input{sections/finite}
+\input{sections/transfer}
+\input{sections/selection}
+\input{sections/limit}
+\input{sections/necessity}
+\input{sections/inversion}
+\input{sections/endpoint}
+\input{sections/fractional}
+\input{sections/formal}
+\input{sections/references}
+\end{document}

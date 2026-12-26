@@ -1,0 +1,459 @@
+\section{Regularity at the two ends of the trajectory}\label{sec:endpoint}
+
+\subsection{The weak endpoint and a critical trace criterion}
+\label{weak:criterion}
+
+For a smooth solution on $[0,T)$, $0<T<\infty$, put
+$x_n=nq_n$, $y_n=v_n$, $S=\sum_n x_n^2$, $c=1+S$,
+$E=\HH(z(0))$ and $C=\sqrt{1+2E}$. Thus $1\le c\le C$.
+Write $Z_\sigma(z)=\sum_n n^{4\sigma} E_n(z)$ for an individual
+state, allowing $+\infty$.
+
+\begin{theorem}\label{weak:trace}
+There is a unique weak limit $z_*=(u_*,v_*)$ in
+$H^1_0\times L^2$ as $t\uparrow T$. Put $S_*=\|\partial_x u_*\|_2^2$
+and $\Delta=E-\HH(z_*)$. Then $\Delta\ge0$ and
+$\HH(z_*)>0$ if $E>0$. With $w=u(t)-u_*$ one has
+\begin{equation}\label{weak:residual}
+ \|u_t(t)-v_*\|_2^2+(1+S_*)\|\partial_x w\|_2^2
+ +\tfrac12\|\partial_x w\|_2^4\longrightarrow\Delta .
+\end{equation}
+Consequently $\Delta=0$ is equivalent to strong convergence, even
+if the latter is required only along a sequence. Moreover
+\begin{equation}\label{weak:bounded}
+ \sup_{0\le t<T}M(t)<\infty
+ \quad\Longleftrightarrow\quad
+ \Delta=0\ \text{and}\ Z_{1/4}(z_*)<\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $x_n'=ny_n$ and $y_n'=-ncx_n$, every fixed pair is
+Lipschitz. The limits define a finite-energy vector by Fatou's
+lemma. Uniform boundedness and approximation by finite sequences
+give weak convergence in the energy space. Also
+$|E_n'|\le (C-1)nE_n$, so
+\begin{equation}\label{weak:mode}
+ \ee^{-(C-1)nh} E_n(z_*)\le E_n(z(T-h))
+ \le \ee^{(C-1)nh} E_n(z_*).
+\end{equation}
+Thus every occupied mode survives. Weak convergence gives
+$S=S_*+\|\partial_x w\|_2^2+o(1)$ and the analogous splitting of
+the kinetic energy. Substitution into the conservation law yields
+\eqref{weak:residual}. Boundedness of $M$ gives a uniform energy
+tail of order $O(N^{-2})$ above $N$, hence strong convergence.
+Fatou's lemma gives $Z_{1/4}(z_*)<\infty$.
+
+For the converse, truncate at $n\le N$ and set
+\begin{align*}
+ S_N&=\sum_{n\le N}x_n^2,&
+ H_N&=E-\sum_{n\le N} y_n^2-S_N-\tfrac12 S_N^2,\\
+ D_n&=y_n^2+(1+S_N)x_n^2,&
+ U_N&=\sum_{n\le N} nD_n+NH_N .
+\end{align*}
+We have $0\le S-S_N\le H_N$. Finite differentiation gives
+\[
+ H_N'=(S-S_N)S_N',\qquad
+ D_n'=S_N'x_n^2-2n(S-S_N)x_n y_n.
+\]
+As $|S_N'|\le\sum_{n\le N}nD_n$, these identities imply
+\begin{equation}\label{weak:finite}
+ |D_n'|\le U_N D_n\quad(n\le N),\qquad |U_N'|\le U_N^2 .
+\end{equation}
+Each $U_N$ has a limit at $T$ by its finite formula. When
+$\Delta=0$, $H_N(T)\le(2+E)\sum_{n>N}E_n(z_*)$, so that
+$U_N(T)\le K=(2+E)Z_{1/4}(z_*)$. By \eqref{weak:finite} the
+function $(1+U_N)^{-1}$ is $1$-Lipschitz. Hence $U_N\le2(1+K)$
+for $T-t\le 1/[2(1+K)]$, uniformly in $N$. Fix a smooth time $s$
+in this interval. Taking $N\ge n$ in the first estimate of
+\eqref{weak:finite} gives
+$E_n(z(t))\le C\ee^{2(1+K)T}E_n(z(s))$ for $s\le t<T$.
+Multiplication by $n^2$ and summation prove \eqref{weak:bounded}.
+\end{proof}
+
+\subsection{Pointwise growth from the terminal spectrum}
+\label{weak:terminal}
+
+The following estimates use no weighted hypothesis on $z(0)$.
+For $\Delta>0$ set
+\[
+ a_*=1+S_*,\quad m=\sqrt{a_*^2+2\Delta}-a_*,\quad
+ L_*=a_*+m/2,\quad \omega_*=\frac{m}{2\sqrt{L_*}}.
+\]
+Thus $mL_*=\Delta$. The quantity $m$ is the missing mass if the
+entire defect is assigned to the displacement. It is also an upper
+bound on the asymptotic range of $c$. In fact weak lower
+semicontinuity applied to strain and kinetic energy, together with
+$c^2=1+2E-2\|u_t\|_2^2$, gives
+\[
+ a_*\le\liminf_{t\uparrow T} c(t)
+ \le\limsup_{t\uparrow T} c(t)\le a_*+m.
+\]
+In particular, for every $\omega>\omega_*$ the estimate
+$|c-L_*|\le\omega\sqrt{L_*}$ holds on a final interval.
+
+\begin{proposition}\label{weak:barrier}
+Suppose $\Delta>0$, $r>0$, $0<a<m$ and $G_{\phi,r}(z_*)<\infty$.
+Let $\omega>\omega_*$. For every fixed $R$, all sufficiently
+small $h>0$ and every $N>0$ satisfying
+\begin{equation}\label{weak:cut}
+ \omega nh\le 2r\phi(n)\qquad(R\le n\le N),
+\end{equation}
+one has simultaneously
+\begin{equation}\label{weak:all}
+ M(T-h)\ge\sqrt a\,N,\qquad
+ Z_\sigma(T-h)\ge a N^{4\sigma}\quad(\sigma>0).
+\end{equation}
+In particular $h^{4\sigma}Z_\sigma(T-h)\to\infty$ for each
+$\sigma>0$ whenever $\Delta>0$.
+More generally \eqref{weak:cut}--\eqref{weak:all} hold with
+$\omega$ replaced by any number strictly above $\nu$ if
+$|c-L|\le\nu\sqrt L$ eventually for some constant $L\ge1$.
+\end{proposition}
+
+\begin{proof}
+Fix $a<a'<m$. Above any fixed cutoff the modal mass exceeds
+$a'$ at all sufficiently late times. Indeed, if the mass of the
+omitted modes were at most $a'$, the full energy would be at most
+the energy of the retained modes plus
+$(1+S_{\rm low})a'+(a')^2/2$. Along times tending to $T$ this
+would give
+$E\le\HH(z_*)+(1+S_*)a'+(a')^2/2<E$.
+
+Take $L=L_*$ for the first assertion, or use a constant
+$L\ge1$ with $|c-L|\le\nu\sqrt L$ eventually and $\nu<\omega$. For $Y_n=y_n^2+Lx_n^2$,
+\[
+ |Y_n'|=2n|L-c||x_ny_n|\le\omega nY_n,\qquad
+ E_n(z(T-h))\le L\ee^{\omega nh}E_n(z_*).
+\]
+Choose the cutoff at least $R$ and so large that the omitted
+weighted terminal sum is less than $(a'-a)/L$. The mass in the
+omitted modes satisfying $\omega nh\le2r\phi(n)$ is less
+than $a'-a$. The remaining modes have mass at least $a$, and
+all exceed $N$. This proves \eqref{weak:all}. For any fixed
+$A>0$ take the constant exponent $2r\phi(n)=\omega A$, for which
+the terminal sum always converges, and put $N=A/h$. Letting $A$
+increase gives the last assertion.
+\end{proof}
+
+The terminal spectrum also controls the instantaneous norm.
+Suppose $\Delta>0$, $r>0$, $G_{\phi,r}(z_*)<\infty$,
+$0<d<m$ and $\omega>\omega_*$. If $W(x)=\phi(x)/x$ eventually
+decreases, then
+\begin{equation}\label{weak:implicit}
+ 2r W\bigl(M(T-h)/\sqrt d\bigr)<\omega h
+\end{equation}
+for all sufficiently small $h$. Indeed, take $d<a<m$ in the
+preceding proof. Modes at $n\ge M(T-h)/\sqrt d$ have total mass
+at most $d$ by the definition of $M$. Removing them leaves mass
+at least $a-d$ above any fixed cutoff and satisfying
+$2r\phi(n)<\omega nh$. Comparison at one such frequency gives
+\eqref{weak:implicit}.
+
+A positive analytic radius at $z_*$ thus precludes unbounded
+$M$. Otherwise \eqref{weak:bounded} would give $\Delta>0$, while
+\eqref{weak:cut} with $\phi(n)=n$ would hold for every $N$ at
+each sufficiently late time.
+
+\begin{corollary}\label{weak:power}
+Suppose $M$ is unbounded and $G_{\phi_{\gamma,b},r}(z_*)<\infty$
+for some $r>0$, with the parameters of \eqref{eq:parameters}.
+Then $\Delta>0$. For all $0<a<m$ and $A>0$ satisfying
+\begin{equation}\label{weak:scale}
+ \omega_* /(2r)<A^{\gamma-1}P^b,
+\end{equation}
+the estimates \eqref{weak:all} hold with $N=A f(h)$ throughout
+a final time interval. Also
+\[
+ \liminf_{h\downarrow0}\frac{I(h)}{hf(h)^2}\ge \frac{aA^2}{k}.
+\]
+For each $0<\eta<m$ and $B>0$ there is a constant $D>0$
+such that at every sufficiently late time with $M(T-h)\le Bf(h)$,
+\begin{equation}\label{weak:packet}
+ \sum_{Af(h)<n<Df(h)}E_n(z(T-h))\ge\eta .
+\end{equation}
+If for some $B>0$ either $M(T-h)\le Bf(h)$ or
+$I(h)\le (B^2/k)hf(h)^2$ along a sequence $h\downarrow0$, the radius
+$\rho=\rad_{\phi_{\gamma,b}}(z_*)$ is finite. More precisely,
+\begin{align}
+ K&=2\rho (B/\sqrt m)^{\gamma-1}P^b\le\omega_*,
+ \label{weak:radius}\\
+ 4\rho P^b L_*^{1+\gamma/2}&\le B^{1-\gamma}\Delta^{(1+\gamma)/2}.
+ \label{weak:gap}
+\end{align}
+Every constant $L\ge1$ satisfies
+\begin{equation}\label{weak:oscillation}
+ \limsup_{t\uparrow T} |c(t)-L|/\sqrt L\ge K>0 .
+\end{equation}
+In particular the stiffness has no limit. Every interval
+$[\alpha,\beta]$ with $\alpha\ge1$ that contains all sufficiently
+late stiffness values has width at least
+$2K\sqrt{(\alpha+\beta)/2}$.
+\end{corollary}
+
+\begin{proof}
+The exponential weight eventually dominates $n$, so
+\eqref{weak:bounded} gives $\Delta>0$. The ratio
+$\phi_{\gamma,b}(x)/x$ eventually decreases and
+$\phi_{\gamma,b}(Af(h))/(Af(h)h)\to A^{\gamma-1}P^b$.
+Thus \eqref{weak:scale} implies \eqref{weak:cut} with some
+$\omega>\omega_*$ and large fixed $R$. For $J(h)=hf(h)^2$ one has
+$-J'(h)=(k+2bP/\log(1/h)) f(h)^2$. Integrate
+$-I'(h)\ge a A^2 f(h)^2$ up to a fixed small time and use
+$J(h)\to\infty$ to obtain the integral estimate.
+For \eqref{weak:packet} take $d>0$ with $\eta+d<m$.
+The proof of the barrier gives mass at least $\eta+d$
+above $Af(h)$. Removing the modes at $n\ge Bf(h)/\sqrt d$
+costs at most $d$ when $M(T-h)\le Bf(h)$.
+
+For any $\omega$ such that $|c-L|\le\omega\sqrt L$ eventually
+with $L\ge1$, each admitted radius $r$ must satisfy
+$2r(B/\sqrt m)^{\gamma-1}P^b\le\omega$. Otherwise one can take
+$A>B/\sqrt m$ with $2rA^{\gamma-1}P^b>\omega$, then $a<m$
+with $\sqrt a A>B$. The preceding estimates with a coefficient strictly between
+$\omega$ and $2rA^{\gamma-1}P^b$ contradict either upper bound
+along the sequence. Taking the supremum gives
+$K\le\omega$, proving \eqref{weak:oscillation}. Taking
+$\omega\downarrow\omega_*$ gives \eqref{weak:radius}, and
+$mL_*=\Delta$ yields \eqref{weak:gap}. For the assertion on
+intervals use $L=(\alpha+\beta)/2$.
+\end{proof}
+
+\begin{corollary}[Departure from every constant stiffness]\label{weak:mean}
+Under the hypotheses of \eqref{weak:implicit}, put $N=M(T-h)/\sqrt d$.
+For every sufficiently small $h>0$ and all $s<T$ sufficiently close
+to $T$, simultaneously for $1\le L\le C$,
+\begin{equation}\label{weak:mean-clock}
+  2r W(N)<\int_{T-h}^{s}\frac{|c(t)-L|}{\sqrt L}\dd t .
+\end{equation}
+In the setting of Corollary~\ref{weak:power}, fix $B>0$ and an admitted
+positive terminal radius $r$. For each
+$\nu<2r(B/\sqrt m)^{\gamma-1}P^b$, every sufficiently small $h>0$
+with $M(T-h)\le Bf(h)$ satisfies \eqref{weak:mean-clock} with the
+left side replaced by $\nu h$. In both assertions the center may
+depend on the interval. Under either frequent upper estimate in
+Corollary~\ref{weak:power}, for every $\nu<K$ there are arbitrarily
+small $h>0$ for which the bound by $\nu h$ holds simultaneously
+for all centers and all sufficiently late $s$.
+\end{corollary}
+
+\begin{proof}
+In the proof of \eqref{weak:implicit}, require the retained modes
+to satisfy $E_n(z(T-h))>C\ee^{2r\phi(n)}E_n(z_*)$. The additional
+discarded mass is at most $C$ times the weighted terminal tail, so
+a sufficiently large fixed cutoff leaves positive mass. Pick one
+retained $n<N$. By coordinate convergence the strict inequality
+persists with $z(s)$ in place of $z_*$ for all sufficiently late $s$.
+The differential inequality for $Y_n$ gives
+\[
+ E_n(z(T-h))\le
+ C E_n(z(s))\exp\left(n\int_{T-h}^s |c(t)-L|/\sqrt L\dd t\right).
+\]
+Thus the integral exceeds $2rW(n)\ge 2rW(N)$. For the second
+assertion choose $d<m$ close enough to $m$ that
+$\nu<2r(B/\sqrt d)^{\gamma-1}P^b$. Now $N\le Bf(h)/\sqrt d$,
+and $W(Bf(h)/\sqrt d)/h\to(B/\sqrt d)^{\gamma-1}P^b$.
+
+For the last assertion choose $B'>B$ close enough to $B$ and an
+admitted radius $r$ sufficiently close to $\rho$ from below so that
+$\nu<2r(B'/\sqrt m)^{\gamma-1}P^b$. There are arbitrarily small
+$h$ with $M(T-h)\le B'f(h)$. In the case of the integral upper
+estimate, the contrary would imply
+$\liminf I(h)/(hf(h)^2)\ge (B')^2/k$ by the same integration used
+in Corollary~\ref{weak:power}. Apply the second assertion with $B'$.
+\end{proof}
+
+\subsection{An improved coefficient from the virial constraint}
+\label{weak:virial-section}
+
+Continue to assume $\Delta>0$. Write $a_*=1+S_*$ and set
+\[
+ U=a_*+m,\qquad H=2a_*+\tfrac32 m,\qquad
+ \omega_{\rm v}=\frac{m\sqrt U}{H}.
+\]
+Since $U^2=a_*^2+2\Delta$, the upper endpoint $U$ is an admissible
+comparison stiffness. When $m>0$ one has $\omega_{\rm v}<\omega_*$
+by $H^2-4U L_*=m^2/4$.
+
+\begin{theorem}\label{weak:virial}
+For every $\omega>\omega_{\rm v}$ and all sufficiently small $h>0$,
+\begin{equation}\label{weak:virial-mean}
+ \int_{T-h}^{s}\frac{|c(t)-U|}{\sqrt U}\dd t\le \omega h
+ \qquad (T-h<s<T).
+\end{equation}
+Consequently the hypothesis $\omega>\omega_*$ for
+\eqref{weak:cut}--\eqref{weak:all} and \eqref{weak:implicit}
+can be relaxed to $\omega>\omega_{\rm v}$.
+
+In Corollary~\ref{weak:power} one may use $\omega_{\rm v}$ in
+\eqref{weak:scale}. In fact for every such $A$ and every
+$\eta,d>0$ with $\eta+d<m$, all sufficiently small $h>0$ satisfy
+\begin{equation}\label{weak:virial-band}
+ \sum_{Af(h)<n<M(T-h)/\sqrt d} E_n(z(T-h))\ge\eta .
+\end{equation}
+Under either frequent upper estimate in that corollary,
+\begin{equation}\label{weak:virial-radius}
+ K\le\omega_{\rm v},\qquad
+ 4\,\frac{\omega_*}{\omega_{\rm v}}\,
+ \rho P^b L_*^{1+\gamma/2}
+ \le B^{1-\gamma}\Delta^{(1+\gamma)/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $z=c-a_*$ in $[0,m]$,
+\[
+ H|c-U|
+ = mU+\Delta-G_{a_*}(c)+\tfrac32 z(z-m)
+ \le mU+\Delta-G_{a_*}(c).
+\]
+The distance of $z$ from this interval tends to zero. By continuity
+the inequality holds up to $o(1)$ uniformly on $[T-h,T)$.
+Integration and \eqref{nec:virial-uniform} yield
+\eqref{weak:virial-mean} since $mU/(H\sqrt U)=\omega_{\rm v}$.
+
+Using the fixed comparison energy $y_n^2+Ux_n^2$ and integrating
+its logarithmic growth bound up to $s$, then sending $s\uparrow T$,
+gives
+\[
+ E_n(z(T-h))\le U\exp(\omega nh) E_n(z_*).
+\]
+The proof of Proposition~\ref{weak:barrier} now applies with this
+coefficient. The same argument as in Corollary~\ref{weak:power}
+gives the power-logarithmic bounds for every $A$ in the enlarged
+range. For \eqref{weak:virial-band}, start with mass $\eta+d$
+above $Af(h)$ and remove at most $d$ by the second moment. Taking
+the supremum over admitted terminal radii as in \eqref{weak:radius}
+gives $K\le\omega_{\rm v}$. Thus
+$(\omega_*/\omega_{\rm v})K\le\omega_*$, and the calculation
+of \eqref{weak:gap} gives \eqref{weak:virial-radius}.
+\end{proof}
+
+The coefficient in \eqref{weak:virial-mean} is optimal given only
+the interval $[a_*,U]$ and the averaged virial constraint.
+Indeed, assign weights $U/H$ and $L_*/H$ to $a_*$ and $U$.
+Their sum is one, and the expectation of $G_{a_*}$ equals $\Delta$.
+For every $L>0$ the unnormalized absolute deviation satisfies
+\[
+ U|a_*-L|+L_*|U-L|\ge \tfrac m2(U+L)\ge m\sqrt{UL}.
+\]
+Division by $H\sqrt L$ gives the lower bound $\omega_{\rm v}$,
+with equality at $L=U$. This argument concerns probability
+measures with a single prescribed moment. Whether a solution
+realizes the extremal measure is a separate question.
+
+\subsection{Spatial scales and spectral radii}\label{sec:spatial}
+
+\begin{proposition}[Spatial interpretation of the Dirichlet radius]
+Let $s>0$ and $f,g\in C([0,\pi])$. Call $Q>0$ a spatial scale
+for the pair if each $v\in\{f,g\}$ belongs to $C^\infty([0,\pi])$
+and satisfies
+\[
+ v^{(2j)}(0)=v^{(2j)}(\pi)=0\quad(j\ge0),\qquad
+ \|v^{(k)}\|_\infty\le C_v(s/Q)^{sk}(k!)^s\quad(k\ge0).
+\]
+Endpoint derivatives are one-sided. A positive spatial scale exists
+if and only if the pair belongs to a positive spectral Gevrey radius
+of order $s$. More precisely, admission of a spectral radius $R>0$
+implies admission of every spatial scale $0<Q<R$, and conversely
+a spatial scale $R>0$ implies spectral summability at every $0<Q<R$.
+Thus the two sets have the same positive supremum whenever it exists,
+including the unbounded case in the extended sense.
+\end{proposition}
+\begin{proof}
+Write $\widehat v_n$ for the normalized sine coefficients, $n\ge1$.
+Spectral summability at $R$ gives
+$|\widehat v_n|\le D\exp(-R n^{1/s})$ separately for each component.
+For $0<Q<R$, one term of the exponential series gives
+\[
+ n^k\le (s/Q)^{sk}(k!)^s\exp(Qn^{1/s}).
+\]
+The sine series and its derivatives of every order converge absolutely
+and uniformly. Completeness and continuity identify the sum with $v$
+on the entire interval. Each even derivative vanishes at the two
+endpoints. The displayed derivative bound follows with
+$C_v=\sqrt{2/\pi}\,D\sum_{n\ge1}\exp(-(R-Q)n^{1/s})$.
+
+Conversely, let $R$ be a spatial scale. Repeated integration by parts
+uses the even boundary conditions at every step and yields
+\[
+ n^{2j}|\widehat v_n|
+ \le D(s/R)^{2sj}((2j)!)^s,\qquad
+ D=\sqrt{2/\pi}\,\pi C_v .
+\]
+Take $Q<q<R$. Raising to the power $1/s$, multiplying by
+$(q/s)^{2j}/(2j)!$ and summing over $j$ gives
+\[
+ |\widehat v_n|^{1/s}\cosh\!\big((q/s)n^{1/s}\big)
+ \le \frac{D^{1/s}}{1-(q/R)^2}.
+\]
+Hence $|\widehat v_n|\lesssim \exp(-q n^{1/s})$ and the spectral
+series converges at $Q$, including the factor $n^2$ for the
+displacement. All transfers used strict inequalities between the
+radii, so this argument leaves membership at the common endpoint open.
+\end{proof}
+
+In particular, for a pair with exact power-logarithmic threshold
+$(\gamma,b)$, the above spatial Gevrey conditions of order $s>0$
+hold exactly when $1/s<\gamma$, or $1/s=\gamma$ and $b\ge0$.
+This follows by testing the pure power $(1/s,0)$ against the
+lexicographic threshold.
+
+At a fixed smooth time, the two-way modal comparison preserves the
+spectral summability set. Consequently the supremal spatial scale
+is constant along the smooth orbit. The constants $C_v$ in the
+derivative estimates may depend on time.
+
+\subsection{Growth of each weighted energy}\label{sec:weighted}
+Write $G_{\phi,r}(t)$ for $G_{\phi,r}(z(t))$ on the smooth orbit.
+The two-way propagation argument preserves precisely which series
+converge. Their sizes have a different behavior.
+
+\begin{proposition}[Growth at every admissible positive radius]
+Let $\phi(x)=x^\gamma\log(\mathrm e+x)^b$ with $0<\gamma<1$
+and $b\in\mathbb R$, and write
+$f(h)=h^{-1/(1-\gamma)}\log(1/h)^{b/(1-\gamma)}$.
+Suppose a smooth solution satisfies $M(T-h)\asymp f(h)$.
+For every fixed $r>0$ with $G_{\phi,r}(0)<\infty$,
+the weighted energy is finite at every smooth time and
+\[
+  \log G_{\phi,r}(T-h)\asymp h f(h)
+   =h^{-\gamma/(1-\gamma)}\log(1/h)^{b/(1-\gamma)}.
+\]
+This includes the critical radius if its series converges.
+\end{proposition}
+\begin{proof}
+Finite-time propagation gives the summability assertion.
+For each fixed $a>0$, $\phi(af(h))\asymp hf(h)$, and $hf(h)\to\infty$.
+Write $t=T-h$, $G(t)=G_{\phi,r}(t)$ and let $E$ denote the conserved doubled physical energy.
+The weight is positive and eventually increasing. It tends to infinity
+and dominates $\log x$, so every sufficiently large $N$ satisfies
+$\max_{1\le n\le N}\phi(n)\le\phi(N)$ and
+$n^2\le\exp(r\phi(n))$ for $n\ge N$.
+Taking $N=a f(h)$ with $a>0$ sufficiently small, the mass lower bound gives
+\[
+ E N^2+1\le M(t)^2
+ \le E N^2+\exp(-r\phi(N)) G(t).
+\]
+Hence $\log G(t)\ge r\phi(N)$. For the reverse inequality split at
+$N=f(h)$. The modes below the cut cost at most
+$E\exp(2r\phi(N))$. On the remaining modes the modal estimate gives
+\[
+ \sum_{n>N}\exp(2r\phi(n))E_n(t)
+ \le C G(0)\exp\bigl((C_0+I(h))/N\bigr).
+\]
+Since $I(h)\lesssim h f(h)^2$, the desired upper bound follows.
+\end{proof}
+
+\begin{corollary}[Pointwise finiteness and uniform boundedness]
+Suppose $M$ is unbounded. For every $\delta>0$, $d\in\mathbb R$
+and $r>0$ with $G_{\phi_{\delta,d},r}(0)<\infty$,
+the weighted energy is finite at every smooth time and unbounded on $[0,T)$.
+If $M(t)\to\infty$, it tends to infinity as $t\uparrow T$.
+\end{corollary}
+\begin{proof}
+For fixed sufficiently large $N$, apply the lower estimate of the
+preceding proof to $\phi_{\delta,d}$ whenever $M(t)^2\ge E N^2+1$.
+This gives $G_{\phi_{\delta,d},r}(t)\ge \exp(r\phi_{\delta,d}(N))$.
+The right-hand side can be taken arbitrarily large.
+\end{proof}

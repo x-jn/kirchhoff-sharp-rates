@@ -1,0 +1,1347 @@
+\section{Necessary growth from the initial spectrum}
+\label{nec:section}
+
+Let $u$ be any smooth solution on $[0,T)$, where $0<T<\infty$.
+We suppose $M$ is unbounded there, except in
+Theorems~\ref{nec:virial} and~\ref{nec:terminal-derivative},
+which hold without this assumption.
+For the normalised Dirichlet modes of frequency $n\ge1$ put
+$q_n=\langle u,e_n\rangle$, $p_n=q_n'$, and
+$\mathcal E_n=p_n^2+n^2q_n^2$. Write
+\[
+ S=\sum_n n^2q_n^2,\quad c=1+S,\quad
+ E=\sum_n\mathcal E_n+\tfrac12 S^2,\qquad
+ U(t)=\int_0^t M(v)^2\,dv,\quad I(h)=U(T-h).
+\]
+Here $E$ is the conserved doubled energy and
+$M^2=\sum_n n^2\mathcal E_n$. We have $1\le c\le C_*:=\sqrt{1+2E}$
+and $E>0$ whenever $M$ is unbounded. A radius $r>0$ is admitted for
+$\phi$ when
+\begin{equation}\label{nec:data}
+ \sum_{n\ge1} \exp(2r\phi(n))\mathcal E_n(0)<\infty .
+\end{equation}
+The values $\phi(n)$ may be arbitrary real numbers.
+
+\subsection{A uniform estimate at a real frequency}
+
+We recall the mode estimate of \cite[Theorem~9, equation (9.2)]{XuG}.
+We include the calculation since both the endpoint correction and the
+coefficient in the exponent enter the constants below. Put
+$K=\sum_n n^2p_n^2$, $V=\sum_n n^4q_n^2$, and
+$\beta=c'/(2c^{3/2})$. The equation gives
+\[
+ M^2=K+V,\qquad (c')^2\le4(c-1)K,\qquad c''=2K-2cV.
+\]
+An initially zero pair remains zero. Otherwise
+$D=c^{-1/2}p_n^2+c^{1/2}n^2q_n^2$ stays positive by uniqueness
+for the scalar linear equation. With $L=\log D$, $x=q_np_n/D$ and
+$\theta=(p_n^2-cn^2q_n^2)/(p_n^2+cn^2q_n^2)$,
+\[
+ D'=-\beta(q_np_n)',\qquad
+ L'=-\frac{c'}{2c}\theta=-\beta(x'+xL'),\qquad |x|\le(2n)^{-1}.
+\]
+In $\beta'-\beta L'=c^{-3/2}
+ [K-cV-(3-\theta)(c')^2/(4c)]$ the final subtracted term
+is between $0$ and $cK$, by $|\theta|\le1$ and $4(c-1)\le c^2$.
+Thus $|\beta'-\beta L'|\le M^2$. Taking $\theta=0$ in this
+calculation also gives $|\beta'|\le M^2$.
+Integrating $L'=-(\beta x)'+(\beta'-\beta L')x$ and comparing
+$D$ to $\mathcal E_n$ yields
+\begin{equation}\label{nec:mode}
+ \mathcal E_n(t)\le C_*\mathcal E_n(0)\exp(Q(t)/n),\qquad
+ Q(t)=\frac{|\beta(0)|+|\beta(t)|+U(t)}2\le |\beta(0)|+U(t).
+\end{equation}
+All differentiations are on compact subintervals before $T$.
+
+We first remove the endpoint term without imposing any weight.
+Boundedness of $U$ in \eqref{nec:mode} would bound $M^2$ by
+a constant times $M(0)^2$, so $U(t)\to\infty$ as $t\uparrow T$.
+For each $d>0$, split the series for $M^2$ at
+$N=(|\beta(0)|+U(t))/d$. Below $N$ use the energy bound, and at
+$n\ge N$ use the coarse exponent in \eqref{nec:mode}. This gives
+\[
+ M(t)^2\le E N^2+C_* e^d M(0)^2.
+\]
+Dividing by $U(t)^2$ and then sending $d$ to infinity proves
+$M(t)=o(U(t))$. Since $|\beta(t)|\le M(t)$, we have
+\begin{equation}\label{nec:ratio}
+ U(t)\longrightarrow\infty,\qquad Q(t)/U(t)\longrightarrow\tfrac12 .
+\end{equation}
+
+At each fixed smooth time every polynomial moment of the modal energy
+is finite. Indeed the boundary values of $u$ and all its even spatial
+derivatives vanish. Inductively, twice differentiating the boundary
+identity for $\partial_x^{2j}u$ in time gives
+$c\,\partial_x^{2j+2}u=0$ there. The same boundary identities for
+$u_t$ follow by differentiation. Repeated integrations by parts in
+the sine coefficients now give the claim. In particular for every
+$0<d<2r$,
+\begin{equation}\label{nec:moment}
+ C_d:=C_*\sum_n n^2 e^{d\phi(n)}\mathcal E_n(0)<\infty .
+\end{equation}
+For $(2r-d)\phi(n)\ge2\log n$ use \eqref{nec:data}. On the
+complement use the moment of order $2+2d/(2r-d)$.
+
+Call $G$ a lower bound for the spectral costs if for every sufficiently
+large real $N$,
+\begin{equation}\label{nec:cost}
+ G(N)\le n\phi(n)\qquad\text{for every integer }n\ge N .
+\end{equation}
+Given $0<z<4r$, choose $z/2<d<2r$. By \eqref{nec:ratio},
+$Q(t)\le (d/z)U(t)$ for all sufficiently late $t$. Thus
+\begin{equation}\label{nec:cut}
+ U(t)\le zG(N)\quad\Longrightarrow\quad M(t)^2\le E N^2+C_d
+\end{equation}
+uniformly for all such $t$ and all sufficiently large $N$.
+Indeed $n\ge N$ implies $Q(t)/n\le d\phi(n)$, while frequencies
+$n<N$ cost at most $E N^2$. The uniformity in both variables
+allows the use of moving comparison profiles.
+
+\subsection{The continuous clock for a monotone cost}
+
+\begin{theorem}\label{nec:general}
+Assume \eqref{nec:data} and \eqref{nec:cost}, and suppose that $G$
+is nondecreasing on $[x_0,\infty)$ for some $x_0\ge0$.
+For every $0<z<4r$ and all sufficiently small $h>0$,
+\begin{equation}\label{nec:positive}
+ 2\int_{x_0}^{\infty}\frac{(zG(v)-I(h))_+}{v^3}\,dv\le E h,
+ \qquad w_+=\max(w,0).
+\end{equation}
+If $G(v)\to\infty$, then $G(v)/v^3$ is integrable at infinity
+and for all sufficiently large $N$ and sufficiently small $h>0$,
+\begin{equation}\label{nec:full}
+ I(h)\le zG(N)\quad\Longrightarrow\quad
+ 2z\int_N^\infty\frac{G(v)}{v^3}\,dv\le E h+\frac{I(h)}{N^2}.
+\end{equation}
+In particular an eventually positive nondecreasing weight admits
+$G(v)=v\phi(v)$. Writing $F_\phi(N)=\int_N^\infty\phi(v)v^{-2}\,dv$,
+we then have $F_\phi(N)<\infty$ for large $N$ and
+\begin{equation}\label{nec:weight}
+ I(h)\le zN\phi(N)\quad\Longrightarrow\quad
+ E h\ge 2zF_\phi(N)-\frac{I(h)}{N^2}
+      \ge z\left(2F_\phi(N)-\frac{\phi(N)}{N}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $z<z'<4r$ and put $E'=(z'/z)E$.
+Using \eqref{nec:cut} with $z'$ we can choose $N_0>x_0$ and
+$t_0<T$ such that for every $x\ge N_0$ and $t_0\le v<T$,
+\[
+ U(v)\le z'G(x)\quad\Longrightarrow\quad U'(v)\le E' x^2.
+\]
+Take $t=T-h\ge t_0$, $B=U(t)$ and $L(x)=\max(z'G(x),B)$.
+For $a>1$ set $x_j=a^jN_0$, $L_j=L(x_j)$.
+Starting at $t_{-1}=t$, choose successive $t_j\in[t_{j-1},T)$
+with $U(t_j)=L_j$, which exist by continuity and \eqref{nec:ratio}.
+A repeated level takes zero time. For each strict passage,
+$U(v)\le L_j=z'G(x_j)$ on its whole interval. Thus with $L_{-1}=B$,
+\[
+ \frac{L_j-L_{j-1}}{x_j^2}\le E'(t_j-t_{j-1}).
+\]
+For $j\ge1$, monotonicity gives the rectangle estimate
+\[
+ \frac{a+1}{a^4}\int_{x_{j-1}}^{x_j}\frac{L(v)}{v^3}\,dv
+ \le \frac{a+1}{a^4}\frac{(a-1)L_j}{x_{j-1}^2}
+ =\frac{L_j}{x_j^2}-\frac{L_j}{x_{j+1}^2}.
+\]
+Summing both estimates gives
+\[
+ \frac{a+1}{a^4}\int_{N_0}^{x_m}\frac{L(v)}{v^3}\,dv
+ +\frac{L_m}{x_{m+1}^2}
+ \le E'(t_m-t)+\frac{B}{N_0^2}.
+\]
+For $a=2$ the nonnegative integrand is therefore integrable at
+infinity. Letting $m\to\infty$ at arbitrary fixed $a$, dropping the
+nonnegative last term on the left, and sending $a\downarrow1$
+yields
+\[
+ 2\int_{N_0}^\infty\frac{L(v)}{v^3}\,dv
+ \le E'h+\frac{B}{N_0^2}.
+\]
+Subtract $2\int_{N_0}^\infty Bv^{-3}\,dv=B/N_0^2$.
+Since $B\ge0$ we have $(z'/z)(zG-B)_+\le(z'G-B)_+$.
+Also $B\ge zG(N_0)$ for small $h$, so the integrand of
+\eqref{nec:positive} vanishes up to $N_0$. Division by $z'/z$
+now gives \eqref{nec:positive}.
+
+If $G\to\infty$, fix one such $h$ and observe that the positive
+part equals $zG(v)-I(h)$ throughout a tail. This proves integrability.
+For any qualifying $N,h$, restrict \eqref{nec:positive} to
+$[N,\infty)$ and integrate the constant term to get
+\eqref{nec:full}. Taking $G(v)=v\phi(v)$ gives \eqref{nec:weight}.
+\end{proof}
+
+\paragraph{An envelope for arbitrary sampled weights.}
+For each $K_0\ge0$ put
+\[
+ \widetilde\phi(n)=\max\{\phi(n),1+K_0\log n\},\qquad
+ G(v)=\inf_{\substack{n\ge1\\n\ge v}} n\widetilde\phi(n).
+\]
+The extra weight costs only a polynomial moment, so
+\eqref{nec:data} holds for $\widetilde\phi$ at the same $r$.
+The envelope is nondecreasing, is at least $v$, and satisfies
+\eqref{nec:cost} with $\widetilde\phi$ for every $N\ge0$.
+Every nondecreasing function lying below the sampled costs is at
+most $G$ by taking the infimum over $n\ge v$.
+Hence \eqref{nec:positive} holds with $x_0=0$ and
+\eqref{nec:full} applies without any interpolation of the data
+between frequencies.
+
+\paragraph{A discrete form uniform over the full time interval.}
+If $\phi$ is eventually positive and nondecreasing, let $a>1$ and
+$x_j=a^jN$. For all sufficiently large $N$ and all $0<h\le T$,
+\begin{equation}\label{nec:grid}
+ I(h)\le\frac{r}{2a}N\phi(N)
+ \quad\Longrightarrow\quad
+ h\ge\frac{(1-a^{-1})r}{E+1}
+       \sum_{j\ge0}\frac{\phi(x_j)}{x_j}.
+\end{equation}
+Indeed the coarse exponent in \eqref{nec:mode} and
+\eqref{nec:moment} with $d=r$ give
+$U'\le(E+1)x^2$ whenever $x$ is large and
+$|\beta(0)|+U\le rx\phi(x)$. Enlarge $N$ so that
+$|\beta(0)|\le rN\phi(N)/(2a)$. Starting at $T-h$, follow
+$|\beta(0)|+U$ up to successive levels $rx_j\phi(x_j)$.
+Each passage starts at most at $1/a$ times its target level.
+The derivative bound gives \eqref{nec:grid} first for partial
+sums, and then for the full series. Taking $h=T$ proves
+convergence independently of the observation time.
+
+\subsection{Generalized cutoffs and instantaneous peaks}
+\label{asm:section}
+
+Retain the hypotheses of Theorem~\ref{nec:general}, with
+$G(x)\to\infty$. For large $x$ define
+\[
+ J_G(x)=2\int_x^\infty\frac{G(v)}{v^3}\,dv-\frac{G(x)}{x^2}.
+\]
+For $G(x)=x\phi(x)$ this is $2F_\phi(x)-\phi(x)/x$.
+The endpoint correction will allow us to use the same clock for
+the accumulated mass and the instantaneous norm.
+
+\begin{theorem}\label{asm:both}
+Let $0<z<4r$, and put
+$N(h)=\inf\{x\ge x_0:zG(x)\ge I(h)\}$.
+Then $N(h)\to\infty$ as $h\downarrow0$. For all sufficiently small
+$h>0$, with $N=N(h)$ and some constant $B$ independent of $h$,
+\begin{equation}\label{asm:inverse}
+ M(T-h)^2\le E N^2+B,\qquad
+ 2z\int_N^\infty\frac{G(v)}{v^3}\,dv-\frac{I(h)}{N^2}\le Eh.
+\end{equation}
+If $G$ is continuous on its monotone tail, then $zG(N)=I(h)$
+there and the second inequality reads $zJ_G(N)\le Eh$.
+
+For any $A,\eta>0$ satisfying $\eta\max\{E,A^2\}<4r$ and any
+$L>0$, there are arbitrarily small $h>0$ for which
+\begin{equation}\label{asm:peaks}
+ x=\frac{M(T-h)}{A}>L,\qquad 0<\eta J_G(x)<h .
+\end{equation}
+These conclusions also hold for the envelope of arbitrary sampled
+weights defined above, using the same radius.
+\end{theorem}
+
+\begin{proof}
+For $x_0\le v<N$ one has $zG(v)<I(h)$. For $v>N$ one has
+$zG(v)\ge I(h)$ by monotonicity and the infimum property. In
+particular $N(h)\to\infty$ by \eqref{nec:ratio}. Letting $v$
+decrease to $N$ in \eqref{nec:cut} gives the mass estimate.
+In \eqref{nec:positive} the integrand vanishes below $N$ and we
+can remove the positive part above $N$. Integrating the constant
+term gives exactly the second expression in \eqref{asm:inverse}.
+The value of $G$ at a jump does not enter this computation.
+
+For all sufficiently large $x\le y$, comparison with the two
+endpoint values on $[x,y]$ gives
+\begin{equation}\label{asm:increments}
+ \frac{G(y)-G(x)}{y^2}
+ \le J_G(x)-J_G(y)\le
+ \frac{G(y)-G(x)}{x^2}.
+\end{equation}
+Indeed $2\int_x^y v^{-3}\,dv=x^{-2}-y^{-2}$. The representation
+$J_G(x)=2\int_x^\infty(G(v)-G(x))v^{-3}\,dv$ gives positivity
+since $G$ is unbounded. Also $J_G(x)\to0$ by integrability.
+
+Choose $a>1$ and $z<4r$ with $\eta\max\{E,(Aa)^2\}<z$.
+For $x_j=a^j$ set $h_j=\eta J_G(x_j)$. For large $j$,
+$I(h_j)>zG(x_j)$, since otherwise \eqref{nec:full} would give
+$zJ_G(x_j)\le E h_j$. Fix $B_1$ between $\eta(Aa)^2$ and $z$.
+Then $I(h_j)-B_1G(x_j)\to\infty$, so this sequence increases
+strictly on infinitely many steps. Each such step satisfies
+$h_{j+1}<h_j$ even if $G$ has plateaus. By \eqref{asm:increments},
+\[
+ I(h_{j+1})-I(h_j)> B_1(G(x_{j+1})-G(x_j))
+ \ge (A x_{j+1})^2(h_j-h_{j+1}).
+\]
+The mean value theorem gives some $h\in(h_{j+1},h_j)$ with
+$M(T-h)>A x_{j+1}$. Monotonicity of $J_G$ now gives
+\eqref{asm:peaks}. Applying the theorem to the weight with the
+logarithmic floor gives the envelope assertion.
+\end{proof}
+
+\paragraph{Peak windows on a prescribed grid.}
+For an eventually positive nondecreasing $\phi$ and fixed $a>1$,
+write $x_j=a^j$ and $R_j=\sum_{k\ge j}\phi(x_k)/x_k$.
+Let $\kappa,A>0$ satisfy
+$\kappa<(1-a^{-1})r/(E+1)$ and
+$\kappa A^2<r(a-1)/(2a)$. For infinitely many $j$ there exists
+$h$ such that
+\begin{equation}\label{asm:grid-peaks}
+ \kappa R_{j+1}<h<\kappa R_j,\qquad M(T-h)>A x_j.
+\end{equation}
+In fact \eqref{nec:grid} implies
+$I(\kappa R_j)>r x_j\phi(x_j)/(2a)$ for large $j$.
+Choose $\kappa A^2/(a-1)<B_2<r/(2a)$. Apply the increasing-step
+argument to $I(\kappa R_j)-B_2x_j\phi(x_j)$, using
+\[
+ B_2\big(x_{j+1}\phi(x_{j+1})-x_j\phi(x_j)\big)
+ \ge B_2(a-1)x_j\phi(x_j)
+ > A^2x_j^2\kappa(R_j-R_{j+1}).
+\]
+
+\paragraph{Comparison of clocks and an independent radius bound.}
+For any $a>1$ and $N>0$ on the positive monotone tail, put
+$R(N)=\sum_{k\ge0}\phi(a^kN)/(a^kN)$. Integrating the two
+constant bounds on each geometric interval gives
+\begin{equation}\label{asm:tail}
+ (1-a^{-1})R(N)\le F_\phi(N)\le(a-1)R(aN).
+\end{equation}
+The comparisons of finite sums prove simultaneous convergence
+or divergence. In particular convergence is independent of the
+dilation and of the starting point on this tail. The inequality
+$\phi(N)/N\le F_\phi(N)$ also gives $\phi(N)/N\to0$ whenever
+the tail converges. Thus divergence of the quasianalytic integral
+excludes unbounded $M$ under \eqref{nec:data}.
+
+In any construction with $M(t)\asymp a^{i(t)}$, $i(t)\to\infty$,
+$T-t\asymp\sum_{j\ge i(t)}w_j$ and $\phi(x)\asymp a^jw_j$
+uniformly on each fixed window $V a^j\le x\le U a^j$,
+the points $a^kM(t)$ lie in one such window at index $i(t)+k$.
+Consequently $R(M(t))\asymp\sum_{j\ge i(t)}w_j$ and
+\eqref{asm:tail} gives $T-t\asymp F_\phi(M(t))$.
+This argument uses neither an inverse nor any stability of an
+inverse under constant factors.
+
+More generally, suppose $h\le C F_\phi(M(T-h))$ eventually for some $C>0$.
+Then every admitted radius satisfies
+\begin{equation}\label{asm:radius}
+ 4r\le C\max\{E,\sqrt E\}.
+\end{equation}
+Indeed $F_\phi(x)\ge\min\{A,1\}F_\phi(Ax)$ for all large $x$
+by monotonicity and a change of variables, while
+$J_G(x)\ge F_\phi(x)$ for $G(x)=x\phi(x)$.
+Take $A=\sqrt E$ in \eqref{asm:peaks} and let $\eta$ increase
+to $4r/E$. The resulting upper bound for the initial radius uses
+no information on the lower size of any particular Fourier packet.
+It applies to each smooth state by propagation of the set of radii.
+
+\paragraph{Weights without monotonicity.}
+Suppose the window estimates hold with $a>1$, $w_0=1$,
+$w_{j+1}\ge d w_j$ and $ad\ge1$. In this section $\psi$ denotes the lower
+envelope. Define
+\[
+ \psi(x)=\inf_{y\ge x}\phi(y),\qquad x>0.
+\]
+For any fixed $V>0$, the lower window estimate on
+$[Va^j,Va^{j+1}]$ gives $\phi(y)\ge c_V a^j w_j$ there.
+Since $a^jw_j$ is nondecreasing, the same lower bound holds for
+all $y\ge Va^j$. Taking $V=x$, $j=0$ shows $\psi(x)>0$.
+Thus $\psi$ is nondecreasing and satisfies the original window
+estimates, the upper one following from $\psi\le\phi$.
+Using $V=1$, $U=a$ for both weights gives a single $K>0$ with
+$\psi\le\phi\le K\psi$ on $[1,\infty)$.
+Every admitted positive radius for $\phi$ is admitted for $\psi$.
+Conversely an admitted radius for $\psi$ divided by $K$ works for
+$\phi$. Their numerical critical radii need not be identified.
+
+In particular the construction has $T-t\asymp F_\psi(M(t))$.
+Any corresponding upper bound $T-t\le C F_\psi(M(t))$
+bounds each admitted radius for $\phi$ by \eqref{asm:radius}.
+For any solution with unbounded $M$ and positive radius at $\phi$,
+\eqref{asm:peaks} applied to $G(x)=x\psi(x)$ and $A=1$
+gives arbitrarily large $M(T-h)$ at arbitrarily small $h$ with
+$\eta F_\psi(M(T-h))<h$ for $\eta\max\{E,1\}<4r$, $\eta>0$.
+The original weight need not be measurable. If it is measurable,
+$F_\psi\le F_\phi\le K F_\psi$ on $[1,\infty)$
+by comparison of the integrands. The band comparison then holds
+with $F_\phi$ itself, and the peak bound holds with
+$(\eta/K)F_\phi$.
+
+\paragraph{A bound without a spectral hypothesis.}
+Every smooth solution with unbounded $M$ satisfies
+\begin{equation}\label{asm:smooth}
+ \frac{hI(h)}{\log^2(1/h)}\longrightarrow\infty,\qquad
+ \limsup_{h\downarrow0}\frac{hM(T-h)}{\log(1/h)}=\infty .
+\end{equation}
+Indeed the polynomial moments give \eqref{nec:data} for
+$\phi(x)=\log x$ at every $r>0$. Set $\ell=\log(1/h)$ and
+$N=\ell/h$. For $r>2(E+1)$ and small $h$, if
+$I(h)\le r N\log N/4$, then \eqref{nec:grid} with $a=2$ gives
+\[
+ h\ge\frac{r}{2(E+1)}\frac{\log N}{N}
+   \ge\frac{r}{2(E+1)}h>h.
+\]
+Thus $hI(h)/\ell^2>r/4$. Sending $r$ to infinity proves the
+first assertion. An eventual bound $M(T-h)\le C\ell/h$ would,
+upon integration of the square up to a fixed small time remaining,
+give $I(h)=O(\ell^2/h)$, a contradiction. The second assertion
+only concerns peaks.
+
+\subsection{Power weights with a logarithmic correction}
+
+\begin{theorem}\label{nec:rates}
+Suppose \eqref{nec:data} holds for
+$\phi(x)=x^\gamma(\log(e+x))^b$, with $0<\gamma<1$ and
+$b\in\mathbb R$. Put
+\[
+ P=\frac1{1-\gamma},\qquad k=2P-1,\qquad
+ B_E(r)=\left(\frac{k}{E}\right)^k(4rP^b)^{k+1}.
+\]
+For $0<h<1$ let $\ell(h)=\log(1/h)$,
+$R(h)=h^{-P}\ell(h)^{bP}$ and $J(h)=h R(h)^2$.
+Then
+\begin{equation}\label{nec:bounds}
+ \liminf_{h\downarrow0}\frac{I(h)}{J(h)}\ge B_E(r),\qquad
+ \limsup_{h\downarrow0}\frac{M(T-h)}{R(h)}
+       \ge\sqrt{kB_E(r)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The weight is eventually increasing since its logarithmic
+derivative multiplied by $x$ tends to $\gamma>0$.
+Thus $G(x)=x\phi(x)$ satisfies \eqref{nec:cost}. For every $A>0$,
+$R(h)\to\infty$ and $\log(e+AR(h))/\ell(h)\to P$.
+It follows, for either sign of $b$, that
+\begin{equation}\label{nec:profile}
+ \frac{G(AR(h))}{J(h)}\longrightarrow A^{1+\gamma}P^b,\qquad
+ -J'(h)=R(h)^2\left(k+\frac{2bP}{\ell(h)}\right).
+\end{equation}
+Indeed $P(1+\gamma)=k$ and $bP(1+\gamma)+b=2bP$.
+
+Fix $c_0<B_E(r)$. We can choose $A>0$, $0<z<4r$ and $B>0$ with
+\begin{equation}\label{nec:choose}
+ c_0< B,\qquad \frac{E}{k}A^2<B<z A^{1+\gamma}P^b .
+\end{equation}
+To see this, put $A_*=(4rkP^b/E)^P$. Then
+$E A_*^2/k=B_E(r)=4r A_*^{1+\gamma}P^b$.
+Choose $A<A_*$ sufficiently close to $A_*$ that $EA^2/k>c_0$,
+then take $z$ close enough to $4r$ and $B$ between the two bounds.
+
+Set $H=BJ$. By \eqref{nec:profile} and \eqref{nec:choose},
+for every sufficiently small $d>0$,
+\[
+ H(d)\le z G(AR(d)),\qquad E A^2 R(d)^2+C_{\mathrm{rem}}\le -H'(d),
+\]
+where $C_{\mathrm{rem}}$ here denotes the fixed remainder in \eqref{nec:cut}
+for the chosen $z$. Thus for all sufficiently small $y,d>0$,
+\begin{equation}\label{nec:comparison}
+ I(y)\le H(d)\quad\Longrightarrow\quad M(T-y)^2\le -H'(d).
+\end{equation}
+
+The independence of the two time variables is important. Given
+small $h>0$ choose $\delta>0$ with $h+\delta$ in the range of
+\eqref{nec:comparison}. The function
+$f(y)=H(y+\delta)-I(y)$ tends to $-\infty$ as $y\downarrow0$.
+Where $f>0$, \eqref{nec:comparison} gives
+$f'=H'(y+\delta)+M(T-y)^2\le0$. If $f(h)>0$, the mean value
+theorem between the last zero and $h$ gives a contradiction.
+Consequently $H(h+\delta)\le I(h)$. Letting $\delta\downarrow0$
+gives $I(h)\ge B J(h)>c_0 J(h)$ for every sufficiently small $h$.
+This proves the first assertion of \eqref{nec:bounds}.
+
+If $M(T-h)\le c_1 R(h)$ eventually for some
+$0\le c_1<\sqrt{kB_E(r)}$, choose $c_1^2/k<c_2<B_E(r)$.
+Then $M(T-h)^2\le -c_2J'(h)$ for all small $h$ by
+\eqref{nec:profile}. Integrating from $h$ to a fixed small time
+remaining gives $I(h)\le c_2J(h)+O(1)$, contradicting the first
+assertion since $J(h)\to\infty$.
+\end{proof}
+
+\paragraph{Optimal orders and the radius test.}
+The integral estimate holds eventually with every smaller constant.
+The bound for $M$ holds along arbitrarily late times with every
+smaller constant. This distinction allows oscillation between peaks.
+In particular $M(T-h)=o(R(h))$ and $I(h)=o(J(h))$ are both
+impossible, excluding any smaller power or, at the same power, any
+smaller logarithmic exponent. Two-sided examples at these orders
+therefore establish optimality of the exponents. This argument does
+not establish attainment of the numerical constants.
+When $b=0$, setting $\gamma=1/s$ recovers the constants of
+\cite[Theorem~9]{XuG}.
+
+An eventual bound $M(T-h)\le C R(h)$ forces
+$\sqrt{kB_E(r)}\le C$ at every admitted radius. Likewise
+$I(h)\le C J(h)$ forces $B_E(r)\le C$. These inequalities pass
+to a finite positive supremum of the admitted radii by continuity,
+including when the series diverges at that supremum. If every positive
+radius is admitted, then $I(h)/J(h)\to\infty$ and
+$\limsup_{h\downarrow0} M(T-h)/R(h)=\infty$.
+Thus a matching upper bound combined with one admitted positive radius
+proves that the initial spectral radius is strictly positive and finite.
+
+\subsection{How much energy must escape?}
+\label{nec:defect-section}
+
+The necessary constants improve when we charge only the energy
+that is missing at the terminal state. Let $P_n^*=\lim_{t\uparrow T}nq_n(t)$
+and $Q_n^*=\lim_{t\uparrow T}p_n(t)$. Both limits exist because the
+energy and the modal equations bound each fixed coordinate and its
+derivative. Define
+\begin{equation}\label{nec:defect}
+ S_*=\sum_n(P_n^*)^2,\qquad
+ E_*=\sum_n(Q_n^*)^2+S_*+\tfrac12 S_*^2,\qquad
+ \Delta=E-E_*.
+\end{equation}
+Taking limits first on finite sets and then over the spectrum proves
+$E_*\le E$. If $E>0$, some initial mode is nonzero and
+$|\mathcal E_n'|\le(C_*-1)n\mathcal E_n$ prevents this mode
+from vanishing at finite time. In that case $E_*>0$ and
+$0\le\Delta<E$. If $E=0$, then $E_*=\Delta=0$.
+Coordinate convergence and boundedness give weak convergence in the
+energy space.
+
+\begin{theorem}\label{nec:defect-clock}
+Retain the hypotheses of Theorem~\ref{nec:general}, together with
+the additional assumptions on the weight or the cost in each
+of the conclusions cited below.
+For any $D>\Delta$, the estimates \eqref{nec:positive},
+\eqref{nec:full}, \eqref{nec:weight} and \eqref{asm:inverse} hold
+with $D$ in place of $E$. The cutoff estimate in \eqref{asm:inverse}
+can then be taken with additive constant zero. The peak conclusion
+\eqref{asm:peaks} holds whenever $\eta\max\{\Delta,A^2\}<4r$.
+\end{theorem}
+
+\begin{proof}
+Choose $\Delta<D_0<D$. For a finite set $F$ write
+$S_F(t)=\sum_{n\in F} n^2q_n(t)^2$ and
+$E_F(t)=\sum_{n\in F}\mathcal E_n(t)+S_F(t)^2/2$.
+Choose $F$ so that the terminal value of $E_F$ exceeds $E-D_0$.
+For all late times that strict inequality persists, so
+\[
+ \sum_{n\notin F}\mathcal E_n(t)
+ =E-E_F(t)-\tfrac12\big(S(t)^2-S_F(t)^2\big)\le D_0.
+\]
+This keeps the nonnegative cross term between the two parts of the
+strain. No convergence of the full strain at $T$ is used.
+
+In the proof of \eqref{nec:cut}, the modes in $F$ contribute at
+most $E\max_{n\in F}n^2$ to $M^2$. Those below $N$ outside $F$
+contribute at most $D_0 N^2$, and the upper tail is still bounded
+by \eqref{nec:moment}. After increasing the minimum cutoff we get
+\begin{equation}\label{nec:defect-cut}
+ U(t)\le zG(N)\quad\Longrightarrow\quad M(t)^2\le D N^2.
+\end{equation}
+The cutoffs and time bounds are uniform for fixed $z<4r$ and
+$D>\Delta$. The proof of Theorem~\ref{nec:general} now uses
+$z'=z$ and $E'=D$ directly, with no need to absorb an additive
+error. The proof of Theorem~\ref{asm:both} gives the inverse estimate
+with zero remainder. For the peak assertion choose $D>\Delta$
+sufficiently close to $\Delta$ that $\eta\max\{D,A^2\}<4r$ and
+apply the same argument.
+\end{proof}
+
+\begin{theorem}\label{nec:defect-rates}
+Assume the hypotheses of Theorem~\ref{nec:rates}, in particular
+\eqref{nec:data} with $r>0$, and retain its notation. If $\Delta>0$, then \eqref{nec:bounds}
+holds with $B_\Delta(r)$ in place of $B_E(r)$, where
+\[
+ B_\Delta(r)=\left(\frac{k}{\Delta}\right)^k(4rP^b)^{k+1}.
+\]
+If $\Delta=0$, then $I(h)/J(h)\to\infty$ and
+$\limsup_{h\downarrow0} M(T-h)/R(h)=\infty$.
+In particular assume either $I(h)\le C J(h)$ along some sequence
+$h\downarrow0$, or $M(T-h)\le C R(h)$ for every sufficiently small
+$h>0$. Then the spectral radius $r_*$ is finite and positive,
+$0<\Delta<E$, and in the respective cases
+\begin{equation}\label{nec:defect-test}
+ B_\Delta(r_*)\le C
+ \qquad\text{or}\qquad
+ \sqrt{kB_\Delta(r_*)}\le C .
+\end{equation}
+The solution has no strong energy trace. Moreover for every
+$\sigma>0$,
+\[
+ \lim_{t\uparrow T}\left(\|A^{1/2+\sigma}u(t)\|_2^2
+                 +\|A^\sigma u_t(t)\|_2^2\right)=\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+The comparison in Theorem~\ref{nec:rates} requires only the
+uniform implication \eqref{nec:cut}. Use \eqref{nec:defect-cut}
+instead to obtain the two bounds with $B_D(r)$ for every
+$D>\Delta$. As $D\downarrow\Delta$ the constants tend to
+$B_\Delta(r)$ if $\Delta>0$ and to infinity if $\Delta=0$.
+Thus either upper estimate forces $\Delta>0$. The same two bounds
+also grow without limit as $r\to\infty$, so $r_*$ is finite.
+Taking admitted radii increasing to $r_*$ gives \eqref{nec:defect-test}
+regardless of convergence of the series at $r_*$.
+
+For completeness fix any frequency cutoff $N$ and take
+$F=\{n\le N\}$. Since $E_F(T)\le E_*$, we have
+$E-E_F(t)\ge\Delta/2$ eventually. On the other hand
+\[
+ E-E_F(t)=\sum_{n>N}\mathcal E_n(t)
+         +\tfrac12 (S(t)+S_F(t))(S(t)-S_F(t))
+ \le C_*\sum_{n>N}\mathcal E_n(t).
+\]
+The resulting lower bound $\Delta/(2C_*)$ on the tail rules out
+strong convergence even along subsequences. Multiplying it by
+$N^{4\sigma}$ bounds the displayed higher-order quantity from
+below at every sufficiently late time. Taking $N$ arbitrarily large
+proves the full limit.
+\end{proof}
+
+\begin{corollary}\label{asm:defect}
+Suppose that $\phi$ is eventually positive and nondecreasing
+and that \eqref{nec:data} holds for some $r>0$. If $M$ is
+unbounded and for some $C>0$ one has $h\le C F_\phi(M(T-h))$ for all sufficiently small
+$h>0$, then the supremum $r_*$ of the admitted radii is finite,
+the terminal defect is positive and
+\[
+ 4r_*\le C\max\{\Delta,\sqrt{\Delta}\},\qquad
+ \Delta\ge \min\{4r_*/C,(4r_*/C)^2\}.
+\]
+In particular the matching of the two clocks already excludes
+strong energy convergence along any sequence approaching $T$.
+\end{corollary}
+
+\begin{proof}
+Use $A=\sqrt D$ in the argument for \eqref{asm:radius}, now
+applying Theorem~\ref{nec:defect-clock} for any $D>\Delta$.
+This gives $4r\le C\max\{D,\sqrt D\}$ for every admitted radius.
+Take the supremum over such radii and then decrease $D$ to
+$\Delta$. The stated lower bound follows by considering which
+entry realizes the maximum. The proof of
+Theorem~\ref{nec:defect-rates} excludes strong convergence
+whenever the defect is positive.
+\end{proof}
+
+\subsection{Mean oscillation forced by the initial radius}
+\label{nec:osc-section}
+
+An upper estimate on the accumulated mass at a single late time
+has consequences throughout the ensuing time interval.
+For $L\ge1$ and $t\le s<T$ put
+\[
+ \mathcal V_L(t,s)=\int_t^s\frac{|c(v)-L|}{\sqrt L}\,dv .
+\]
+The next lemma holds for an arbitrary weight, using only its values
+on the spectrum.
+
+\begin{lemma}\label{nec:osc-mode}
+Suppose \eqref{nec:data} holds, $0<z<4r$ and $D>\Delta$.
+For all sufficiently late $t$ and all sufficiently large $N$ there
+are $s\in(t,T)$ and an integer $n\ge N$ with $\mathcal E_n(0)>0$
+such that
+\begin{align}
+ M(s)^2 &> DN^2,\qquad U(s)\le U(t)+DN^2(T-t),\label{nec:osc-first}\\
+ zn\phi(n)&<U(t)+\min\{DN^2(T-t),2n^2\mathcal V_L(t,s)\}
+ \qquad(1\le L\le C_*).\label{nec:osc-split}
+\end{align}
+The time and frequency are common to all reference stiffnesses.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be a time in $(t,T)$ with $U(v)=U(t)+DN^2(T-t)$,
+which exists by \eqref{nec:ratio}. The mean value theorem gives
+$s\in(t,v)$ with $M(s)^2=DN^2(T-t)/(v-t)>DN^2$.
+Monotonicity gives the second inequality in \eqref{nec:osc-first}.
+
+Choose $z/2<d<2r$ and $\Delta<D_0<D$.
+As in Theorem~\ref{nec:defect-clock}, a fixed finite set of
+modes leaves at most $D_0$ in the tail for all late times.
+If every $n\ge N$ satisfied
+$\mathcal E_n(s)\le C_*^2\mathcal E_n(0)e^{d\phi(n)}$, then
+\eqref{nec:moment} would give $M(s)^2\le D_0N^2+O(1)$, uniformly
+in $s$ and $N$. Thus a mode violating this bound exists at the
+chosen $s$. It must have positive initial energy by \eqref{nec:mode}.
+
+At a reference stiffness $L$ the corresponding energy
+$Y=p_n^2+Ln^2q_n^2$ satisfies
+$|Y'|=|2(L-c)n^2q_np_n|\le n|c-L|Y/\sqrt L$.
+Consequently
+\[
+ \mathcal E_n(s)\le L \mathcal E_n(t)e^{n\mathcal V_L(t,s)}
+ \le C_*^2\mathcal E_n(0)
+       \exp\big(Q(t)/n+n\mathcal V_L(t,s)\big)
+ \qquad(1\le L\le C_*).
+\]
+The strict violation gives
+$d n\phi(n)<Q(t)+n^2\mathcal V_L(t,s)$.
+For all late times $Q\le(d/z)U$ by \eqref{nec:ratio}, and $z/d<2$.
+This proves the second bound inside the minimum.
+Taking the starting time in this comparison to be $s$ gives
+$zn\phi(n)<U(s)$, proving the first one.
+\end{proof}
+
+\begin{theorem}\label{nec:osc}
+In the setting of Theorem~\ref{nec:rates}, assume
+$I(h)\le C J(h)$ along some sequence $h\downarrow0$.
+Write $r_*$ for the initial radius, and put $m=4r_*P^b$, $\alpha=1+\gamma$.
+For any $0<A<B$ satisfying
+\[
+ C<m A^\alpha,\qquad C+\Delta A^2<m B^\alpha ,
+\]
+set
+\begin{equation}\label{nec:osc-K}
+ K=\min\left\{\frac{m A^\alpha-C}{2A^2},
+                  \frac{m B^\alpha-C}{2B^2}\right\}>0 .
+\end{equation}
+For every $w<K$ and all sufficiently small $h>0$ with
+$I(h)\le C J(h)$, there exists $s\in(T-h,T)$ such that
+\begin{equation}\label{nec:osc-mean}
+ \mathcal V_L(T-h,s)>wh\qquad (1\le L\le C_*).
+\end{equation}
+In particular,
+\begin{equation}\label{nec:osc-limit}
+ \limsup_{t\uparrow T}\frac{|c(t)-L|}{\sqrt L}\ge K
+ \qquad(L\ge1).
+\end{equation}
+Thus the stiffness has no limit at $T$. If instead the stiffness
+does have a limit and there is a positive initial radius, then
+$I(h)/J(h)\to\infty$ and $\limsup M(T-h)/R(h)=\infty$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{nec:defect-rates} gives a finite positive $r_*$,
+so the conditions can always be met by choosing $A$ first
+and then $B$. By strictness, choose $D>\Delta$, an admitted
+$r<r_*$ and $0<z<4r$ such that
+\[
+ C+D A^2<zP^bB^\alpha,\qquad
+ C+2w x^2<zP^b x^\alpha\quad(x=A,B).
+\]
+Apply Lemma~\ref{nec:osc-mode} at $t=T-h$ and $N=A R(h)$.
+It gives $zn\phi(n)<(C+D A^2)J(h)$, so by \eqref{nec:profile}
+and eventual monotonicity, $n<B R(h)$.
+For $A\le x\le B$,
+\[
+ \frac{z xR(h)\phi(xR(h))}{J(h)}
+ =z x^\alpha
+   \left(\frac{\log(e+xR(h))}{\ell(h)}\right)^b .
+\]
+The logarithmic factor converges uniformly to $P^b$ by comparison
+with its endpoint values. With $zP^b$ decreased slightly to a
+positive constant $k_0$, the endpoint inequalities still hold.
+Concavity of $u\mapsto k_0u^{\alpha/2}$ on $[A^2,B^2]$ gives
+$C+2wx^2\le k_0 x^\alpha$ on the whole interval.
+At $x=n/R(h)$ this yields
+\[
+ I(h)+2wn^2h\le zn\phi(n).
+\]
+Equation \eqref{nec:osc-split} now proves \eqref{nec:osc-mean}.
+
+For $L\in[1,C_*]$, any eventual bound
+$|c-L|\le w\sqrt L$ with $0<w<K$ contradicts \eqref{nec:osc-mean}
+along the given sequence. For $L>C_*$, the function
+$\sqrt L-c/\sqrt L$ increases with $L$ and the same conclusion
+follows at $C_*$. This proves \eqref{nec:osc-limit}. Any eventual
+interval $[a,b']$ with $a\ge1$ containing $c$ therefore satisfies
+$b'-a\ge2K\sqrt{(a+b')/2}$. In particular, convergence of $c$
+precludes every bounded subsequence of $I/J$. An eventual upper
+bound for $M/R$ would give an eventual bound for $I/J$ by
+integration, proving the last assertion.
+\end{proof}
+
+\subsection{Recovering the initial spectrum from an upper growth bound}
+\label{nec:spectrum}
+
+The growth restriction also acts on individual initial Fourier modes.
+Write $a_n=\mathcal E_n(0)$. Define a cost using only modes present
+in the initial data,
+\[
+ \mathcal G(x)=\inf_{\substack{n\ge x\\ a_n>0}}
+                   n\max\{1,-\log a_n\}.
+\]
+Every such tail is nonempty. Otherwise all sufficiently high modes
+would vanish identically by \eqref{nec:mode}, and the energy bound
+would keep $M$ bounded. The function $\mathcal G$ is nondecreasing
+and $\mathcal G(x)\ge x$.
+
+\begin{theorem}\label{nec:recover}
+For every $D>\Delta$ and $0<z<2$, all sufficiently small
+$h>0$ have the following property. For every $N>0$ there exists
+an integer $n\ge N$ with $a_n>0$ and
+\begin{equation}\label{nec:recover-mode}
+ z n\max\{1,-\log a_n\}<I(h)+D h N^2 .
+\end{equation}
+No assumption on the initial spectral radius is needed.
+\end{theorem}
+
+\begin{proof}
+Use the weight $\psi(x)=\mathcal G(x)/x$ for $x>0$.
+At every $n$ with $a_n>0$, $\psi(n)\le\max\{1,-\log a_n\}$.
+Fix $0<d<1$. If $\psi(n)\le1+2\log n/(1-d)$, then
+$e^{d\psi(n)}a_n\le e^d n^{2d/(1-d)}a_n$.
+In the opposite case $e^{d\psi(n)}a_n\le n^{-2}$.
+Thus $\psi$ admits every radius below $1/2$ by the polynomial
+moments. Monotonicity gives \eqref{nec:cost} for
+$G=\mathcal G$ and $\phi=\psi$.
+
+Choose $z<w<2$ and an admitted radius $r>w/4$. If
+$I(h)\le w\mathcal G(N)$, the defect version of \eqref{nec:full}
+and the lower bound
+$2\int_N^\infty\mathcal G(v)v^{-3}\,dv\ge\mathcal G(N)/N^2$
+give
+\[
+ w\mathcal G(N)\le I(h)+DhN^2 .
+\]
+This is automatic for $I(h)>w\mathcal G(N)$. Initially this argument
+holds uniformly for $N\ge N_0$ and small $h$. By \eqref{nec:ratio},
+$I(h)>w\mathcal G(N_0)$ eventually, covering all smaller cutoffs too.
+Since $z<w$ and $\mathcal G(N)>0$, the infimum property gives
+\eqref{nec:recover-mode}.
+\end{proof}
+
+\paragraph{Why this is the maximal normalisation.}
+The weight $\psi$ has spectral radius exactly $1/2$ and its endpoint
+series diverges. For every $N$ choose a positive mode $n\ge N$ with
+\[
+ n\max\{1,-\log a_n\}<\mathcal G(N)+1\le\mathcal G(n)+1 .
+\]
+Then $e^{\psi(n)}a_n>e^{-1/n}\ge e^{-1}$, so the endpoint terms
+fail to tend to zero.
+
+Conversely, if any weight $\phi$ admits $r>0$ and $G$ satisfies
+\eqref{nec:cost}, then
+\[
+ 2rG(x)\le\mathcal G(x)\qquad\text{for all sufficiently large }x.
+\]
+Indeed, at each sufficiently large active mode
+$2r\phi(n)\le-\log a_n$ by \eqref{nec:data}. Take the infimum over
+$n\ge x$. In the other direction, the displayed inequality alone
+ensures that the weight $G(x)/x$ admits each $0<s<r$, by comparison
+with $\psi$ at the radius $s/(2r)<1/2$. This also explains the
+coefficient two in the limiting choice of $z$ in
+\eqref{nec:recover-mode}.
+
+\begin{corollary}\label{nec:density}
+Assume \eqref{nec:data} for the power-logarithmic weight of
+Theorem~\ref{nec:rates} and $I(h)\le C J(h)$ eventually. Fix any
+$A>0$ and any $K>0$ satisfying
+\begin{equation}\label{nec:density-cost}
+ C+\Delta A^2<2K A^{1+\gamma}P^b .
+\end{equation}
+For every sufficiently large real $x$ some integer $n$ satisfies
+\begin{equation}\label{nec:band}
+ x\le n<\frac{K}{2r}x,\qquad
+ e^{-K\phi(x)}<a_n\le e^{-2r\phi(n)} .
+\end{equation}
+In particular this conclusion holds for some fixed $K>2r$ whenever
+$M(T-h)=O(R(h))$.
+\end{corollary}
+
+\begin{proof}
+Choose $D>\Delta$ sufficiently close to $\Delta$ and $z<2$
+sufficiently close to $2$ so that
+$C+DA^2<z K A^{1+\gamma} P^b$.
+At $x=AR(h)$, the right side of \eqref{nec:recover-mode} with
+$N=x$ is at most $(C+DA^2)J(h)$, which is strictly smaller than
+$zKx\phi(x)$ by \eqref{nec:profile} for all sufficiently small $h$.
+The continuous function $h\mapsto AR(h)$ tends to infinity at zero,
+so these values include every sufficiently large $x$. Hence for
+each such $x$ a positive mode with $n\ge x$ satisfies
+\[
+ n(-\log a_n)<Kx\phi(x).
+\]
+For large $n$, summability in \eqref{nec:data} gives
+$2r\phi(n)\le-\log a_n$. Since $\phi(n)\ge\phi(x)>0$,
+the last two inequalities give \eqref{nec:band}. Finally the assumed
+mass upper bound implies $I(h)=O(J(h))$ by integration as in the
+proof of Theorem~\ref{nec:rates}.
+\end{proof}
+
+In particular an initial spectrum with arbitrarily large multiplicative
+gaps cannot realise the matching upper growth bounds. Even nonzero modes
+inside those gaps do not help if they all lie below the exponential
+threshold in \eqref{nec:band} for every fixed choice of $K$ along
+arbitrarily large starting frequencies.
+
+\subsection{Loss of radius between the initial and terminal data}
+\label{nec:transfer-section}
+
+Write $a_n=\mathcal E_n(0)$ and
+$a_n^*=(P_n^*)^2+(Q_n^*)^2$ using the coordinates of
+\eqref{nec:defect}. The terminal radius is defined by the same
+weighted sum as in \eqref{nec:data}, with $a_n^*$ replacing $a_n$.
+For the power-logarithmic weight let
+\[
+ \Lambda_A(C)=\frac{C/2+(C_*-1)A^2}{2 A^{1+\gamma}P^b}
+ \qquad(A>0).
+\]
+
+\begin{theorem}\label{nec:transfer}
+Let $M$ be unbounded on the finite interval $[0,T)$ and take
+$r,s\ge0$. Suppose $I(h)\le C J(h)$ eventually, with $C>0$.
+For every $A>0$ and $r-s>\Lambda_A(C)$, summability at
+radius $r$ at either endpoint implies summability at radius $s$
+at the other. In particular, both radii are finite and
+\[
+ |r_{\rm in}-r_{\rm end}|\le\Lambda_A(C).
+\]
+If $M(T-h)\le B R(h)$ eventually, both conclusions hold with
+$C=B^2/k$.
+\end{theorem}
+
+\begin{proof}
+Taking the lower differential bound for the same corrected
+logarithm used in \eqref{nec:mode} gives
+\[
+ \mathcal E_n(0)\le C_* \mathcal E_n(t)e^{Q(t)/n}.
+\]
+Indeed the absolute value of the derivative of $L+\beta x$
+is bounded by $M^2/(2n)$, and the two endpoint terms have the
+same bounds for either sign. A mode with initial energy zero is
+identically zero. For the remaining interval, use
+$|\mathcal E_n'|\le(C_*-1)n\mathcal E_n$ in both directions.
+Thus each of $a_n,a_n^*$ is at most the other multiplied by
+\[
+ C_*\exp\!\left(\frac{Q(T-h)}{n}+(C_*-1)nh\right).
+\]
+For any $d>1/2$, equation \eqref{nec:ratio} gives
+$Q(T-h)\le d C J(h)$ eventually. Choose $d$ sufficiently close
+to $1/2$ that $dC+(C_*-1)A^2<2(r-s)A^{1+\gamma}P^b$.
+As in the proof of \eqref{nec:band}, each sufficiently large $n$
+can be written $n=A R(h)$ with $h$ small. For this choice,
+\[
+ Q(T-h)+(C_*-1)n^2h
+ \le [dC+(C_*-1)A^2]J(h)<2(r-s)n\phi(n)
+\]
+by \eqref{nec:profile}. Multiplying the comparison in either
+direction by $e^{2s\phi(n)}$ proves the summability assertions.
+
+An infinite initial radius would contradict the integral upper
+bound by Theorem~\ref{nec:rates}. An infinite terminal radius would
+force an infinite initial radius by the transfer just proved.
+Taking suprema gives the claimed difference bound, also when one
+radius is zero. Finally a mass upper bound gives the integral
+estimate for each $C>B^2/k$. Let $C$ decrease to this endpoint,
+retaining the strict inequality when transferring individual series.
+\end{proof}
+
+\subsection{Transfer with a moving reference stiffness}
+\label{nec:mean-section}
+
+Say that $\omega\ge0$ bounds the mean distortion if, for every
+$\nu>\omega$ and every sufficiently small $h>0$, there exists
+$L_h\in[1,C_*]$ such that
+\begin{equation}\label{nec:distortion}
+ \mathcal V_{L_h}(T-h,s)\le\nu h\qquad (T-h<s<T).
+\end{equation}
+In particular the reference stiffness may depend on $h$.
+
+\begin{theorem}\label{nec:mean-transfer}
+All conclusions of Theorem~\ref{nec:transfer} hold with
+\[
+ \Lambda_{A,\omega}(C)=
+   \frac{C/2+\omega A^2}{2A^{1+\gamma}P^b}
+\]
+in place of $\Lambda_A(C)$ for any such $\omega$.
+In the setting of Theorem~\ref{nec:osc}, every such $\omega$
+satisfies $K\le\omega$ for every pair of scales in
+\eqref{nec:osc-K}.
+\end{theorem}
+
+\begin{proof}
+The reference energy in the proof of Lemma~\ref{nec:osc-mode}
+obeys the same estimate in reverse since the bound on its
+derivative holds in absolute value. Apply it at $L_h$ and let
+$s\uparrow T$. By \eqref{nec:distortion}, each of
+$\mathcal E_n(T-h)$ and $a_n^*$ is bounded by the other
+multiplied by $C_*e^{\nu n h}$. The comparison on the earlier
+interval is unchanged. Thus the factor in the transfer proof
+becomes
+\[
+ C_*^2\exp\!\left(\frac{Q(T-h)}n+\nu n h\right).
+\]
+Given $r-s>\Lambda_{A,\omega}(C)$ choose $\nu>\omega$ close
+enough that $r-s>\Lambda_{A,\nu}(C)$. The argument of
+Theorem~\ref{nec:transfer} applies verbatim with this new factor.
+For the last assertion suppose $\omega<w<K$. Equation
+\eqref{nec:distortion} with $\nu=w$ contradicts \eqref{nec:osc-mean}
+at arbitrarily small times in the given sequence.
+\end{proof}
+
+To obtain an explicit coefficient, put
+\[
+ a=1+S_*,\qquad d=\sqrt{a^2+2\Delta}-a,\qquad L_*=a+d/2.
+\]
+Taking finite projections of the displacement and velocity separately
+shows that $a-o(1)\le c(t)\le a+d+o(1)$ as $t\uparrow T$.
+Indeed the lower bound follows from the terminal strain, and
+$c^2=1+2(E-\sum_n p_n^2)$ gives the upper one from the terminal
+kinetic energy. The whole interval $[a,a+d]$ lies in $[1,C_*]$.
+Thus \eqref{nec:distortion} holds with $L_h=L_*$ and
+\begin{equation}\label{nec:mean-center}
+ \omega=\frac{d}{2\sqrt{L_*}}=\frac{\Delta}{2 L_*\sqrt{L_*}},
+ \qquad 2K L_*\sqrt{L_*}\le\Delta
+\end{equation}
+where the inequality applies under the hypotheses of
+Theorem~\ref{nec:osc}.
+
+\subsection{A terminal virial identity}
+\label{nec:virial-section}
+
+The energy defect fixes a quadratic average of the stiffness.
+This holds for every smooth solution with its weak terminal
+coordinates, independently of spectral weights and growth estimates.
+Write
+\[
+ a=1+S_*,\qquad G_a(x)=2a(x-a)+\tfrac32(x-a)^2 .
+\]
+
+\begin{theorem}\label{nec:virial}
+For $0<h<T$ one has
+\begin{align}
+ \sup_{T-h\le s\le T}
+ \left|\int_{T-h}^{s} \big(\Delta-G_a(c(v))\big)\,dv\right|&=o(h),
+   \label{nec:virial-uniform}\\
+ \lim_{h\downarrow0}\frac1h\int_{T-h}^T G_a(c(v))\,dv&=\Delta .
+   \label{nec:virial-average}
+\end{align}
+The polynomial equation $G_a(L)=\Delta$ has a unique solution
+$L\in[a,C_*]$.
+\end{theorem}
+
+\begin{proof}
+Fix $H>0$ and keep the cutoff $H/h$ constant over the interval.
+Write $S_{\rm lo}(v)$ and $V_{\rm lo}(v)$ for the sums of
+$n^2q_n(v)^2$ and $p_n(v)^2$, respectively, over $n\le H/h$.
+Then uniformly for $T-h\le v<T$,
+\begin{equation}\label{nec:virial-low}
+ S_{\rm lo}(v)\longrightarrow S_*,
+ \qquad V_{\rm lo}(v)\longrightarrow \sum_n(Q_n^*)^2.
+\end{equation}
+Indeed, at these frequencies the unit-stiffness energy comparison
+between $v$ and the endpoint gives
+$\mathcal E_n(v)\le e^{(C_*-1)H}a_n^*$.
+For fixed $H$ this is summable in $n$, and each fixed coordinate
+converges. Splitting off an arbitrarily small tail proves the
+claimed uniformity.
+
+For the remaining modes use the virial
+\[
+ Y(v)=\sum_{n>H/h}q_n(v)p_n(v),
+ \qquad |Y(v)|\le\frac{hE}{2H}.
+\]
+Here $2n|q_np_n|\le\mathcal E_n$. Differentiating on compact
+subintervals of $(0,T)$ gives
+\begin{align*}
+ Y' &= \sum_{n>H/h}(p_n^2-cn^2q_n^2)\\
+    &= E-S-\tfrac12S^2 -V_{\rm lo}-c(S-S_{\rm lo})\\
+    &= \Delta-G_a(c)+\sum_n(Q_n^*)^2-V_{\rm lo}
+           +c(S_{\rm lo}-S_*).
+\end{align*}
+On any compact subinterval \eqref{nec:mode} bounds the absolute
+values of the differentiated summands by a fixed multiple of
+$\mathcal E_n(0)$, justifying termwise differentiation.
+The last two differences tend to zero uniformly by
+\eqref{nec:virial-low}. Integration gives
+\[
+ \left|\int_{T-h}^{s}\big(\Delta-G_a(c(v))\big)\,dv\right|
+ \le h E/H +o_H(h)
+ \qquad (T-h\le s<T).
+\]
+As the integrand is bounded, this extends to $s=T$ even without
+a limit for $c$. First let $h\downarrow0$ and then $H\to\infty$.
+This proves \eqref{nec:virial-uniform} and hence
+\eqref{nec:virial-average}.
+Finally $a^2+2\Delta\le C_*^2$, so
+$G_a(a)=0\le\Delta\le G_a(C_*)$. The function $G_a$ is
+strictly increasing on $[a,C_*]$, proving the root assertion.
+\end{proof}
+
+\begin{theorem}\label{nec:virial-excursions}
+Let $L$ be this root. Under the hypotheses of Theorem~\ref{nec:osc},
+choose $K$ as in \eqref{nec:osc-K}. For any
+\[
+ 0<\delta<\frac{K\sqrt L}{3C_*}
+\]
+and every sufficiently small $h>0$ satisfying $I(h)\le C J(h)$,
+the stiffness takes values both below $L-\delta$ and above
+$L+\delta$ on $[T-h,T)$.
+\end{theorem}
+
+\begin{proof}
+Take $3C_*\delta/\sqrt L<w<K$.
+For $1\le c\le C_*$ we have
+\[
+ R_c:=\Delta-G_a(c)=\left(\tfrac32(c+L)-a\right)(L-c).
+\]
+The factor in parentheses lies between $2$ and $3C_*$.
+Hence $2|c-L|\le |R_c|$. If $c\le L+\delta$ then
+$|R_c|\le6 C_*\delta+R_c$. If $c\ge L-\delta$ then
+$|R_c|\le6 C_*\delta-R_c$. Either restriction throughout
+$[T-h,T)$ would imply, at the time $s$ in \eqref{nec:osc-mean},
+\[
+ 2w\sqrt L\, h
+ <2\int_{T-h}^s |c(v)-L|\,dv
+ \le 6C_*\delta h+o(h)
+\]
+by \eqref{nec:virial-uniform}. This contradicts the choice of $w$.
+\end{proof}
+
+\subsection{A strong left derivative at the weak terminal trace}
+
+\begin{theorem}\label{nec:terminal-derivative}
+For every smooth solution on $[0,T)$, let $(u_*,v_*)$ be its weak
+terminal state, with sine coefficients $P_n^*/n$ and $Q_n^*$ as in
+\eqref{nec:defect}. Extend the displacement by $u(T)=u_*$.
+Then $u$ has strong left derivative $v_*$ in $L^2$ at $T$,
+\[
+ \lim_{h\downarrow0}
+ \left\|\frac{u_*-u(T-h)}{h}-v_*\right\|_{L^2}=0 .
+\]
+This conclusion allows a positive energy defect.
+\end{theorem}
+
+\begin{proof}
+Write $a_n^*=(P_n^*)^2+(Q_n^*)^2$ and
+\[
+ d_n(h)=\frac{P_n^*/n-q_n(T-h)}h-Q_n^* .
+\]
+Since $q_n'=p_n$ and $p_n(t)\to Q_n^*$, each fixed $d_n(h)$ tends
+to zero. For any $K>0$ we claim that
+\begin{align}
+ d_n(h)^2 &\le B_K a_n^*+\frac{3}{K^2}\mathcal E_n(T-h),
+       \label{nec:quotient-maj}\\
+ B_K &=2\big(e^{(C_*-1)K}+1\big)+\frac{3}{K^2}+3 .\notag
+\end{align}
+For $nh\le K$, the inequality
+$|\mathcal E_n'|\le (C_*-1)n\mathcal E_n$ gives
+$\mathcal E_n(s)\le e^{(C_*-1)K}a_n^*$ on $[T-h,T)$.
+The mean value theorem now bounds $d_n(h)^2$ by
+$2(e^{(C_*-1)K}+1)a_n^*$. For $nh>K$, expand the three terms
+in $d_n(h)$ and use the sum of three squares to obtain
+\[
+ d_n(h)^2\le
+ \frac{3}{K^2}\big((P_n^*)^2+n^2q_n(T-h)^2\big)+3(Q_n^*)^2 .
+\]
+This proves \eqref{nec:quotient-maj}.
+
+The series of $\min\{d_n(h)^2,B_Ka_n^*\}$ tends to zero by dominated
+convergence for each fixed $K$. By \eqref{nec:quotient-maj} and
+the energy bound, the sum of the discarded terms is at most
+$3E/K^2$. Letting $K\to\infty$ gives $\sum_n d_n(h)^2\to0$.
+Parseval's identity proves the assertion.
+\end{proof}
+
+The limit controls displacement quotients. It requires neither
+strong convergence of $u_t(t)$ in $L^2$ nor strong convergence of
+the full state in the energy space.
+
+\subsection{Matching the sampled cutoff and passage integral}
+\label{iv:matching-section}
+
+Use the profiles of \eqref{nat:window}, with $ad>1$, and the
+minorant $\psi(x)=\inf_{y\ge x}\phi(y)$.
+For $K_0\ge0$ take the sampled envelope $G$ of
+Section~\ref{nec:section}. For $z>0$ and $B\ge zG(1)$ put
+\[
+ N(h)=\inf\{x\ge0:zG(x)\ge I(h)\},\qquad
+ \mathcal L_z(B)=2\int_0^\infty\frac{(zG(v)-B)_+}{v^3}\,dv .
+\]
+Here $N$ depends on $z$ and $K_0$. We write $M=M(T-h)$.
+
+\begin{theorem}\label{iv:matching}
+Under \eqref{nat:window} one has $J_G(x)\asymp F_\psi(x)$
+as $x\to\infty$. There exists $c>0$, independent of the solution,
+$r$ and $z$, with the following property.
+For every smooth solution with unbounded $M$ on $[0,T)$
+with an initial radius $r>0$ admitted at $\phi$, every $0<z<4r$ and every
+$D>\Delta$, as $h\downarrow0$ one has $N=N(h)\to\infty$,
+$I(h)\asymp N\phi(N)$ and eventually
+\begin{equation}\label{iv:universal}
+ M^2\le D N^2,\qquad 0<c z J_G(N)\le\mathcal L_z(I(h))\le D h.
+\end{equation}
+
+On the common grid of Theorem~\ref{thm:schedule}, suppose
+$\mathcal C_2$ of \eqref{sch:test} holds as well. There exists a single solution
+with the conclusions of that theorem for which, simultaneously
+for all fixed $K_0\ge0$, $z>0$ and $\sigma>0$,
+\begin{equation}\label{iv:sampled}
+\begin{aligned}
+ I(h)&\asymp M\phi(M),& M&\asymp N(h),\\
+ Z_\sigma(T-h)&\asymp N(h)^{4\sigma},&
+ h&\asymp J_G(M)\asymp J_G(N(h))\asymp\mathcal L_z(I(h)).
+\end{aligned}
+\end{equation}
+These estimates hold throughout a terminal interval which may
+depend on the fixed $K_0,z,\sigma$.
+In particular the hypotheses of Corollary~\ref{nat:oscillations}
+suffice for both assertions with the original physical weight.
+\end{theorem}
+
+\begin{proof}
+First there are constants $p,P>0$ with
+$p x\psi(x)\le G(x)\le P x\psi(x)$ for $x\ge1$.
+Every sample $n\ge x$ costs at least $x\psi(x)$.
+For $a^j\le x<a^{j+1}$ take $n=\lfloor x\rfloor+1\le2x$.
+The windows give $\phi(n)\le C a^j w_j$ and $\psi(x)\ge c_1 a^j w_j$.
+Also $a^jw_j\ge(ad)^j\ge1+j(ad-1)$, whence
+$1+K_0\log n\le1+K_0(\log(2a)+j\log a)=O(a^j w_j)$.
+This sample proves the upper estimate.
+
+Choose $R>1$ with $pR\ge2P$. Then $G(Rx)\ge2G(x)$.
+The tail integral of $G(v)v^{-3}$ is finite by comparison
+with $F_\psi$, which is finite by \eqref{asm:tail} and summability
+of the waits. Thus \eqref{asm:increments} and positivity give
+$G(x)/x^2\le R^2J_G(x)$ and
+\[
+ J_G(x)\le 2\int_x^\infty G(v)v^{-3}\,dv\le(1+R^2)J_G(x).
+\]
+This proves $J_G\asymp F_\psi$. For every fixed $V>0$ and
+$a^j\le x<a^{j+1}$, the points $Va^kx$ lie in fixed windows
+at index $j+k$. Hence
+\[
+ G(Vx)\asymp x\phi(x),\qquad
+ J_G(Vx)\asymp F_\psi(Vx)\asymp\sum_{k\ge j}w_k
+\]
+by \eqref{asm:tail}. In particular $J_G(2x)\ge cJ_G(x)$
+eventually with a fixed $c>0$.
+
+For $N=N(h)$ large, the definition of the inverse gives
+$zG(N/2)< I(h)\le zG(2N)$, so $I(h)\asymp N\phi(N)$.
+For large $x$ the exact identity
+$\mathcal L_z(zG(x))=zJ_G(x)$ follows by splitting at $x$.
+Since the integrand decreases with the level,
+\begin{equation}\label{iv:bracket}
+ zJ_G(2N)\le \mathcal L_z(I(h))\le zJ_G(N/2).
+\end{equation}
+These inequalities give finiteness and apply also at jumps.
+Indeed, if $I(h)>zG(1)$ and $n$ is the first positive
+integer with $zG(n)\ge I(h)$, the set in the definition of $N(h)$
+is $(n-1,\infty)$. Its infimum is $n-1$ and $zG(N(h))<I(h)$.
+This explains the use of a bracket in \eqref{iv:bracket}.
+Now Theorems~\ref{asm:both} and~\ref{nec:defect-clock} give
+$N\to\infty$, the mass bound and the upper bound in
+\eqref{iv:universal}. The lower bound follows from \eqref{iv:bracket}.
+
+For the construction put $P_j=a^{2j}w_j$. By \eqref{eq:partition}
+and \eqref{eq:bandrate}, a complete interval contributes
+$\asymp P_j$ to the integral of $M^2$. Since
+$aP_j\le P_{j+1}\le a^2P_j$, summing through the current interval
+gives an upper bound $O(P_j)$, while the previous interval supplies
+a lower bound of order $P_j$. Thus even at the joins
+\[
+ I(h)\asymp P_j\asymp M\phi(M)\asymp M\psi(M),
+ \qquad Z_\sigma(T-h)\asymp M^{4\sigma}.
+\]
+Write $mM\psi(M)\le I(h)\le CM\psi(M)$.
+Choose $0<A\le1\le B$ with $APz<m$ and $Bpz\ge C$.
+Monotonicity of $\psi$ gives
+$zG(AM)<I(h)\le zG(BM)$ for large $M$.
+Therefore $AM\le N(h)\le BM$. As $M\asymp a^j$, the window
+argument above applies at $M$, $N$ and their fixed multiples.
+It gives $J_G(M)\asymp J_G(N)\asymp\sum_{k\ge j} w_k\asymp h$.
+Equation~\eqref{iv:bracket} completes \eqref{iv:sampled}.
+\end{proof}
+
+The passage integral itself can be evaluated using only samples.
+For $B\ge zG(1)$ the integrand vanishes on $(0,1]$. On $(1,\infty)$
+it is bounded by $zG(v)/v^3$, which is integrable by the preceding
+comparison. Thus one has the convergent expansion
+\begin{equation}\label{iv:level-series}
+ \mathcal L_z(B)=\sum_{n=2}^\infty (zG(n)-B)_+
+      \left(\frac1{(n-1)^2}-\frac1{n^2}\right).
+\end{equation}
+Indeed the set of eligible integer frequencies is constant on
+$(n-1,n]$, so $G(v)=G(n)$ there. The cell $(0,1]$ contributes
+zero. Integrating $2v^{-3}$ over the other cells gives the formula.
+The same identity holds for any sampled envelope whenever the
+integral is finite.
+
+\subsection{A criterion on the physical integers}
+\label{iv:integer-section}
+
+The preceding comparison has a version in which the hypotheses
+involve no real interpolation. Let $v=(v_n)_{n\ge1}$ be real, and
+write $W_n=v_n/n$.
+
+\begin{theorem}\label{iv:integer}
+A profile satisfying $\mathcal C_2$ and \eqref{nat:window} at the
+positive integers alone, with $\phi(n)=v_n$, exists on some grid
+if and only if $v_1>0$ and the following three conditions hold.
+\begin{align}
+ &\exists b\in\mathbb N,\ b\ge2\quad v_{bn}\ge 2v_n
+     &&(n\ge1),\label{iv:integer-growth}\\
+ &\exists C>0\quad W_m\le C W_n
+     &&(m\ge n\ge1),\label{iv:integer-duration}\\
+ &\forall\varepsilon>0\ \exists B>0\quad
+     \log m\ge Bv_n\ \Longrightarrow\
+     (\log m) W_m\le\varepsilon W_n
+     &&(n,m\ge1).\label{iv:integer-log}
+\end{align}
+In this case such a profile exists on every grid, and
+Theorem~\ref{iv:matching} applies to $\phi(x)=v_{\lceil x\rceil}$
+for $x>0$. Every test of the initial spectrum uses $v_n$ itself.
+\end{theorem}
+
+\begin{proof}
+Since $x\le\lceil x\rceil<x+1$, a window $[Va^j,Ua^j]$
+is mapped inside $[Va^j,(U+1)a^j]$. Thus testing the profile
+on the integers is equivalent to testing the ceiling extension
+on real arguments. If there is a profile, Corollary~\ref{nat:oscillations}
+gives \eqref{nat:growth}--\eqref{nat:tail} for this extension.
+The last two conditions restrict directly to the integers.
+For the first, write $\phi(x)\le D\phi(y)$ for $1\le x\le y$
+as in the proof of that corollary. If $b_0$ is the factor in
+\eqref{nat:growth}, choose $k$ with $2^k>2D$. Then
+$2^k\phi(x)\le\phi(b_0^k x)\le D\phi(y)$ for $y\ge b_0^k x$.
+This gives \eqref{iv:integer-growth} with any integer $b\ge b_0^k$,
+$b\ge2$.
+
+Conversely \eqref{iv:integer-growth} gives $v_{b^j}>0$, and
+\eqref{iv:integer-duration} then gives $v_n>0$ by taking $b^j\ge n$.
+Choose $k\ge1$ so that $2^k\ge4C$. For $x\ge1$ put
+$n=\lceil x\rceil$ and $m=\lceil b^k x\rceil$.
+Since $m\le b^k n\le2m$,
+\[
+ 4C v_n\le 2^k v_n\le v_{b^k n}\le2C v_m .
+\]
+This proves \eqref{nat:growth} for $\phi$ at dilation $b^k$.
+Also $W_n\le\phi(x)/x\le2W_n$, and the ceiling is nondecreasing.
+Thus \eqref{nat:durations} holds with constant $2C$.
+Apply \eqref{iv:integer-log} at $n=\lceil x\rceil$,
+$m=\lceil y\rceil$ with tolerance $\varepsilon/2$ and use
+$\log y\le\log m$ to get \eqref{nat:tail}.
+Corollary~\ref{nat:oscillations} gives the assertion on every grid.
+\end{proof}
+
+\begin{corollary}\label{iv:integer-tail}
+Under the criterion of Theorem~\ref{iv:integer}, the series
+$\sum_{n\ge1}v_n/n^2$ converges. Put
+\[
+ Q_v(x)=\sum_{n>x}\frac{v_n}{n^2}.
+\]
+Then $Q_v(x)\asymp J_G(x)$ as $x\to\infty$. In the necessary
+estimate \eqref{iv:universal} we have $c' z Q_v(N)\le Dh$
+for some $c'>0$ independent of the solution, $z$ and $r$.
+The same solution as in \eqref{iv:sampled} satisfies
+\[
+ Q_v(M(T-h))\asymp Q_v(N(h))\asymp h.
+\]
+\end{corollary}
+\begin{proof}
+For the ceiling extension take the minorant $\psi$ above.
+Fix $K>0$ with $\psi(n)\le v_n\le K\psi(n)$ on the positive integers.
+Integrating the two endpoint bounds on $[n,n+1]$ and using
+\eqref{iv:integer-duration} gives
+\[
+ \frac{v_{n+1}}{CK(n+1)^2}
+ \le\frac{\psi(n)}{n(n+1)}
+ \le F_\psi(n)-F_\psi(n+1)
+ \le\frac{\psi(n+1)}{n(n+1)}
+ \le\frac{2v_{n+1}}{(n+1)^2}.
+\]
+Since $F_\psi$ decreases to zero, summing from $n=\lfloor x\rfloor$
+for $x\ge1$ proves convergence and
+$Q_v(x)\asymp F_\psi(\lfloor x\rfloor)$.
+Here $\lfloor x\rfloor\ge x/2$, so the window comparison of
+Theorem~\ref{iv:matching} gives
+$F_\psi(\lfloor x\rfloor)\asymp F_\psi(x)\asymp J_G(x)$.
+The two assertions follow from \eqref{iv:universal} and
+\eqref{iv:sampled}.
+\end{proof}

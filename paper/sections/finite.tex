@@ -1,0 +1,330 @@
+\section{A finite system with prescribed counts}\label{sec:finite}
+
+We prove Theorem~\ref{thm:schedule} by constructing exact solutions
+on finite subsets of one fixed integer spectrum. A trial consists of
+many short arcs, with a separate initial condition for each arc.
+A continuous map first matches the active coordinates and keeps
+the remaining ones in small balls. We can then estimate the actual
+propagators on long intervals. This permits removal of the artificial
+constraints and a choice of integers that works at every cutoff.
+
+The connections, the local inversion and the method of selecting
+counts are from \cite{Xu,XuG}. We state the inputs we need, check
+their uniformity under a change of schedule, and give the additional
+argument for the squared phase test in Section~\ref{sec:transfer}.
+The main change is to compare actual returns several generations
+apart. Grouping them into periods gives a cancellation even when
+different visits have different numbers of returns.
+
+\subsection{Finite problems and their local flows}\label{subsec:trial-selection}
+
+We use the four connections of \cite[Proposition~3]{Xu}, with the
+section choices and persistence on a small compact frequency box
+of \cite[Section~2.1]{XuG}. The number $1<a<18/5$ comes from
+these connections. Fix a profile $w$ on this grid as in
+Theorem~\ref{thm:schedule}. Write $j(m)=\lfloor m/4\rfloor$.
+A cutoff $N\ge1$ retains the edges $0\le m<4N$, the marks
+$0\le m\le4N$, and the labels $F_\ell,G_\ell$ for $0\le\ell\le N$.
+In order, the supports of the five marks in generation $j$ are
+\[
+ (F_j,G_j),\quad(F_{j+1},G_j),\quad(F_{j+1},G_j),\quad
+ (F_{j+1},G_{j+1}),\quad(F_{j+1},G_{j+1}).
+\]
+These sections respectively meet the periodic orbits of types
+$L_f,Q_f,L_g,Q_g,L_f$ in the notation of \cite[Section~2.1]{XuG}.
+The last mark is also the first of the next generation when present.
+On edge $m$ the active labels form the union of the two end supports.
+The first and third edges of a generation change a label and are
+called switches. Each edge consists of $n_m$ outgoing returns, one
+flight between cuts and $n_{m+1}$ incoming returns. At a global end
+we omit the missing half. For positive integers $K$ and $J$ we allow
+\begin{equation}\label{eq:wait}
+ H_{j(m)}\le n_m\le H_{j(m)}+W_0,\qquad
+ H_j=\lceil J^2 a^j w_j\rceil,\qquad W_0=2(2K+1).
+\end{equation}
+
+Choose the compact box and an exponential rate $\mu>0$ there for
+both the approach of each nominal connection to its marked ends
+and the gaps in their hyperbolic multipliers. Thus the stable
+multipliers and inverses of unstable multipliers on the active
+sections have modulus at most $\ee^{-\mu}$. Use
+\[
+ \alpha=\mu/8,\quad r_*=\alpha/(8a),\quad \xi=r_*/4,\quad
+ R_\ell=\ee^{-r_*H_\ell},\quad
+ \eps=\ee^{-J},\quad \delta_j=\eps a^{-j}.
+\]
+First take $K$ large enough in Proposition~\ref{prop:far} and
+large enough to separate frequencies more than $K$ generations
+apart by a factor greater than two throughout the box. Its choice
+uses the coarse local bounds below. It precedes all bounds that
+depend on a particular period or the spectral gaps of passive modes.
+
+Fix the period $p=2K+7$ in generations. With $f=1,\ g=18/5$,
+take ideal frequencies
+$\Omega_{F_\ell}=a^\ell f b_{\ell,F}$ and
+$\Omega_{G_\ell}=a^\ell g b_{\ell,G}$, using the periodic factors
+of \cite[Section~2.3]{XuG}. The two letters and the $p$ residues
+give $2p$ independent factors in a closed interval about one.
+Call a label passive on an edge if it lies outside the active union.
+A passive label of generation $\ell$ is in its band on
+the edges with $|j-\ell|\le K$ of its passive interval. In this
+range its factor is free when the active frequencies of the edge
+are fixed, by the lower bound on $p$. The nominal passive period
+matrices at the incident ends must avoid traces $2\cos(\pi q)$
+for $q\in\mathbb Q$. For an edge with two hyperbolic passive ends
+there must be no nonzero solution decaying at both ends. For the first
+exclusion the trace at trial frequency $\rho$ has expansion
+$2-\rho^2\tau\int_0^\tau c(t)\dd t+O(\rho^4)$, where $\tau$
+is the end period. Analyticity then removes at most countably
+many values of the free factor. For the second, decaying solutions at
+distinct frequencies are orthogonal in the separable space
+$L^2(\R,c(t)\dd t)$, by integration by parts. The measurability and Fubini argument of
+that section applies to the finitely many types and both lifts.
+Excluding collisions as well gives uniform relative separation.
+Fix the signs on the infinite chain as in Lemma~\ref{rec:signed}.
+Repetition of the signed types from generation one suffices since
+the slow far region has $j>\ell+K$.
+
+Round $\lambda_i=\lfloor R\Omega_i+1/2\rfloor$ once on the
+infinite list, with integer $R\ge\ee^{4J}$. For large $J$ these
+are distinct positive integers. In generation $j$ the edge time is $Ra^j$ times
+elapsed time in the auxiliary equation. The corresponding oscillator rates satisfy
+\[
+ \rho_i=\lambda_i/(Ra^j)\asymp a^{\ell-j},\qquad
+ |\rho_i-\Omega_i/a^j|\le(2Ra^j)^{-1}=o(\delta_j).
+\]
+Here and below small errors as $J\to\infty$ are uniform in
+cutoff, counts, labels and rows. Constants with subscript $K$
+may depend on the chosen periodic array.
+We record why the clock estimates used in the local and matching
+arguments of \cite{XuG} continue to hold. The unrounded counts grow
+by a factor at least $ad>1$. Consequently
+\begin{equation}\label{sel:clock}
+ \begin{gathered}
+ J^2(ad)^j\le H_j\le 2J^2a^jw_j,\qquad
+ H_j\le H_{j+1}\le 2aH_j,\\
+ \sum_j H_j a^{-j}\le 2J^2\sum_j w_j,\qquad
+ H_j\delta_j\le 2J^2\eps w_j .
+ \end{gathered}
+\end{equation}
+For fixed $c>0$, $b\ge0$ and integer $k_0\ge0$,
+\begin{equation}\label{sel:tail}
+ \sum_{\ell\ge0}a^{b\ell}\ee^{-cH_\ell}=O(\ee^{-cJ^2}),\qquad
+ \sum_{\ell+k_0\ge j}a^{b\ell}\ee^{-cH_\ell}=o(\delta_j).
+\end{equation}
+Indeed $(ad)^\ell\ge1+\ell(ad-1)$ gives a geometric majorant,
+and on the second range $a^j\le a^{k_0+\ell}$. For $J^2\ge W_0$
+each edge of generation $j$ has at most $(3+4a)H_j$ steps,
+including its last incoming half. A switch endpoint involving
+generation $\ell$ has depth at least $H_\ell/(2a)$.
+
+\paragraph{The trial set.}
+Use pairs $Z_i=(x_i,v_i)$ of frequency times displacement and
+velocity in the auxiliary system. In edge time its equations
+and conserved energy are
+\begin{equation}\label{sel:modal}
+ \begin{gathered}
+ x_i'=\rho_i v_i,\qquad v_i'=-\rho_i c x_i,\qquad
+ c=\beta+S,\qquad S=\sum_i x_i^2,\\
+ \sum_i v_i^2+\beta S+\tfrac12 S^2=E,
+ \end{gathered}
+\end{equation}
+with $\beta=1/2000,\ E=1001/2000$. Store one row at each
+section node of each edge. At the selected crossing the supported
+$F$ has position zero and positive velocity. Omit this pair
+from storage. The supported $G$ is internal, and a switch has
+one further active pair, called external. At a shared mark equate
+the stored rows by physical label, retaining both copies for the
+constraints. On the two sides of a switch flight the omitted $F$
+or the internal $G$ may change. Use the chart of the receiving
+section for the flight output.
+
+Let $u_s^0$ be the nominal retained active vector and $d_s$ the
+number of returns from row $s$ to its cut. The nominal vector is
+within $C\ee^{-\mu d_s}$ of the marked internal pair with zero
+external pair. Denote the actual retained vector by $u_s$, and the
+set of passive labels at $s$ by $\mathcal P_s$. Use the maximum
+of the component magnitudes on stored
+vectors, with the external components multiplied by
+$\ee^{\nu d_s}$ in $\|\cdot\|_{s,\nu}$. Euclidean norms on
+individual pairs differ by at most a fixed factor. In generation
+$j$ impose
+\begin{equation}\label{eq:trial-bounds}
+\begin{aligned}
+ \|u_s-u_s^0\|_{s,\alpha}&\le\eps,\\
+ \|Z_{i,s}\|_\infty&\le R_\ell
+    &&\text{on passive slots and external endpoints},\\
+ \|Z_{i,s^+}-Z_{i,s}\|_\infty&\le C_{\rm slow}\rho_iR_\ell
+    &&(\ell<j).
+\end{aligned}
+\end{equation}
+Here $s^+$ is the next row on the same edge. Fix $D_0$ above
+all the nominal durations, leaving room for the selected crossing
+windows. Since $c$ is bounded by energy and $\rho_i$ is bounded
+for $\ell<j$, integration of the linear oscillator on
+$[0,D_0]$ supplies a common $C_{\rm slow}$ for initial pairs
+of norm at most $R_\ell$.
+The trial set is compact and convex. For a point in it use the
+nominal active vectors at interior rows, the common marked internal
+pairs at endpoints, and zero passive pairs and external endpoints.
+The weighted change from the nominal vector at a mark is at most
+$C\ee^{-(\mu-\alpha)n_m}=o(\eps^2)$ by \eqref{sel:tail}.
+
+\paragraph{The independently started arcs.}
+Restore the omitted velocity by taking the positive square root in
+\eqref{sel:modal}. Its nominal radicand has a uniform positive lower
+bound and changes by $O(\eps+\sum_\ell R_\ell^2)$.
+Solve the full coupled system independently from each row.
+On $[0,D_0]$ the sum
+\[
+ \sum_{i\in\mathcal P_s}(1+\rho_i^2)(c x_i^2+v_i^2)
+\]
+starts at $O(\sum_\ell(1+a^{2\ell})R_\ell^2)$. While the sum
+is at most one, the equations bound $c'$ and $c''$ by constants
+on the original box. Indeed the passive terms in each derivative
+are controlled by the sum and the active rates are bounded. Each
+pair energy in the sum has derivative $c'x_i^2$. Gronwall's
+inequality and \eqref{sel:tail} therefore keep the sum below one.
+The same identity for a test oscillator in this coefficient gives
+a uniform bound on its propagator in either direction, at every
+frequency. In particular a passive pair stays within $C R_\ell$.
+
+Let $F_s$ be the ideal active step, with ideal frequencies, zero
+passive entries and its own energy lift. Set $A_s=DF_s(u_s^0)$.
+For the actual arc use the unique crossing in the prescribed
+window around the nominal stop, with duration $T_s$ bounded
+above and away from zero. Write $Y_s$ for its retained active
+output and $L_{i,s}$ for its oscillator transfer. We use
+\cite[Sections~3.2--3.3, (3.2)--(3.4)]{XuG} in the form
+\begin{equation}\label{sel:errors}
+ \begin{aligned}
+ r_s&=Y_s-u_{s^+}^0-A_s(u_s-u_s^0),\qquad
+ \|r_s\|_{s^+,\alpha}\le C\eps^2,\\
+ \|L_{i,s}-L_{i,s}^0\|&\le C_K\eps
+       \quad\text{in a passive band}.
+ \end{aligned}
+\end{equation}
+Here the superscript $0$ uses the nominal input as well as ideal
+frequencies. To check these estimates, the error relative to the
+ideal flow from the \emph{same} stored input is
+$O(\sum_\ell R_\ell^2+R^{-1}a^{-j})=O(\eps^2)$ in the active
+variables through one time derivative. This follows by the lift
+estimate and Gronwall. The positive normal speed in each crossing
+window gives the same order for the stopping error and continuity
+of the stopped outputs. On a return the ideal external output has
+the form $L(u)u_{\rm ext}$. Its quadratic Taylor remainder gains
+$\ee^{-\alpha d_s}$ from either the nominal external value or
+the external increment. The matrix error from the actual flow
+multiplies the same small coordinate. This gives the receiving
+weight since the depth changes by one on a return and vanishes at
+both ends of the flight. For the second line of \eqref{sel:errors}
+the band rates are bounded in terms of $K$, and changing the
+input to the nominal one costs $O(\eps)$.
+
+We call a trial table actively matched if $Y_s=u_{s^+}$ at each
+step. For such tables the passive pairs may still differ from the
+outputs of the corresponding arcs. All arguments predicting the
+transfer of a passive oscillator use the coefficient obtained by
+concatenating the independently started arcs in chronological order.
+
+\subsection{A continuous map for every count list}\label{subsec:sel-map}
+
+The linear inverse of \cite[Lemma~4]{XuG} applies on every finite
+prefix, also with a shortened final incoming half. Its hypotheses
+are a common large lower bound on half lengths and a small angular
+tolerance on the external boundary lines. The lines at a switch
+are close to the forward unstable line at its source and the forward
+stable line at its target. The constants can depend on the fixed
+array. The inverse controls the maximum over all rows in either
+weight $\nu=\alpha$ or $\nu=0$, using the receiving weight on
+the recurrence data and the endpoint weight on the scalar boundary
+data. In particular it has no factor equal to the number of steps.
+
+Each label has a passive interval before its introduction and one
+after its removal, when those switches occur. Orient the band in
+each such interval towards the switch. The earlier band is traversed
+forwards, the later one backwards. Its inner endpoint is the switch
+endpoint. Write $e$ for a nominal Euclidean unit expanding vector
+there in the chosen orientation. Use the corresponding switch line
+also for an empty band, as at the introduction of $F_1$.
+
+For a passive return at mark $m$ write $U$ for the ideal period
+matrix at the mark and $L,L^0$ for the two transfers in
+\eqref{sel:errors}, all in forward time. As in
+\cite[(4.2)]{XuG}, define
+\[
+ W_{i,s}=
+ \begin{cases}
+ L(L^0)^{-1}U &\text{on entry to the mark},\\
+ U(L^0)^{-1}L &\text{on departure from the mark}.
+ \end{cases}
+\]
+Both incident halves have the same $U$, since a change of time
+unit rescales frequency and period reciprocally. All three matrices
+have determinant one, and $W_{i,s}=U+O_K(\eps)$. On the elliptic
+neighborhoods use divisor one and angle
+$\theta(W)=\arccos(\op{tr}(W)/2)$. On the hyperbolic neighborhoods
+use the modulus of the expanding eigenvalue of $W$ as divisor.
+These choices vary smoothly by the finitely many spectral margins.
+Flights have divisor one. Write $D_r$ for the product of divisors
+up to a node $r$ from the outside of the band, and $\mathsf{Q}_r$ for
+the actual transfer in the chosen direction divided by $D_r$.
+Write $D,\mathsf{Q}$ for the whole band. Thus $1\le D_r\le D$, with
+$D=1,\ \mathsf{Q}=\Id$ for an empty band.
+
+Fix $\chi>0$ below the line tolerance and temporarily let
+$0<b_0<1/2$. Use the following version of the boundary data
+of \cite[(4.3)--(4.5)]{XuG},
+\begin{equation}\label{sel:line}
+ \zeta=\frac{\mathsf{Q}^\mt e}{\max(b_0^2,|\mathsf{Q}^\mt e|^2)},\qquad
+ h=e+(\Id-ee^\mt)\mathsf{Q}\zeta,\qquad
+ h_\chi=e+\frac{\chi(h-e)}{\max(\chi,|h-e|)} .
+\end{equation}
+Here $|\zeta|\le b_0^{-1}$, $e^\mt h_\chi=1$ and
+$|h_\chi-e|\le\chi$. All formulas are continuous on the entire
+trial set.
+
+For the updated active coordinates solve
+$y_{s^+}-A_s y_s=r_s$ by the weighted inverse. Choose the join
+data to equate the two updated internal pairs $u^0+y$. Set
+the initial internal correction on the unstable line and the
+final one on the stable line. At a switch impose that the full
+updated external pair lie on $\R h_\chi$, projecting onto the
+normal obtained by rotating $h_\chi/|h_\chi|$ by a quarter turn.
+The join and weighted external data cost
+$O(\ee^{-(\mu-\alpha)n_m})=o(\eps^2)$.
+Thus $\max_s\|y_s\|_{s,\alpha}\le C_K\eps^2$. At an external
+endpoint the updated pair satisfies
+\begin{equation}\label{sel:end}
+ Z_\diamond=\kappa h_\chi,\qquad
+ \kappa=e^\mt Z_\diamond,\qquad
+ |Z_\diamond|\le C_K\ee^{-\alpha H_\ell/(2a)}=C_K R_\ell^4 .
+\end{equation}
+
+Keep this value at every copy of the endpoint. At every other
+band node provisionally assign
+\begin{equation}\label{sel:trialpass}
+ \widehat Z_r=\kappa(D_r/D)\mathsf{Q}_r\zeta .
+\end{equation}
+Continue from the outer node through the far part by the ordinary
+outward transfers. With empty band start at $Z_\diamond$.
+On this side of this label multiply all provisional pairs by
+the single scalar $R_\ell/\max(R_\ell,\max_r\|\widehat Z_r\|_\infty)$,
+where $r$ runs over all provisional entries, excluding the endpoint,
+and the inner maximum is zero on an empty list. This leaves
+the endpoint itself unchanged. Use a separate scalar on the other
+side. Assign by chronological position so that shared rows agree.
+
+On a nonempty band, \eqref{sel:trialpass} propagates the outer value
+$\kappa\zeta/D$ by ordinary transfers. By linearity the scaling
+preserves every passive transfer except possibly the one incident
+on the switch endpoint. If $\ell<j$, removal has
+already occurred by edge $4\ell+2$, and the present edge starts
+at a mark of index at least $4\ell+4$. Thus its slow increments
+obey \eqref{eq:trial-bounds} by integration in the trial coefficient.
+The inverse depends continuously on the boundary lines. All radial
+denominators are positive, so this is a continuous self-map of the
+compact convex trial set. Brouwer's theorem gives a capped fixed
+point for every cutoff and count list. There $y_s=u_s-u_s^0$,
+so \eqref{sel:errors} gives the exact equation $Y_s=u_{s^+}$.
+No long transfer estimate has entered existence.

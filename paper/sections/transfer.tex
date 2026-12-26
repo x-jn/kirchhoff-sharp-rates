@@ -1,0 +1,712 @@
+\section{Two-sided estimates for passive oscillators}\label{sec:transfer}
+
+The short arcs come from the preceding section. We require their
+active equations and trial bounds. In particular the following
+result applies at every capped fixed point, before any integer
+has been selected. We call the two parts $j<\ell-K$ and $j>\ell+K$
+of the path the far past and far future of a label in generation
+$\ell$. A transfer on a subpath is obtained by using the stiffness
+of each successive arc, carrying the test pair unchanged at a seam.
+
+\begin{proposition}\label{prop:far}
+For sufficiently large $K$, after fixing the periodic data as above,
+there is $J_0$ such that for $J\ge J_0$ and $R\ge\ee^{4J}$ the
+following holds on every actively matched table. On every subpath
+of complete arcs contained in either far part, the transfer of a
+test pair with the given label has norm at most $\exp(\xi H_\ell)$,
+in both directions. The estimate is uniform in the cutoff, the
+counts, the label, and the two endpoints.
+\end{proposition}
+
+Two incomplete end arcs add only a bounded factor, by the
+single-arc energy estimate. Our proof of the proposition will use
+a different reference stiffness on successive blocks of $p$
+generations. The estimates below explain why changing this reference
+has bounded total cost.
+
+\subsection{Drift of the passive field}\label{subsec:field-drift}
+
+The two scalar inputs from the passive modes to the active equations
+are a sum of squared positions and a sum of squared velocities. We need
+their change between corresponding visits one period apart. The
+positions also enter the stiffness throughout each visit. We give both
+estimates on the entire trial set, using the constraints
+\eqref{eq:trial-bounds} and the short arcs of
+Section~\ref{subsec:trial-selection}.
+
+Write $j(s)$ for the generation of the edge containing row $s$ and
+$\mathcal P_s$ for the labels passive on that edge. At a common
+endpoint the edge specifies which of the two rows is meant. Put
+\[
+ P_s=\sum_{i\in\mathcal P_s}x_{i,s}^2,\qquad
+ Q_s=\sum_{i\in\mathcal P_s}v_{i,s}^2,\qquad
+ X_s(t)=\sum_{i\in\mathcal P_s}x_i(t)^2,
+\]
+where the last expression uses the full finite flow started at $s$
+in the time unit of this edge. Let $D_0$ be the common upper time
+bound for the local comparisons.
+
+\begin{lemma}[Drift over a fixed number of generations]\label{lem:field-drift}
+Uniformly in the cutoff, the waits and the trial table, as
+$J\to\infty$,
+\begin{equation}\label{eq:field-inside}
+ \sup_{0\le t\le D_0}|X_s(t)-P_s|=o(\delta_{j(s)}).
+\end{equation}
+For each fixed integer $p\ge0$, whenever
+$j=j(s)\le j(s')\le j+p$, one has
+\begin{equation}\label{eq:field-block}
+ |P_s-P_{s'}|+|Q_s-Q_{s'}|\le C_p w_j .
+\end{equation}
+The same bound holds if each row uses only labels strictly older
+than its own generation. The positions of the rows within their edges
+are arbitrary.
+\end{lemma}
+
+\begin{proof}
+Set $A_1=\sum_{\ell\ge0}a^\ell R_\ell^2$. We have
+$A_1=o(\eps)$, since $H_\ell\ge J^2(ad)^\ell$ and $ad>1$.
+In particular,
+\[
+ \sum_{\ell\ge j}R_\ell^2\le a^{-j}A_1=o(\delta_j).
+\]
+Each generation has two labels. On the independent arc at $s$,
+a passive pair of generation $\ell$ is bounded by $C R_\ell$.
+Integrating its oscillator equation gives a displacement at most
+$C a^{\ell-j}R_\ell$ on $[0,D_0]$. Factoring the difference of
+squares and summing bounds the left side of
+\eqref{eq:field-inside} by $C a^{-j}A_1$.
+
+For two consecutive rows of one edge, the slow increment constraint
+gives the same displacement bound on labels with $\ell<j$. For the
+other passive labels use $2R_\ell$ in the componentwise norm, which
+is at most $2a^{\ell-j}R_\ell$. Thus the change in each sum is at
+most $C a^{-j}A_1$. This estimate also holds next to a switch.
+It uses only information about the stored pairs.
+
+Across two copies of a common endpoint the passive lists can change.
+Use $j$ from the earlier edge. Every label with $\ell<j$ belongs
+to both lists and has identical stored values there. Deleting these
+equal terms leaves on either side at most
+$2\sum_{\ell\ge j} R_\ell^2$ in each sum. This gives the same order
+of error at the endpoint. In particular, replacing a passive sum at
+one row by its strictly older part costs $o(\delta_j)$.
+
+For large $J$ we may charge $C\delta_k$ per step or endpoint in
+generation $k$. Each generation contains four edges, each with at
+most $(3+4a)H_k$ steps. At a change of generation the last incoming
+half is included in this count. Summing along the interval between
+the two rows, with either order allowed if $j(s)=j(s')$, costs at most
+\[
+ C\sum_{k=j}^{j+p} H_k\delta_k
+ \le 2C J^2\ee^{-J}\sum_{k=j}^{j+p} w_k
+ \le 2C(p+1)J^2\ee^{-J}w_j .
+\]
+Here $H_k\ge1$ covers endpoints and the two possible deletions.
+This proves \eqref{eq:field-block}.
+\end{proof}
+
+The estimate for adjacent inputs at the end of
+\cite[Section~3.4]{XuG} treats two visits on a single stay. For the quadratic test
+\eqref{sch:test} we keep the factor $w_j$ after crossing all the
+intervening edges and changing the passive lists. Its summability
+will control changes of the reference stiffness between successive
+periods. The argument permits the full passive sums in the energy
+lift, including the labels that have just changed roles.
+
+\subsection{Variation during a stay}
+\label{subsec:stationary}
+
+We first work with arbitrary trial rows satisfying the active equations.
+On a half of length $n$ write $I_s=\int_0^{T_s}c_s(t)\dd t$ and
+$V_s=\max(\delta_j,\|u_{s^+}-u_s\|)$.
+The following consequences of \cite[Lemma~5]{XuG} apply uniformly,
+\begin{equation}\label{sel:stationary}
+ \sum_s V_s\le C_K,\qquad
+ V_s\le C_K\delta_j\quad(n/3\le d_s\le2n/3).
+\end{equation}
+The actual means $I_s/T_s$ have bounded variation per generation.
+The variation of $W_{i,s}$ on returns with both depths at least
+$D_*$ tends uniformly to zero, taking first the upper limit as
+$J\to\infty$ and then $D_*\to\infty$.
+
+Here are the clock inputs to that lemma. For consecutive sources
+the passive term in \cite[(3.5)]{XuG} is bounded by
+$C a^{-j}\sum_\ell a^\ell R_\ell^2=o(\delta_j)$, by the slow
+constraint for $\ell<j$ and the radii for $\ell\ge j$. For the
+internal increment $\nu_s=(u_{s^+}-u_s)_{\rm int}$, subtracting
+consecutive active returns gives
+\[
+ |\nu_{s^+}-A\nu_s|
+ \le \theta |\nu_s|+C_K(\delta_j+\ee^{-\alpha\min(d_s,d_{s^+})}),
+\]
+on the deep interval, with $A$ the marked internal derivative.
+One may take $\theta$ arbitrarily small by taking the depth and
+then $J$ large. The stable and unstable sums in the proof of
+that lemma absorb this term and give two exponentially decreasing
+endpoint errors in addition to $C_K\delta_j$.
+On depths above $D_*$ these errors are bounded by a constant
+times $\eps+\ee^{-\alpha D_*}$ multiplied by geometric factors
+from the two ends. Their sums are bounded and in the central
+third the errors are $o(\delta_j)$ by \eqref{sel:tail}. The constant part sums to
+$O_K(H_j\delta_j)=o(1)$. This proves the indicated specialization,
+including the variation statements by the local difference estimate
+and the geometric convergence of $L^0$ to $U$.
+Across consecutive arcs within an edge the active positions agree,
+so the jump of $c$ is $o(\delta_j)$ by
+\eqref{eq:field-inside} and the same adjacent input bound.
+A change of edge leaves all stored values at the join unchanged,
+including any positions whose labels change roles. The omitted
+position is zero in both charts at the join.
+
+\subsection{Pairing returns from different generations}\label{rc:subsection}
+
+Consider a finite trial table with admissible counts and rounded
+frequencies, satisfying the box constraints and the active matching
+equations. Use the time unit of each edge separately. A return ends
+at the positive crossing in its prescribed window. We compare two
+returns with the same signed edge type on the same side of the central
+flight. Order their retained slots by the common signed chart. In this
+ordering the ideal frequency arrays agree. At sufficiently large
+source depths the two stopping windows select the same local branch
+about the marked period. In the common chart write $F$ for the ideal
+return map and $\tau$ for its duration. The rounded arrays can differ.
+
+For a return with source $s$ in generation $j$, denote its next
+node by $s^+$ and its retained active coordinates by $u_s$. Set
+\[
+ V_s=\max\{\delta_j,\|u_{s^+}-u_s\|\},\qquad
+ P_s=\sum_{i\in\mathcal P_s}x_{i,s}^2,\qquad
+ Q_s=\sum_{i\in\mathcal P_s}v_{i,s}^2,
+\]
+where $\mathcal P_s$ consists of all modes passive on this edge.
+Here $\delta_j=\exp(-J)a^{-j}$, and the norm is the maximum over
+the stored scalar coordinates. The slot omitted at both ends of a
+return is zero in the stored table. Its inclusion in the maximum
+would give exactly the same $V_s$. Before each arc we restore it on
+the positive velocity branch. Write $T_s$ for
+the measured stopping time, $c_s$ for the full stiffness and
+$I_s=\int_0^{T_s}c_s(t)\,dt$ for its integral.
+
+\begin{lemma}\label{rc:pair}
+For a fixed finite pattern there are $D_*\in\N$ and $C>0$ such that, for
+all sufficiently large $J$, any two such return sources $s_1,s_2$
+of depths at least $D_*$ satisfy
+\begin{equation}\label{rc:bound}
+ |T_{s_1}-T_{s_2}|+|I_{s_1}-I_{s_2}|
+ \le C\bigl(V_{s_1}+V_{s_2}+|P_{s_1}-P_{s_2}|+|Q_{s_1}-Q_{s_2}|\bigr).
+\end{equation}
+The bound is uniform in the truncation, the counts, the two
+generations and the positions within the two stays.
+\end{lemma}
+
+\begin{proof}
+Use subscripts $1,2$ for the two visits and denote the parenthesis
+in \eqref{rc:bound} by $e$. At the limiting mark $u_*$ the derivative
+$A=DF(u_*)$ on the full retained section has one contracting and one
+expanding direction for each retained pair
+\cite[Section~2.1]{XuG}. In particular this holds for the external pair
+on a switch. At the mark that pair vanishes, so the derivative splits
+into two blocks since the external contribution to the energy and
+stiffness is quadratic. Neither block has a fixed nonzero vector.
+The finite list of signed types and sides gives a common $M>0$ with
+\[
+ \|v\|\le M\|v-Av\|.
+\]
+Write $\theta=1/(4M)$. On a sufficiently small ball about each
+mark, smoothness of the ideal branches gives
+\begin{equation}\label{rc:taylor}
+\begin{aligned}
+ \|F(u_1)-F(u_2)-A(u_1-u_2)\|&\le\theta\|u_1-u_2\|,\\
+ |\tau(u_1)-\tau(u_2)|&\le L\|u_1-u_2\|.
+\end{aligned}
+\end{equation}
+Here $L$ may be fixed on the original neighborhoods. The geometric
+tails of the reference sections and the trial widths place both
+inputs in these balls once $D_*$ and $J$ are large.
+
+We prove a mixed estimate for distinct rounded arrays. The short-arc
+bounds of \cite[Section~3.2]{XuG} apply separately to both arcs.
+Use $[0,T_0]$ for their common interval of definition and $X_i(t)$
+for the sum of the passive squared positions on arc $i$. The
+single-arc drift bound and the rounding estimate give
+\[
+ \sup_t|X_i(t)-P_i|\le\delta_{j_i},\qquad
+ \|\rho_i-\eta\|\le\delta_{j_i},
+\]
+where $\rho_i$ is the actual active rate array and $\eta$ the common
+ideal array. The first estimate follows from \eqref{eq:field-inside}.
+For the second estimate, nearest-integer rounding costs at most
+$(2R a^{j_i})^{-1}$ at dilation $R\ge\exp(4J)$.
+In particular $\sup_t|X_1-X_2|\le 2e$ and
+$\|\rho_1-\rho_2\|\le e$. For a small $\zeta>0$ set
+\[
+ D=\|u_1-u_2\|+2e/\zeta.
+\]
+The last two errors are bounded by $\zeta D$. The constants in the
+following estimates in terms of $D$ are uniform for $0<\zeta\le1$.
+
+Let $f_i$ be the active trajectory including the restored slot and
+$g_i$ its ideal counterpart from the same stored input. Put
+$b_i=\beta+\sum_{\mathrm{act}}(g_i^x)^2$, with the superscript $x$
+denoting the position coordinates. Then
+$c_i=\beta+\sum_{\mathrm{act}}(f_i^x)^2+X_i$.
+Let $\kappa$ bound the individual errors
+$\|f_i-g_i\|_\infty$, $\|X_i\|_\infty$, $Q_i$,
+$\|\rho_i-\eta\|$ and $|T_i-\tau_i|$, where
+$\tau_i=\tau(u_i)$. We may fix $\kappa$ arbitrarily small,
+then $\zeta\le\kappa$, and finally increase $J$.
+The restored velocity is the positive square root of
+\[
+ E-Q_i-\sum_{\mathrm{retained}}v^2
+   -\beta\Big(P_i+\sum_{\mathrm{retained}}x^2\Big)
+   -\tfrac12\Big(P_i+\sum_{\mathrm{retained}}x^2\Big)^2.
+\]
+The sums in the radicand run over retained active slots.
+The radicand has a positive margin on a small convex neighborhood
+of $(u_*,0,0)$ in the variables $(u,P,Q)$. With $\Delta$ denoting
+first visit minus second visit, the bounded first and second
+derivatives of this lift give
+\[
+ \|\Delta f(0)\|+\|\Delta g(0)\|\le C D,\qquad
+ \|\Delta f(0)-\Delta g(0)\|\le C\kappa D .
+\]
+Indeed changing $(P_1,Q_1)$ to $(P_2,Q_2)$ costs $O(e)$, and the
+derivative in the retained input changes by $O(\kappa)$
+when the passive sums are set to zero.
+
+In the active variables the vector field is
+$(x,v)\mapsto(\rho v,-\rho c x)$ componentwise. Uniform
+boundedness and Gronwall's inequality first give
+\[
+ \|\Delta f\|_\infty+\|\Delta g\|_\infty+
+ \|\Delta c\|_\infty+\|\Delta b\|_\infty+
+ \|\Delta g'\|_\infty\le C D .
+\]
+For $U=\Delta f-\Delta g$, the difference of the two quadratic
+terms satisfies
+\[
+ |\Delta c-\Delta b|\le C\|U\|+C\kappa D .
+\]
+To see this, write each difference of squares as a sum times a
+difference. In subtracting the two products, the difference of
+the sums is $O(\kappa)$ and the ideal difference is $O(D)$.
+The same product rule gives
+$\|U'\|\le C\|U\|+C\kappa D$.
+In this step replacing $\rho_2$ by $\rho_1$ in the second actual
+vector field costs $O(\zeta D)$, since the state and stiffness
+are bounded. The remaining frequency correction $\rho_1-\eta$
+multiplies a difference of order $D$. Thus Gronwall gives
+$\|U\|_\infty\le C\kappa D$. No derivative of $X_i$ enters
+this comparison.
+
+We include the argument at the two distinct stopping times.
+Let $\ell$ extract the common omitted position and define
+\[
+ t(\lambda)=T_2+\lambda(T_1-T_2),\qquad
+ q(\lambda)=\tau_2+\lambda(\tau_1-\tau_2),\qquad 0\le\lambda\le1 .
+\]
+By taking the input balls small, the ideal crossing has a common
+positive normal speed $\ell g_1'(q(\lambda))\ge m$ along the
+whole segment. This follows from the transverse ideal crossings,
+continuity and the time estimate in \eqref{rc:taylor}.
+Since $|t(\lambda)-q(\lambda)|\le\kappa$, the individual
+bounds and the uniform time Lipschitz bound on the ideal velocity
+give
+$\|f_1'(t(\lambda))-g_1'(q(\lambda))\|\le C\kappa$.
+In particular $\ell f_1'(t(\lambda))\ge m/2$.
+Using $\ell f_i(T_i)=0$ and the bound on $\Delta f(T_2)$ gives
+$|T_1-T_2|\le C D$. Set
+\[
+ Z(\lambda)=f_1(t(\lambda))-f_2(T_2)
+              -g_1(q(\lambda))+g_2(\tau_2).
+\]
+At zero we have $Z(0)=U(T_2)+\Delta g(T_2)-\Delta g(\tau_2)$,
+of size $O(\kappa D)$. Moreover
+\[
+ Z'(\lambda)=(\Delta T-\Delta\tau)g_1'(q(\lambda))
+                 +O(\kappa D).
+\]
+The identity $\ell Z(1)=0$ and the lower bound $m$ imply
+$|\Delta T-\Delta\tau|\le C\kappa D$. Integrating the vector
+identity now gives $\|Z(1)\|\le C\kappa D$.
+
+Write $u_i^+$ for the retained output at the next node.
+The exact active equations and projection to the signed slots give
+\[
+ \|u_1^+-u_2^+-(F(u_1)-F(u_2))\|\le\theta D
+\]
+once $\kappa$ is small enough. Combining this with
+\eqref{rc:taylor} and $\|u_i^+-u_i\|\le V_i$ yields
+\[
+ \|u_1-u_2\|\le M(2e+2\theta D),\qquad
+ D\le(4M+4/\zeta)e .
+\]
+With $\zeta$ now fixed, both $|T_1-T_2|$ and $\|c_1-c_2\|_\infty$
+are $O(e)$. Integrating on the overlap of the two time intervals
+and using boundedness on the unmatched piece gives
+$|I_1-I_2|\le C e$. This proves \eqref{rc:bound}.
+\end{proof}
+
+The bound uses the full active equations only for the two measured
+outputs. Consequently it applies before any passive cap is removed.
+Its error depends on the change of the passive field between visits.
+A separate absolute bound on that field at each visit could accumulate
+over the many returns in a stay.
+
+\subsection{Recurrence of the measured half-stay averages}\label{rec:section}
+
+Keep the actively matched trial table of Section~\ref{rc:subsection}. Number the
+edges from zero, with four edges per generation, and let $p$ be the
+period of the frequency factors in generations. On edge $m$ put
+\[
+ g=\lfloor m/4\rfloor,\qquad g'=\lfloor(m+1)/4\rfloor.
+\]
+In edge time $Ra^g t$ the scaled frequency of a mode with integer
+frequency $\lambda_i$ is $\rho=\lambda_i/(Ra^g)$. The ideal
+scaled active frequencies repeat after $4p$ edges. We first check
+the signs used to match the marked sections.
+
+\begin{lemma}\label{rec:signed}
+For $m\ge4$ the selected signed edge types of $m$ and $m+4p$ agree.
+\end{lemma}
+
+\begin{proof}
+Order the supported pair as $F,G$. For phase $r=m\bmod 4$ let
+$\sigma_{r,0},\sigma_{r,1}\in\{\pm1\}^2$ be the signs of the two
+ends of the chosen template relative to the marked sections.
+These four pairs of endpoint conventions are fixed before the
+frequency perturbation. The positive $F$ crossing fixes the first
+sign at both ends. With componentwise multiplication denoted by
+$\odot$, let $\chi_m$ be the sign pair at mark $m$, starting with
+$\chi_0=(1,1)$. The reflection on the edge and the next pair are
+\[
+ e_m=(\chi_m\odot\sigma_{r,0},1),\qquad
+ \chi_{m+1}=\pi_r(e_m)\odot\sigma_{r,1}.
+\]
+The last slot is the introduced oscillator on a switch. Its sign
+can be fixed to $1$ since it vanishes at the source orbit.
+On a planar edge this slot is unused. In the order of the two
+source slots followed by the new slot, the target projections are
+\[
+ \pi_0(x,y,z)=(z,y),\quad \pi_2(x,y,z)=(x,z),\quad
+ \pi_1(x,y,z)=\pi_3(x,y,z)=(x,y).
+\]
+Thus phase zero replaces the first sign and phase two replaces
+the second. The pair after these three edges is independent of the
+pair at the start of the generation. In particular $\chi_7=\chi_3$.
+The recurrence gives $\chi_{m+4}=\chi_m$ and $e_{m+4}=e_m$ for
+every $m\ge3$. Iterating $p$ times preserves the reflection as
+well as the residue modulo $4p$, which determine the signed type.
+\end{proof}
+
+Write $\mathcal S_{m,+}$ and $\mathcal S_{m,-}$ for the return
+sources on the outgoing and incoming halves of edge $m$. The
+central flight is excluded. Their cardinalities are the actual
+counts $n_{m,+}=n_m$ and $n_{m,-}=n_{m+1}$ at the incident marks.
+Using the measured durations and stiffness integrals of
+Section~\ref{rc:subsection}, set
+\[
+ \bar F_{m,\pm}=\frac1{n_{m,\pm}}\sum_{s\in\mathcal S_{m,\pm}} F_s
+ \quad(F=T,I),\qquad
+ \Delta_g=w_g+(ad)^{-g}.
+\]
+Both averages use the time unit of edge $m$, even when $g'=g+1$.
+
+\begin{lemma}\label{rec:measured}
+Fix $K$ and the selected periodic pattern. For all sufficiently
+large $J$, all admissible $R$ and counts, and every actively matched table
+on $4N$ edges, one has
+\begin{equation}\label{rec:estimate}
+ |\bar F_{m+4p,\pm}-\bar F_{m,\pm}|
+ \le C_K\Delta_g\qquad
+ (F=T,I,\quad 4\le m,\quad m+4p<4N).
+\end{equation}
+The constant may depend on the fixed pattern. The sequence
+$(\Delta_g)$ is nonincreasing and summable.
+\end{lemma}
+
+\begin{proof}
+Fix a side and write $S,S'$ for the two sets of sources and $n,n'$
+for their sizes. By Lemma~\ref{rec:signed} the two lists use the
+same signed chart. For each $s\in S$ and $t\in S'$ the generations
+are $g$ and $g+p$. Lemma~\ref{lem:field-drift} gives
+\[
+ |P_s-P_t|+|Q_s-Q_t|\le C_K w_g .
+\]
+If both depths are at least $D_*$, Lemma~\ref{rc:pair} now bounds
+$|F_s-F_t|$ by $C_K(V_s+V_t+w_g)$. Let $b_s$ be the indicator of
+depth less than $D_*$, and define $b_t$ in the same way.
+Bounded arc durations and bounded stiffness give, for every pair,
+\[
+ |F_s-F_t|\le C_K(V_s+b_s+V_t+b_t+w_g).
+\]
+In chronological order $i=0,\ldots,n-1$ the source depths are
+$n-i$ on an outgoing half and $i$ on an incoming half. Hence
+$\sum_{s\in S}b_s\le D_*$, even if $n<D_*$. The same bound holds
+on $S'$.
+
+By \eqref{sel:stationary}, specialized from \cite[Section~5, (5.1)]{XuG}, we have
+$\sum_{s\in S}V_s+\sum_{t\in S'}V_t\le C_K$. Recall why the
+clock permits this estimate. With $H_j=\lceil J^2 a^j w_j\rceil$,
+the count at either end of an edge in generation $j$ is between
+$H_j$ and $C_K H_j$, since $H_j\le H_{j+1}\le a H_j+1$.
+Summing the exponentially decreasing end terms costs $O_K(1)$
+and the constant term costs $O_K(H_j\delta_j)$, uniformly bounded
+by $C_K J^2\ee^{-J}$. The bound $H_j\ge J^2(ad)^j$ gives the
+same uniform decay of the passive radii used in that estimate.
+
+Average over all $nn'$ pairs. For either observable,
+\[
+ \left|\frac1n\sum_{s\in S}F_s-\frac1{n'}\sum_{t\in S'}F_t\right|
+ \le\frac1{nn'}\sum_{s\in S}\sum_{t\in S'}|F_s-F_t|
+ \le C_K\left(w_g+\frac1n+\frac1{n'}\right).
+\]
+Both counts are at least $H_g\ge J^2(ad)^g$, which proves
+\eqref{rec:estimate}. Finally $ad>1$ and the hypotheses on $w$
+give both assertions about $\Delta_g$.
+\end{proof}
+
+\subsection{Transport through a period of generations}\label{fb:period}
+
+Use edge time on each arc. For a label $i$ of generation $\ell$, write
+$Y=\lambda_i/R$, $\rho_g=Y/a^g$ and $X=J^2a^\ell$. Then
+$Y\le Z a^\ell$ for a fixed $Z$ independent of the width $K$. A passive pair satisfies
+$x'=\rho_g v$, $v'=-\rho_g c x$ and crosses each seam by the
+identity. The tested vector can be chosen independently of the
+input that produced $c$. Choose $A\ge1$ independently of the width $K$
+with $A^{-1}\le c\le A$.
+All arc lengths are in $[d_0,A]$ with $d_0>0$.
+The cost $r$ for two nonnegative quantities $U,V$ means that
+$U\le \ee^r V$ and $V\le \ee^r U$. Such costs add under
+composition. Here $C$ denotes bounds independent of $K$, while $C_K$
+may also depend on all data fixed after $K$ and before $J$.
+
+\begin{lemma}\label{fb:block}
+Consider a nonempty chain of complete arcs, with durations $T_s$,
+stiffness integrals $I_s$ and scaled frequencies $\rho_s$.
+For any $b\in[A^{-1},A]$ put
+\[
+ \tau=\sum_s\rho_s T_s,\qquad e=\sum_s\rho_s(bT_s-I_s).
+\]
+The cost for $E_b=bx^2+v^2$ between the two ends of the chain is
+at most $40A^5\tau^2+4A|e|$.
+\end{lemma}
+
+\begin{proof}
+Continue the primitive $G'=\rho_s(b-c)$ through the seams,
+starting at zero. It ends at $e$ and $|G|\le A\tau$.
+For $S=x^2+v^2$ one has $S\le A E_b$ and $|xv|\le S$.
+If $4A^2\tau\le1$, the continuous quantity $D=E_b-2G xv$
+satisfies $S\le2AD$ and
+\[
+ D'=-2\rho_s G(v^2-cx^2),\qquad |D'|\le4A^3\rho_s \tau D.
+\]
+Integrating in both directions gives cost $4A^3\tau^2$. At the
+last endpoint $|D-E_b|\le2|e|S$ bounds either quantity by
+$(1+4A|e|)$ times the other. If $4A^2\tau\ge1$, direct integration of
+$|S'|\le2A\rho_s S$ and the two endpoint comparisons give cost
+$2A(1+\tau)\le40A^5\tau^2$. This also covers the zero vector.
+\end{proof}
+
+Use the notation of Section~\ref{rec:section}. A block beginning
+at generation $j\ge1$ has $4p$ edges, indexed by
+$4j\le m<4(j+p)$. The two counts are
+\[
+ n_{m,+}=J^2 a^g w_g+O_K(1),\qquad
+ n_{m,-}=J^2 a^{g'} w_{g'}+O_K(1).
+\]
+These errors include the ceilings and all permitted integer choices.
+For $F=T,I$ define
+\[
+ \mathcal A_j(F)=\sum_{m=4j}^{4(j+p)-1}
+       \left(\bar F_{m,+}+a^{g'-g}\bar F_{m,-}\right),
+ \qquad b_j=\frac{\mathcal A_j(I)}{\mathcal A_j(T)}.
+\]
+The factor $a^{g'-g}$ equals $a$ on the last incoming half of
+each generation, and $1$ otherwise. Both durations and integrals
+are measured in edge time. We have $\mathcal A_j(T)\ge d_0$,
+$\mathcal A_j(T)\le4p(1+a)A$ and $A^{-1}\le b_j\le A$.
+
+Apply Lemma~\ref{rec:measured} to the two measured averages, with
+$\Delta_g=w_g+(a d)^{-g}$, where $w_{g+1}\ge d w_g$ and
+$a d>1$. The edge weights repeat after $4p$ edges. Since $\Delta$
+is nonincreasing,
+\[
+ |\mathcal A_{j+p}(F)-\mathcal A_j(F)|\le C_K \Delta_j,\qquad
+ |b_{j+p}-b_j|\le C_K \Delta_j .
+\]
+For the second inequality multiply the difference by $\mathcal A_j(T)$,
+then use $\mathcal A_{j+p}(I)=b_{j+p}\mathcal A_{j+p}(T)$.
+In particular the total variation of these reference values over
+consecutive complete blocks is at most $C_K\sum_g \Delta_g<\infty$.
+
+Let $S_j(F)=\sum_s \rho_{g(s)} F_s$ over the entire block, now
+including the central flight on each edge. If $j\ge\ell$, then
+\begin{equation}\label{fb:measured}
+ |S_j(F)-YJ^2 w_j \mathcal A_j(F)|
+ \le C_K\bigl(a^{\ell-j}+X(w_j-w_{j+p})\bigr).
+\end{equation}
+Indeed each flight has bounded $F_s$ and frequency at most
+$Za^{\ell-j}$. For a half with mark generation $h=g$ or $g'$,
+\[
+ \rho_g n_{m,\pm}
+ =YJ^2 a^{h-g}w_j+
+    O_K\bigl(a^{\ell-j}+X(w_j-w_{j+p})\bigr),
+\]
+since $j\le h\le j+p$. Multiply by the actual half average,
+bounded by $A^2$, and sum. Thus the common main terms cancel in
+$e_j=b_j S_j(T)-S_j(I)$, giving
+\[
+ |e_j|\le C_K\bigl(a^{\ell-j}+X(w_j-w_{j+p})\bigr),\qquad
+ 0\le \tau_j=S_j(T)\le C_K Xw_j.
+\]
+Here $a^{\ell-j}\le X w_j$ follows from $J^2a^j w_j\ge1$.
+The cancellation uses the signed sum in Lemma~\ref{fb:block}.
+
+\begin{lemma}\label{fb:future}
+Assume $\mathcal C_2$ in \eqref{sch:test}.
+For each $\xi>0$, choose the width $K$ sufficiently large,
+then fix the periodic data and take $J$ sufficiently large.
+For each actively matched table, on any interval of complete steps in
+$g>\ell+K$, the forward and inverse transfers have operator
+norm at most $\exp(\xi H_\ell)$. The bound is uniform in the
+finite cutoff, the permitted integer choices and the tested label.
+\end{lemma}
+
+\begin{proof}
+The generations with $X w_g\le1$ form a suffix. For any nonempty
+part of the path in this suffix, let $j_0$ and $j_0+n$ be its first
+and last generations. Compare its first endpoint backwards to the start
+of $j_0$, traverse $\lfloor n/p\rfloor$ complete periods from there,
+then go forward to the last endpoint. Each end piece spans at most
+$p$ generations and costs $O_K(1)$ by direct integration, since
+$\rho_g H_g\le C Xw_g$ and each generation has at most $C H_g$ arcs.
+An empty path costs zero. On successive complete periods starting at $j_0$,
+\[
+ \sum_j |e_j|\le C_K\left(\sum_{j\ge\ell} a^{\ell-j}
+                     +Xw_{j_0}\right)\le C_K
+\]
+by telescoping. At a change of reference stiffness the two energies
+have cost at most $A|b_{j+p}-b_j|$, since $x^2\le A E_b$ for each
+admissible $b$. Lemma~\ref{fb:block}, the variation bound and two
+outer comparisons with squared Euclidean length now give a total
+cost at most $C_K(1+\sum_{Xw_g\le1}(Xw_g)^2)$.
+
+For the earlier generations with $Xw_g>1$, use
+the single-arc estimate of \cite[Section~6.1]{XuG} with $b=I_s/T_s$,
+which also follows from Lemma~\ref{fb:block}.
+The total variation of these actual means on a generation is
+bounded by $C_K$ on every actively matched table by Section~\ref{subsec:stationary}.
+There are at most $C H_g$ arcs. A whole or partial generation therefore costs
+$C_K+C\rho_g^2 H_g$. The coefficient of the quadratic term uses
+only the original compact bounds. Indeed, each edge has one
+central flight and at most $2H_g+2H_{g+1}$ returns, once $J^2$
+exceeds the width of the integer window. Use $H_{g+1}\le2a H_g$.
+Since
+$Xw_\ell\le H_\ell$ and $H_g\le 2J^2a^g w_g$,
+\[
+ \sum_{g>\ell+K}\rho_g^2 H_g
+ \le C H_\ell\sum_{g>\ell+K}a^{\ell-g}
+                  \frac{w_g}{w_\ell}
+ \le C' a^{-K}H_\ell .
+\]
+The full cost is at most
+\[
+ C'a^{-K}H_\ell+C_K\left(1+
+       \sum_g\min\{1,(Xw_g)^2\}\right).
+\]
+First choose $K$ to make the first term at most $\xi H_\ell/2$.
+After fixing the pattern, use the squared test and $H_\ell\ge J^2$
+to make the rest at most $\xi H_\ell/2$. Taking square roots
+and absorbing the fixed factor between Euclidean and maximum norms into
+$\exp(\xi H_\ell/2)$ gives the assertion.
+\end{proof}
+
+\subsection{The other far region}\label{fb:past}
+
+The estimate of Lemma~\ref{fb:future} holds also on the part of
+the path in $g<\ell-K$. We give the dependence on the general
+profile in this argument from \cite[Section~6.1]{XuG}.
+Here $\rho_g\asymp a^{\ell-g}$, and $K$ is chosen large.
+The short arcs have uniform bounds on $c,c',c''$, with $c$
+bounded below by a positive constant. On each arc put
+\[
+ B=\frac{c'}{2c^{3/2}},\qquad
+ D=c^{-1/2}v^2+c^{1/2}x^2+\rho_g^{-1}B xv .
+\]
+Then $D\asymp x^2+v^2$ and $D'=\rho_g^{-1}B'xv$.
+Thus its cost on an arc is $O(\rho_g^{-1})$ in both directions.
+Across a seam in the same generation, the cost is at most
+$C(|[c]|+\rho_g^{-1})$ by comparison of the two forms.
+
+The active positions at the end of a step agree with the next
+stored positions, including the omitted position at the crossing.
+For a passive label of generation $k$, the difference of the
+squared positions is bounded by $C a^{k-g}R_k^2$. This follows
+by integrating on the arc and using the slow increment constraint
+if $k<g$, and from the two size bounds if $k\ge g$. At an edge
+endpoint the two stored arrays agree. Summing gives
+$|[c]|\le C a^{-g}\sum_{k\ge0}a^kR_k^2=o(\delta_g)$.
+The total jump size in a generation is at most one for large $J$,
+since $H_g\delta_g\le 2J^2\ee^{-J}w_g$.
+
+Returning to squared Euclidean length at the two ends of each
+generation portion now gives an overall cost bounded by
+\[
+ C(\ell+1)+C\sum_{g<\ell-K}H_g a^{g-\ell}
+ \le C(\ell+1)+C' a^{-K}H_\ell .
+\]
+We used monotonicity of $H_g$. Also
+$H_\ell\ge J^2(ad)^\ell\ge J^2(1+\ell(ad-1))$. The second
+term is absorbed by choosing $K$ and the first by increasing $J$.
+The constants multiplying the geometric sum are independent of
+the pattern. Taking square roots and comparing the endpoint norms
+as before yields the same bound $\exp(\xi H_\ell)$.
+
+This completes the proof of Proposition~\ref{prop:far}.
+
+\subsection{A sharp scalar test}\label{pulse:section}
+
+To separate the role of averaging from the matching equations,
+consider $x'=v$, $v'=-c x$ in scaled time. Give generation $g$
+length $2\pi Xw_g$, where $X=J^2a^\ell$. In each generation
+allow any finite piecewise constant $1/4\le c\le4$ with variation
+at most $8$ and mean one. Join $(x,v)$ continuously and allow
+jumps of $c$ between generations. A path visits consecutive
+generations. The first and last may be shortened arbitrarily,
+keeping the variation bound but dropping the mean condition there.
+
+\begin{proposition}\label{pulse:sharp}
+Condition $\mathcal C_2$ is equivalent to the following property.
+For each $\varepsilon>0$ there is $K$ such that for all sufficiently
+large integers $J$, all $\ell$ and every finite path in $g>\ell+K$,
+the cost for $x^2+v^2$ is at most $\varepsilon X w_\ell$.
+\end{proposition}
+
+\begin{proof}
+On a constant piece $cx^2+v^2$ is conserved, and a jump has cost
+at most $4|[c]|$ in this energy. The two end comparisons cost at
+most $4$ each. This gives cost $40$ on any generation portion.
+On a full generation Lemma~\ref{fb:block} with $b=1$ also gives
+$40\cdot4^5(2\pi Xw_g)^2$, by parametrizing each constant piece
+on $[0,1]$ with rate equal to its length. Thus $\mathcal C_2$
+suffices since the two end pieces cost at most $80$ and
+$Xw_\ell\ge J^2$.
+
+Conversely, if $Xw_g\ge1$, use $c=1/4$ for time $\pi$ and $c=4$
+for time $\pi/4$, in either order, then $c=1$ for the remaining
+time. The signed integral errors cancel and the variation is at
+most $27/4$. The two quarter turns give
+$\operatorname{diag}(-1/4,-4)$ or $\operatorname{diag}(-4,-1/4)$.
+Choose the order expanding the larger incoming component.
+The final rotation preserves length, so each such generation
+multiplies squared length by at least $8$. Since $w$ is
+nonincreasing, the heavy generations beyond $\ell+K$ are
+consecutive. Starting with unit length and using all of them
+bounds their number by $\varepsilon Xw_\ell/\log 8$ under the
+asserted property. Proposition~\ref{fb:count-iff} gives
+$\mathcal C_2$.
+\end{proof}
+
+The necessity here concerns the scalar comparison class. The
+pulses are freely chosen and need not arise on a Kirchhoff orbit.

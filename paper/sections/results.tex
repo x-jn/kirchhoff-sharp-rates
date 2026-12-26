@@ -1,0 +1,230 @@
+\section{Sharp rates on the integer spectrum}\label{sec:results}
+
+How slowly can a smooth string develop a singularity if one prescribes
+the decay of its initial Fourier coefficients? The issue already arises
+for the tension law $1+S$, with $S$ the squared $L^2$ norm of the slope.
+Energy conservation keeps the wave speed in a compact subinterval of
+$(0,\infty)$. A high mode must therefore spend time gaining energy
+from an initially small amplitude. We quantify this constraint, and
+construct solutions that attain the resulting growth orders.
+
+We study real solutions of
+\begin{equation}\label{eq:string}
+ u_{tt}+\left(1+\int_0^\pi |u_x(t,x)|^2\dd x\right)Au=0,
+ \quad u(t,0)=u(t,\pi)=0,\quad (u,u_t)|_{t=0}=(u_0,u_1),
+\end{equation}
+where $A$ is the positive Dirichlet Laplacian on $(0,\pi)$. Smoothness
+on $[0,T)$ includes all derivatives up to the boundary on each compact
+time interval, with right derivatives at zero. Use Lebesgue measure and
+the orthonormal basis $e_n(x)=\sqrt{2/\pi}\sin(nx)$, $n\ge1$. For a
+state $z=(q,v)$ let $q_n,v_n$ be its coefficients and write
+\[
+ E_n(z)=n^2 q_n^2+v_n^2,\qquad
+ \HH(z)=\|v\|_2^2+\|q_x\|_2^2+\tfrac12\|q_x\|_2^4 .
+\]
+The latter is twice the conserved energy. With $z(t)=(u(t),u_t(t))$
+let $p_n(t)=v_n(t)=\langle u_t(t),e_n\rangle$ and
+$\mathcal E_n(t)=E_n(t)=E_n(z(t))$. With $h=T-t$ we use
+\begin{align}
+ Z_\sigma(t)&=\sum_{n\ge1} n^{4\sigma} E_n(z(t))
+ =\|A^{1/2+\sigma}u(t)\|_2^2+\|A^\sigma u_t(t)\|_2^2,\label{eq:Z}\\
+ M(t)&=\sqrt{Z_{1/2}(t)},\qquad I(h)=\int_0^{T-h}M(t)^2\dd t.\label{eq:mass}
+\end{align}
+For a weight $\phi$ on positive frequencies set
+\begin{equation}\label{eq:radius}
+ G_{\phi,r}(z)=\sum_{n\ge1}\ee^{2r\phi(n)}E_n(z),\qquad
+ \rad_\phi(z)=\sup\{r\ge0:G_{\phi,r}(z)<\infty\}.
+\end{equation}
+We require actual convergence for membership. The radius of a
+finite-energy state lies in $[0,\infty]$. We make no convention
+about convergence at a finite positive endpoint. The weight acts on
+$n$, the square root of the eigenvalue. All comparisons $f\asymp g$
+mean $c g\le f\le Cg$ with constants $0<c\le C<\infty$ throughout
+the indicated range, eventually in the case of a limit.
+
+\subsection{The power and the logarithm}
+
+Let $0<\gamma<1$ and $b\in\R$. Define
+\begin{equation}\label{eq:parameters}
+ \phi_{\gamma,b}(x)=x^\gamma\log^b(\ee+x),\quad
+ P=\frac1{1-\gamma},\quad k=2P-1,\quad
+ f(h)=h^{-P}\log^{bP}(1/h)
+\end{equation}
+for $x>0$ and $0<h<1$. In comparisons of weights we use
+the same formula for $\phi_{\delta,d}$ for all
+$(\delta,d)\in\R^2$. In particular $k=(1+\gamma)/(1-\gamma)$
+and $hf(h)^2=h^{-k}\log^{2bP}(1/h)$.
+
+\begin{theorem}[Attainment]\label{thm:power}
+For each $(\gamma,b)$ as above there are real data and a unique
+maximal smooth solution of \eqref{eq:string} with finite lifetime
+$T>0$ such that
+\begin{equation}\label{eq:attainment}
+ M(T-h)\asymp f(h),\quad I(h)\asymp hf(h)^2,\quad
+ Z_\sigma(T-h)\asymp f(h)^{4\sigma}\quad(\sigma>0).
+\end{equation}
+The same solution works for all real $\sigma>0$. The estimates hold
+for every sufficiently small $h>0$, with constants and a threshold
+that may depend on $\sigma$.
+
+In $H^1_0(0,\pi)\times L^2(0,\pi)$ the trajectory has a weak limit
+$z_*=(u_*,v_*)$ as $t\uparrow T$. Both components have smooth
+representatives vanishing at the endpoints and belong to every
+spectral power domain. We have
+\begin{equation}\label{eq:loss}
+ \HH(z(t))=\HH(z(0))=2\,002\,000,\qquad
+ \HH(z(0))-\HH(z_*)\ge1\,001\,000 .
+\end{equation}
+No sequence of states at times tending to $T$ converges strongly.
+
+There are constants $0<r_0<r_1<\infty$ such that every
+$z\in\{z(t):0\le t<T\}\cup\{z_*\}$ satisfies
+\begin{equation}\label{eq:common}
+ G_{\phi_{\gamma,b},r_0}(z)<\infty,\quad
+ G_{\phi_{\gamma,b},r}(z)=\infty\quad(r\ge r_1),\quad
+ r_0\le\rad_{\phi_{\gamma,b}}(z)\le r_1.
+\end{equation}
+At these same states and for every $r>0$, the sum for
+$\phi_{\delta,d}$ converges if $(\delta,d)<(\gamma,b)$ in
+lexicographic order and diverges if $(\delta,d)>(\gamma,b)$.
+All times strictly before $T$ have identical sets of admissible
+radii, including any critical endpoint.
+\end{theorem}
+
+\begin{theorem}[Necessary growth]\label{thm:necessary}
+Let $u$ be any smooth solution of \eqref{eq:string} on $[0,T)$,
+$0<T<\infty$, with $M$ unbounded. Suppose
+$G_{\phi_{\gamma,b},r}(z(0))<\infty$ for some $r>0$. Put
+$E_0=\HH(z(0))$ and
+\begin{equation}\label{eq:constant}
+ B=\left(\frac{k}{E_0}\right)^k(4rP^b)^{k+1}.
+\end{equation}
+Then $E_0>0$ and
+\begin{equation}\label{eq:necessary}
+ \liminf_{h\downarrow0}\frac{I(h)}{h f(h)^2}\ge B,\qquad
+ \limsup_{h\downarrow0}\frac{M(T-h)}{f(h)}\ge\sqrt{kB}.
+\end{equation}
+\end{theorem}
+
+The first inequality gives an eventual bound with any smaller
+constant. The second gives arbitrarily late peaks with any smaller
+constant. We make no assertion of a universal pointwise lower
+bound at this scale for $M$ from the initial radius alone. These statements allow infinite limits. If the true
+radius is finite and positive, one may use it for $r$ in
+\eqref{eq:constant} by taking a limit from below. An infinite radius
+forces both limits in \eqref{eq:necessary} to be infinite. Together
+the two theorems give optimal powers and logarithms for $M$ and $I$.
+They leave open the best attainable leading constants.
+
+\begin{corollary}[All Gevrey orders]\label{cor:gevrey}
+For every real $s>1$ there is a solution as in
+Theorem~\ref{thm:power} with finite positive radius for $n^{1/s}$,
+satisfying
+\[
+ M(T-h)\asymp h^{-s/(s-1)},\qquad
+ I(h)\asymp h^{-(s+1)/(s-1)},\qquad
+ Z_\sigma(T-h)\asymp h^{-4\sigma s/(s-1)}\quad(\sigma>0).
+\]
+At every state in \eqref{eq:common} all positive radii work for each
+order $s'>s$, and none works for $0<s'<s$. Every smooth solution
+with positive Gevrey-$s$ radius and unbounded $M$ in finite time
+satisfies
+\[
+ \limsup_{h\downarrow0} h^{s/(s-1)}M(T-h)>0,\qquad
+ \liminf_{h\downarrow0} h^{(s+1)/(s-1)}I(h)>0 .
+\]
+\end{corollary}
+\begin{proof}
+Take $\gamma=1/s$ and $b=0$. Then $P=s/(s-1)$ and
+$k=(s+1)/(s-1)$. The order comparison reverses when passing from
+$s'$ to $1/s'$.
+\end{proof}
+
+\subsection{Beyond a single power law}
+
+The mechanism controlling these rates can be stated in terms of
+two scalar quantities. For a positive increasing weight they are
+\[
+ W(x)=\frac{\phi(x)}{x},\qquad
+ F_\phi(x)=\int_x^\infty W(y)\frac{\dd y}{y}.
+\]
+On a geometric frequency grid, $W$ describes the lengths of
+successive intervals and $F_\phi$ their tails.
+Theorem~\ref{thm:schedule} gives a sufficient condition for
+$T-t\asymp F_\phi(M(t))$ and for all moment comparisons on one
+partition. Theorem~\ref{nat:theorem} expresses that condition
+directly in terms of $\phi$. Proposition~\ref{nat:plateau} shows
+why convergence of the integral alone leaves a difficulty for this
+construction.
+
+The necessary estimates are independent of the construction.
+A moving frequency cutoff relates $I(h)$ to $N\phi(N)$.
+Theorems~\ref{nec:general} and~\ref{asm:both} allow arbitrary
+integer weights by using a monotone lower bound for the cost in
+the high frequencies. Under one strict upper dilation bound,
+Theorem~\ref{dil:theorem} gives matching estimates in terms of the
+ordinary inverse $F_\phi^{-1}$. To construct the example in that
+theorem we also require a lower dilation bound.
+Theorem~\ref{iv:matching} gives a comparison using only the samples
+at the actual frequencies, including when $\phi$ has no monotonicity
+or measurability. For more slowly
+decreasing tails, comparability at the level of $F_\phi$ can lose
+information under inversion.
+
+\begin{theorem}[Near the analytic boundary]\label{thm:doubles}
+For
+\[
+ \phi(x)=\frac{x}{\log(\ee+x)\,[\log\log(\ee^{\ee}+x)]^q},
+ \qquad q>1,
+\]
+there is a maximal smooth solution with all the energy and trace
+conclusions of Theorem~\ref{thm:power}, with the common radius
+bounds \eqref{eq:common} for this $\phi$, and with
+\[
+ \log\log M(T-h)\asymp\log\log Z_\sigma(T-h)
+     \asymp\log\log I(h)\asymp h^{-1/(q-1)}
+     \qquad(\sigma>0).
+\]
+More generally, use one factor each of the first $n$ iterated
+logarithms and the $q$th power of the next one in the denominator,
+with the low-frequency convention in \eqref{sch:iter-def}.
+For each integer $n\ge0$ the same assertions hold with $n+1$
+logarithms on each of the three quantities. At each depth, a smooth solution with positive initial radius
+and unbounded $M$ on a finite interval $[0,T)$ requires $q>1$. In that range
+the stated growth orders of the iterated logarithms of $I$ and
+$M$ are necessary in the lower-limit and upper-limit senses,
+respectively.
+\end{theorem}
+
+The proof, including the dependence on the radius, is in
+Section~\ref{iv:section}. The comparison is at the specified
+logarithmic depth. For instance, a factor of two in $\log\log M$
+would square $\log M$.
+
+There is a further distinction between the two ends of a trajectory.
+Theorem~\ref{nec:defect-rates} strengthens \eqref{eq:necessary}
+using the energy lost at the weak limit. For any smooth solution
+with $M$ unbounded on $[0,T)$, a positive terminal radius for
+$\phi_{\gamma,b}$ gives a pointwise lower bound for every positive
+moment. This uses no weighted assumption on the initial data.
+See Corollary~\ref{weak:power}.
+
+
+Even in the absence of weighted data,
+any smooth solution with $M$ unbounded on a finite interval satisfies
+\[
+ \liminf_{h\downarrow0}\sqrt h\,Z_{1/8}(T-h)>0,\qquad
+ h^{4\sigma}Z_\sigma(T-h)\longrightarrow\infty
+ \quad(\sigma>1/8).
+\]
+In particular $hM(T-h)\to\infty$. See Theorems~\ref{asm:critical}
+and~\ref{asm:prefix}.
+The exponents $s/(s-1)$ in Corollary~\ref{cor:gevrey} decrease to
+one, ruling out any uniform power improvement for this class.
+
+The terminal state also detects boundedness. It suffices that
+it retain the full energy and have finite $Z_{1/8}$, and both
+conditions are necessary (Theorem~\ref{asm:trace}). Even with
+energy loss, the weak terminal velocity is the strong left
+derivative in $L^2$ of the displacement extended to $T$
+(Theorem~\ref{nec:terminal-derivative}).

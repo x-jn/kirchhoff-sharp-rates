@@ -1,0 +1,184 @@
+\section{The physical solution and its trace}\label{sec:limit}
+
+We complete the proof of Theorem~\ref{thm:schedule}. We keep the
+choices in Proposition~\ref{prop:finite-selection} throughout.
+The compactness argument uses the estimates of \cite[Section~8]{XuG}.
+We give the details that identify the same limit at interior and
+terminal times, and the dependence of its rates on $w$.
+
+\subsection{Passage to the infinite string}
+
+Write $s$ for elapsed time in the equation with constant term $\beta$.
+In this variable \eqref{sel:modal} uses $\rho_i=\lambda_i$ on every
+edge. Denote the limiting duration of generation $j$ by $d'_j$ and
+put
+\[
+ s_j=\sum_{k<j}d'_k,\qquad T_0=\sum_{k\ge0}d'_k.
+\]
+We have $0<T_0<\infty$ since $d'_j\asymp J^2 w_j/R$.
+Write $Y_i=(x_i,v_i)$ for the uniform limit of the individual
+pairs, with the constant extensions used in the diagonal choice.
+For each fixed $i$ of generation $\ell$, the last row at every
+cutoff $N>\ell$ contains this label as a passive pair or an external
+endpoint. The end times converge to $T_0$, so, with a fixed change
+of norm,
+\begin{equation}\label{eq:terminal-envelope}
+ |Y_i(T_0)|\le C\ee^{-r_*H_\ell}.
+\end{equation}
+The argument takes a limit in each fixed coordinate. We have no
+estimate making the unweighted energy in all the remaining
+coordinates small uniformly up to $T_0$.
+
+For $b<T_0$ choose $j$ with $s_j>b$. All sufficiently large
+truncations reach generation $j$ after $b$. Every label with
+$\ell>j$ is then passive on $[0,b]$ and has norm bounded by
+$C\ee^{-r_*H_\ell}$ even inside each step. The estimate
+\eqref{sel:tail} shows that the limit is uniform on this interval
+in each Hilbert norm
+\[
+ \|Y\|_m^2=\sum_i\lambda_i^{2m}|Y_i|^2,\qquad m=0,1,2,\ldots .
+\]
+The integral equations and energy identity thus pass to the limit.
+As multiplication by $\lambda_i$ is bounded from level $m+1$
+to level $m$ and $S=\sum_i x_i^2$ is smooth at level zero,
+differentiating the equations inductively gives every time derivative
+in every one of these spaces. Hence
+\[
+ w^{\rm aux}(s,x)=\sum_i\frac{x_i(s)}{\lambda_i}e_{\lambda_i}(x),
+ \qquad \partial_s w^{\rm aux}(s,x)=\sum_i v_i(s)e_{\lambda_i}(x)
+\]
+define a smooth real displacement and velocity up to the spatial
+endpoints. Indeed $\sum_i\lambda_i^{-2}<\infty$ by injectivity,
+so Cauchy--Schwarz with one more power than required gives locally
+uniform convergence of every differentiated series. The functions
+and all their even spatial derivatives vanish at both ends.
+Orthonormality of the normalized cosines gives
+$\|\partial_x w^{\rm aux}\|_2^2=S$. Substitution yields
+$w^{\rm aux}_{ss}+(\beta+S)Aw^{\rm aux}=0$.
+
+Now take
+\begin{equation}\label{eq:rescale}
+ t=\sqrt\beta\,s,\qquad T=\sqrt\beta\,T_0,\qquad
+ u(t,x)=\beta^{-1/2}w^{\rm aux}(s,x).
+\end{equation}
+Then $u_t=\beta^{-1}\partial_s w^{\rm aux}$,
+$u_{tt}=\beta^{-3/2}\partial_s^2 w^{\rm aux}$ and
+$\|u_x\|_2^2=S/\beta$, which proves \eqref{eq:string}. In particular
+
+\begin{equation}\label{eq:energyconstants}
+ E_{\lambda_i}(z(t))=\beta^{-1}x_i(s)^2+\beta^{-2}v_i(s)^2,\qquad
+ \HH(z(t))=E/\beta^2=2\,002\,000 .
+\end{equation}
+Unused positive integers have zero coefficients. This fixed spectrum
+persists all the way to the terminal coordinates.
+
+\subsection{Uniform estimates on whole generations}
+
+Put $t_j=\sqrt\beta\,s_j$ and $B_j=\{F_j,G_j,F_{j+1},G_{j+1}\}$.
+In the interior of generation $j$ each fixed time eventually lies in
+that same generation of the truncations. Away from $B_j$ the
+passive bound therefore passes to the limit, and by continuity
+holds at both endpoints too. Since $\beta S+S^2/2\le E=\beta+1/2$, we have $S\le1$, so
+$E=\sum_i v_i^2+(\beta+S/2)S\le\sum_i|Y_i|^2$.
+Increase the initial threshold on $J$
+so that $2C^2\sum_\ell \ee^{-2r_*H_\ell}<E/2$.
+Thus
+\begin{equation}\label{eq:packet}
+ \sum_{i\in B_j}|Y_i(s)|^2\ge E/2
+ \qquad (s_j\le s\le s_{j+1}).
+\end{equation}
+The four frequencies are comparable with $Ra^j$. The complement
+has bounded contribution to every fixed moment by \eqref{sel:tail}.
+Together with \eqref{eq:energyconstants} this proves
+\eqref{eq:bandrate}. The single threshold on $J$ was chosen using
+the zeroth moment. Once fixed, the exponential tail controls all
+powers, with constants allowed to vary with the order.
+
+The generation lengths have a summable majorant proportional to
+$w_j$ and are bounded below by a positive multiple of it.
+Throughout the closed interval $[t_j,t_{j+1}]$ the remaining time
+is between positive constant multiples of $\sum_{k>j}w_k$ and
+$\sum_{k\ge j}w_k$, respectively. The former sum is at least
+$d$ times the latter. This proves \eqref{eq:partition}.
+Taking $V=U=R'$ in \eqref{nat:window} gives the same estimates
+with the samples $\phi(R'a^k)/(R'a^k)$ for every fixed $R'>0$.
+The sampling factor here is independent of the rounding parameter $R$.
+
+For eventually positive nondecreasing $\phi$, split $[M(t),\infty)$
+at $a^kM(t)$, $k=0,1,\ldots$. While $t$ is in the $j$th interval,
+each piece has integral of $\phi(y)/y^2$ comparable with
+$w_{j+k}$ by \eqref{nat:window} and \eqref{eq:bandrate}. In this
+argument the comparison constants are common to all sufficiently
+large $j$ and all $k$. This proves convergence and
+\eqref{eq:cont-clock}. Inverting a comparison of this type requires
+care. Section~\ref{iv:section} illustrates the consequences when
+$F$ varies slowly.
+
+\subsection{Energy loss, maximality and the critical radius}
+
+Use $Y_i(T_0)$ in the two sine expansions and scale as in
+\eqref{eq:rescale}. By \eqref{eq:terminal-envelope} this defines
+a pair $z_*=(u_*,v_*)$ of smooth functions satisfying all the even
+boundary conditions. Their spectral power norms are finite at
+every real exponent. The convergence of each coordinate to its
+terminal value implies weak convergence in $H^1_0\times L^2$ by
+density of finite sums and the uniform energy bound.
+
+Let $D=2C^2\sum_{\ell\ge0}\ee^{-2r_*H_\ell}$.
+The terminal auxiliary energy is at most $(1+\beta)D+D^2/2$,
+which is at most $E/2$ for large $J$. Scaling gives
+$\HH(z_*)\le1\,001\,000$, proving \eqref{eq:loss}. Strong
+convergence along any sequence would have to be to this weak limit
+and would preserve energy, an impossibility.
+
+For a second smooth solution $\widetilde u$ with the same data put
+$v=u-\widetilde u$ and $c_u=1+\|u_x\|_2^2$. Integration by parts
+on a common compact time interval gives
+\[
+ \frac{\dd}{\dd t}\big(\|v_t\|_2^2+c_u\|v_x\|_2^2\big)
+ =c_u'\|v_x\|_2^2+
+  2(c_{\widetilde u}-c_u)\langle A\widetilde u,v_t\rangle .
+\]
+The right side is bounded above by a constant times the difference
+energy by Cauchy--Schwarz. Uniqueness follows from the zero initial
+value. A longer smooth solution would therefore give a strong trace,
+so $T$ is the maximal smooth lifetime.
+
+For fixed $J,R$ there are constants $0<c_0\le C_0$ such that
+\begin{equation}\label{eq:weight-index}
+ c_0 H_\ell\le\phi(\lambda_i)\le C_0 H_\ell
+ \quad(i=F_\ell,G_\ell).
+\end{equation}
+This uses only \eqref{nat:window}, $\lambda_i\asymp Ra^\ell$,
+and the factor of at most two for rounding the counts. At each
+$s<T_0$ all sufficiently high pairs are passive and bounded by
+$C\exp(-r_*H_\ell)$. The index where this begins may depend on $s$.
+
+By \eqref{eq:terminal-envelope} the same estimate holds for the
+trace. Hence $0<r_0<r_*/C_0$ yields actual convergence of each
+series by comparison with $\sum_\ell\exp(-2(r_*-C_0r_0)H_\ell)$.
+
+For the upper cutoff on admissible radii choose for each $j$ a
+label $i_j$ in \eqref{eq:packet} with
+$|Y_{i_j}(s_j)|^2\ge E/8$. The two-way bound
+\eqref{sel:bothways} passes from the finite systems to any two
+times up to and including $T_0$. Indeed one can clip both times
+at the finite end times before taking the coordinate limits.
+Thus, writing $\ell_j\in\{j,j+1\}$ for the generation of $i_j$,
+\[
+ E_{\lambda_{i_j}}(z)\ge c\exp(-C H_{\ell_j})
+\]
+at every stated pair $z$, including $z_*$. As these frequencies
+go to infinity, for each $r\ge r_1$ with $2r_1c_0>C$ the weighted
+terms fail to tend to zero. Choose $r_1>r_0$. This proves the
+common bounds, with no assertion that the trace has precisely the
+initial radius.
+
+Finally, on each compact time interval before $T$, the derivative
+of $p_n^2+c_u n^2 q_n^2$ is $c_u'n^2q_n^2$. Positivity of $c_u$
+and boundedness of $c_u'$ there give uniform comparison of the modal
+energies in both directions, independent of $n$. Thus every fixed
+nonnegative weighted summability test is invariant, including the
+one at a critical radius. This completes the proof of
+Theorem~\ref{thm:schedule}.
+

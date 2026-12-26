@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kirchhoff.Necessary.growth",
+    "Kirchhoff.Necessary.positive_limsup",
+    "Kirchhoff.Sharp.power_log_string",
+    "Kirchhoff.Sharp.gevrey_string",
+    "Kirchhoff.Sharp.necessary_rates",
+    "Kirchhoff.Sharp.necessary_exact_radius",
+    "Kirchhoff.Sharp.weighted_log_rate",
+    "Kirchhoff.Sharp.trace_pair",
+    "Kirchhoff.Sharp.critical_integral_escape",
+    "Kirchhoff.Sharp.positive_clock",
+    "Kirchhoff.Sharp.costTail_peaks",
+    "Kirchhoff.Sharp.general_string",
+    "Kirchhoff.Sharp.natural_string",
+    "Kirchhoff.Sharp.physicalWeight_iff",
+    "Kirchhoff.Sharp.iterated_string",
+    "Kirchhoff.Sharp.double_string",
+    "Kirchhoff.Sharp.iter_necessary",
+    "Kirchhoff.Sharp.double_necessary",
+    "Kirchhoff.Sharp.TracePair.bounded_iff",
+    "Kirchhoff.Sharp.TracePair.bounded_iff_eighth",
+    "Kirchhoff.Sharp.universal_mass",
+    "Kirchhoff.Sharp.universal_sobolev",
+    "Kirchhoff.Sharp.universal_fractional",
+    "Kirchhoff.Sharp.Threshold.spatial_radius",
+    "Kirchhoff.Sharp.Dilation.Upper.necessary_exact",
+    "Kirchhoff.Sharp.dilation_string",
+    "Kirchhoff.Sharp.sampled_string",
+    "Kirchhoff.Sharp.natural_sampled_string",
+    "Kirchhoff.Sharp.integerWeight_iff_window",
+    "Kirchhoff.Sharp.integerWeight_iff_every_window",
+    "Kirchhoff.Sharp.integer_tail_string"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

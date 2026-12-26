@@ -1,0 +1,110 @@
+\section{Formal statements and provenance}\label{sec:formal}
+
+The accompanying Lean development uses Lean 4.37.1 and the pinned
+Mathlib revision in the dependency manifest. The statement module
+\ttt{Challenge} imports only Mathlib. Its placeholders specify the
+comparison targets. The proof module \ttt{Solution} imports the
+construction and the universal bounds independently.
+
+The zero-based index $i$ in the code represents frequency $i+1$.
+The predicate \ttt{Data} requires summability. When using a real
+supremum we check membership at a positive radius and boundedness
+of the admissible set, or use the equivalent positive-supremum
+condition. The infinite-radius case uses a separate quantifier
+over all positive radii. The predicate \ttt{Comparable} uses two
+positive constants and an eventual estimate. An upper-limit lower
+bound is given by a frequent inequality for every strictly smaller
+constant. The analogous lower-limit bound uses an eventual
+inequality. Both allow infinite growth.
+
+The predicate \ttt{Outcome} includes convergence of all displacement
+and velocity coordinates in the energy representation. Their norm
+bound makes this equivalent to weak convergence. The formalization
+also proves convergence for the weak topology of the product space
+with the Dirichlet graph norm. The solution is unique on the common
+time interval of any two smooth solutions with these data, and $T$
+is the greatest endpoint of such a half-open interval.
+
+\clearpage
+In the
+table, names without a prefix belong to \ttt{Kirchhoff.Sharp}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}
+ >{\raggedright\arraybackslash}p{.53\linewidth}@{}}
+\toprule
+Mathematical statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:power} and Corollary~\ref{cor:gevrey}
+ & \ttt{power\_log\_string}, \ttt{gevrey\_string}\\
+Theorem~\ref{thm:necessary}
+ & \ttt{necessary\_rates}, \ttt{necessary\_exact\_radius}\\
+Theorem~\ref{thm:schedule}
+ & \ttt{general\_string}, \ttt{natural\_string}\\
+Theorem~\ref{nat:theorem} and Corollary~\ref{nat:oscillations}
+ & \ttt{physicalWeight\_iff}, \ttt{physicalWeight\_all\_iff}\\
+Theorem~\ref{sch:classification}
+ & \ttt{iter\_schedule\_linear\_iff}, \ttt{iter\_schedule\_square\_iff}\\
+Theorem~\ref{thm:doubles}
+ & \ttt{double\_string}, \ttt{iterated\_string}\\
+Theorems~\ref{nec:general} and \ref{asm:both}
+ & \ttt{positive\_clock}, \ttt{generalized\_clock}, \ttt{costTail\_peaks}\\
+Theorem~\ref{nec:defect-rates}
+ & \ttt{TracePair.necessary\_rates}, \ttt{TracePair.critical\_rates}\\
+Theorem~\ref{nec:osc}
+ & \ttt{TracePair.critical\_mean\_oscillation}\\
+Theorems~\ref{nec:transfer} and \ref{nec:virial}
+ & \ttt{TracePair.radius\_transfer}, \ttt{TracePair.virial\_average}\\
+Theorem~\ref{nec:terminal-derivative}
+ & \ttt{TracePair.strong\_left\_derivative}\\
+Theorems~\ref{iv:matching} and \ref{iv:integer}
+ & \ttt{sampled\_string}, \ttt{integerWeight\_iff\_window}, \ttt{integer\_tail\_string}\\
+Theorem~\ref{dil:theorem}
+ & \ttt{Dilation.Upper.necessary\_exact}, \ttt{dilation\_string}\\
+Theorem~\ref{iv:bounds}
+ & \ttt{double\_necessary}, \ttt{iter\_necessary}, \ttt{TracePair.iter\_critical}\\
+Theorem~\ref{weak:trace} and Corollary~\ref{weak:power}
+ & \ttt{terminal\_graph}, \ttt{TracePair.bounded\_iff}, \ttt{TracePair.terminal\_power\_log}\\
+Theorem~\ref{weak:virial}
+ & \ttt{TracePair.virial\_power\_log}\\
+Sections~\ref{sec:spatial} and \ref{sec:weighted}
+ & \ttt{Threshold.spatial\_radius}, \ttt{weighted\_log\_rate}\\
+Theorems~\ref{asm:critical} and \ref{asm:prefix}
+ & \ttt{universal\_mass}, \ttt{universal\_eighth\_lower}, \ttt{universal\_fractional}\\
+Theorem~\ref{asm:trace}
+ & \ttt{TracePair.bounded\_iff\_eighth}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The verified connections and the finite-dimensional inversion,
+the Dirichlet realization, and the original fixed-time weighted
+propagation argument are based on \cite{Xu,XuG}. The new proof
+retains the computational certificates for the same four connections.
+The dependence of the selection on a general schedule, the use of
+measured returns over periods of generations, the spectral tests
+and the resulting growth theorems are developed here. The source
+distribution includes a detailed correspondence between statements
+and proofs.
+
+\clearpage
+\paragraph{Authorship and use of AI.}
+Jianuo Xu specified the research problem, the target estimates,
+and the starting constructions. OpenAI Codex was used extensively
+for the mathematical arguments, literature checks, development and
+repair of the Lean proofs, preparation of the manuscript and
+verification. AI systems generated most of the text and new proof
+code. The checks described here are automated. No independent
+human review of the new proofs or line-by-line reading of the
+manuscript is claimed.
+
+\paragraph{Licence.}
+\textcopyright\ Jianuo Xu. The original text and accompanying
+original code are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International}. Adapted work by Jianuo Xu from
+\cite{Xu,XuG} is credited under the same licence. Third-party
+dependencies retain their respective licences.
+

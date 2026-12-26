@@ -1,0 +1,595 @@
+\section{From spectral weights to waiting times}\label{sec:schedules}
+
+Divide the frequencies into intervals with ratio $a>1$. At level
+$j$ an oscillator makes one return in time comparable to $a^{-j}$,
+up to a common change of time unit. A transfer by a factor of order
+$\exp(c\phi(a^j))$ therefore suggests spending time of order
+$\phi(a^j)/a^j$ there. A constraint comes from all the other
+oscillators. Their cumulative gains on both sides of the active
+interval must remain small compared with the prescribed exponential
+decay. We state the scalar condition that will control those gains.
+
+\subsection{A realization theorem}\label{subsec:schedule}
+
+Let $w_0=1$, $w_j>0$, $\sum_{j\ge0}w_j<\infty$ and
+\[
+ d w_j\le w_{j+1}\le w_j,\qquad ad>1 .
+\]
+We say that $w$ represents $\phi$ on this grid if
+\begin{equation}\label{nat:window}
+ \phi(x)\asymp a^j w_j \qquad (Va^j\le x\le Ua^j)
+\end{equation}
+for every fixed $0<V\le U<\infty$, uniformly in $j\ge0$ and $x$.
+Weights given on $[1,\infty)$ may be extended constantly below one.
+For $p=1,2$ consider the condition $\mathcal C_p$
+\begin{equation}\label{sch:test}
+ \lim_{J\to\infty}\sup_{\ell\ge0}
+ \frac{\displaystyle\sum_{j\ge0}\min\{1,(J^2a^\ell w_j)^p\}}
+      {J^2 a^\ell w_\ell}=0 .
+\end{equation}
+All sums in this test may equivalently be taken over arbitrary
+finite subsets with a uniform bound. Inserting a fixed $Z\ge0$ as a
+factor of $J^2a^\ell w_j$ costs at most $\max(1,Z^p)$.
+Clearly $\mathcal C_1$ implies $\mathcal C_2$.
+
+\begin{theorem}[Realization]\label{thm:schedule}
+There is a number $1<a<18/5$ with the following property.
+Suppose $w$ represents $\phi$ and satisfies $\mathcal C_2$.
+There is a unique maximal smooth solution for some real data of
+\eqref{eq:string}, with finite lifetime $T>0$, a smooth weak limit
+in the energy space with both components in all power domains,
+the energy and loss in \eqref{eq:loss}, and no strongly convergent
+sequence of states tending to the terminal time. It satisfies
+\eqref{eq:common} with $\phi$ in place of $\phi_{\gamma,b}$, and
+all spectral summability tests with arbitrary nonnegative weights
+agree at all times before $T$.
+
+There is a partition $0=t_0<t_1<\cdots\uparrow T$ such that
+\begin{align}
+ t_{j+1}-t_j&\asymp w_j,\qquad
+ T-t\asymp\sum_{k\ge j} w_k
+        &&(t_j\le t\le t_{j+1}), \label{eq:partition}\\
+ M(t)&\asymp a^j,\qquad
+ Z_\sigma(t)\asymp a^{4\sigma j}
+        &&(t_j\le t<t_{j+1},\ \sigma>0).\label{eq:bandrate}
+\end{align}
+The same partition works on replacing $w_j$ in \eqref{eq:partition}
+by $\phi(Ra^j)/(Ra^j)$ for any fixed $R>0$. If $\phi$ is eventually
+positive and nondecreasing, then as $t\uparrow T$
+\begin{equation}\label{eq:cont-clock}
+ T-t\asymp F(M(t)),\qquad
+ F(x)=\int_x^\infty\frac{\phi(y)}{y^2}\dd y .
+\end{equation}
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:finite}--\ref{sec:limit}.
+We first deduce the power and logarithm laws and give two ways to
+check the hypotheses. They involve only scalar functions, even
+though the number $a$ is fixed by a transverse connection in a
+finite-dimensional Hamiltonian system.
+
+\subsection{Powers with arbitrary logarithmic correction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power} from Theorem~\ref{thm:schedule}]
+Fix $a>1$. Set
+\begin{equation}\label{eq:plprofile}
+ w_j=a^{(\gamma-1)j}\left(\frac{L+j}{L}\right)^b,\quad
+ d=a^{\gamma/2-1},\quad D=a^{(\gamma-1)/2}.
+\end{equation}
+The consecutive ratio is $a^{\gamma-1}(1+1/(L+j))^b$.
+Since $1/a<d<a^{\gamma-1}<D<1$, taking $L>0$ sufficiently large
+puts every ratio in $[d,D]$ by continuity at one. This includes
+$b=0$ and negative $b$. The sequence is summable with
+$\sum_{k\ge j}w_k\asymp w_j$. It satisfies even $\mathcal C_1$.
+Indeed, split its numerator at $j=\ell+m$. The first $\ell+m$
+terms cost at most $\ell+m$, and the rest cost at most
+$J^2a^\ell w_\ell D^m/(1-D)$. The first part divided by the
+denominator tends to zero uniformly in $\ell$ for fixed $m$,
+since $a^\ell w_\ell\ge(ad)^\ell$. Then let $m\to\infty$.
+
+On the intervals in \eqref{nat:window},
+$\log(\ee+x)\asymp L+j$. For the upper bound use
+$\log(\ee+x)\le\log(\ee+U)+j\log a$, and for the lower bound
+use $\max(1,\log V+j\log a)$. A fixed real power of the ratio
+is bounded above and away from zero. Thus
+$\phi_{\gamma,b}(x)\asymp a^j w_j$ on the entire window, including
+the first generations. We need no monotonicity correction at small
+frequencies.
+
+Now take the grid in Theorem~\ref{thm:schedule}. On its $j$th
+interval, writing $h=T-t$, we have
+\[
+ h\asymp a^{-(1-\gamma)j}(L+j)^b,\qquad
+ \log(1/h)=(1-\gamma)j\log a-b\log(L+j)+O(1).
+\]
+The second expression is comparable with $L+j$ as $j\to\infty$.
+Raising the first comparison to the power $-P$ gives
+$a^j\asymp h^{-P}\log^{bP}(1/h)$. The estimates for $M$ and
+all $Z_\sigma$ follow from \eqref{eq:bandrate}. To check the
+integral, write $G(h)=hf(h)^2$. We have $G(h)\to\infty$ and
+\[
+ -G'(h)=f(h)^2\left(k+\frac{2bP}{\log(1/h)}\right).
+\]
+Since $k>0$, integration of $-I'(h)=M(T-h)^2\asymp-G'(h)$
+to a fixed small upper endpoint proves $I\asymp G$.
+
+It remains to check the order comparisons. The quotient
+$\phi_{\delta,d}/\phi_{\gamma,b}$ tends to zero for a strictly
+smaller pair, by domination of each fixed logarithmic power by
+any positive power of $x$. Thus for every fixed $r>0$,
+$r\phi_{\delta,d}(n)\le r_0\phi_{\gamma,b}(n)$ eventually.
+For a larger pair the quotient tends to infinity, and eventually
+$r\phi_{\delta,d}(n)\ge r_1\phi_{\gamma,b}(n)$. Comparison of
+nonnegative series proves both assertions. Finitely many terms
+affect neither test.
+\end{proof}
+
+
+\subsection{An intrinsic test at physical frequencies}\label{nat:section}
+
+Write $W(x)=\phi(x)/x$ on $[1,\infty)$. The next criterion
+allows one to decide whether the quadratic test applies without
+finding the frequency ratio of the connection.
+
+\begin{theorem}[Intrinsic criterion]\label{nat:theorem}
+Let $\phi$ be positive and nondecreasing on $[1,\infty)$.
+There is a profile as above satisfying \eqref{nat:window} and
+$\mathcal C_2$ on some grid if and only if the following three
+conditions hold.
+\begin{align}
+ &\exists b>1\quad \phi(bx)\ge2\phi(x) &&(x\ge1), \label{nat:growth}\\
+ &\exists C>0\quad W(y)\le C W(x) &&(y\ge x\ge1),\label{nat:durations}\\
+ &\forall\varepsilon>0\ \exists B>0\quad
+    \log y\ge B\phi(x)\ \Longrightarrow\
+       (\log y)W(y)\le\varepsilon W(x) &&(x,y\ge1).\label{nat:tail}
+\end{align}
+In this case a profile exists for every $a>1$, and
+$\int_1^\infty\phi(y)y^{-2}\,dy<\infty$. The equivalence concerns
+the scalar test used in the construction. It gives no obstruction to
+other mechanisms of singularity formation.
+\end{theorem}
+
+\begin{lemma}\label{nat:discrete}
+For a normalized profile, $\mathcal C_2$ is equivalent to
+\begin{equation}\label{nat:weak}
+ \forall\varepsilon>0\ \exists B>0\ \forall\ell,j\ge0,\qquad
+ j\ge B a^\ell w_\ell
+ \ \Longrightarrow\ (j+1)w_j\le\varepsilon w_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $\varepsilon>0$, choose $Q>0$ so the ratio in $\mathcal C_2$
+is at most $\varepsilon$ for every $J\ge Q$. Whenever
+$J^2a^\ell w_j\ge1$, each index through $j$ contributes one. Thus
+$j+1\le\varepsilon J^2a^\ell w_\ell$. In particular
+$j\ge\varepsilon Q^2a^\ell w_\ell$ forces $Q^2a^\ell w_j<1$.
+Now take $J=(a^\ell w_j)^{-1/2}>Q$. The same prefix estimate gives
+\eqref{nat:weak} with $B=\varepsilon Q^2$.
+
+Conversely, for $\delta>0$ use \eqref{nat:weak} with
+$\varepsilon=\delta/4$. Set $Y=\varepsilon J^2 a^\ell w_\ell$.
+Since $a^\ell w_\ell\ge(ad)^\ell\ge1$, we have $Y\ge1$ and
+$Y\ge B a^\ell w_\ell$ simultaneously for all $\ell$ once $J$ is
+large enough. Put $n=\lceil Y\rceil$. The first $n$ terms cost
+at most $2Y$. For $j\ge n$ we have $J^2 a^\ell w_j\le Y/(j+1)$.
+The remaining sum is at most $2Y$, by summing
+\[
+ \frac{Y^2}{(j+1)^2}
+ \le 2Y^2\left(\frac1{j+1}-\frac1{j+2}\right).
+\]
+The total is at most $4Y=\delta J^2a^\ell w_\ell$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nat:theorem}]
+\emph{Reading the conditions from a grid.}
+From \eqref{nat:window} choose $c,C_1>0$ so that
+\begin{equation}\label{nat:cell}
+ c a^j w_j\le\phi(x)\le C_1 a^j w_j,\qquad
+ c w_j\le W(x)\le C_1 w_j\qquad (a^j\le x\le a^{j+1}).
+\end{equation}
+Monotonicity of $w_j$ gives \eqref{nat:durations} with $C=C_1/c$.
+Choose $k\ge1$ with $c(ad)^k\ge2C_1$. The points $x,a^k x$ lie
+in cells $k$ apart, and $a^{j+k}w_{j+k}\ge(ad)^k a^j w_j$.
+This proves \eqref{nat:growth} with $b=a^k$.
+
+Under \eqref{nat:cell} the two conditions \eqref{nat:weak} and
+\eqref{nat:tail} are equivalent. Indeed, take $x,y$ in cells
+$\ell,j$ respectively. If $B$ works in \eqref{nat:weak} at
+tolerance $\eta>0$, the inequality
+$\log y\ge (B+1)c^{-1}(\log a)\phi(x)$ implies
+$j+1\ge (B+1)a^\ell w_\ell$, hence $j\ge B a^\ell w_\ell$.
+Then
+\[
+ (\log y)W(y)\le C_1(\log a)(j+1)w_j
+ \le \eta C_1 c^{-1}(\log a)W(x).
+\]
+Conversely, if $B$ works in \eqref{nat:tail} at tolerance $\eta$,
+take $x=a^\ell$, $y=a^j$ and $j\ge(1+BC_1/\log a)a^\ell w_\ell$.
+Now $j\ge1$ and $\log y\ge B\phi(x)$. This gives
+$(j+1)w_j\le 2\eta C_1 w_\ell/(c\log a)$. The constants multiplying
+$\eta$ are independent of the indices and of $B$.
+
+\emph{Summability from the tail condition.}
+Assume \eqref{nat:growth}--\eqref{nat:tail} and fix any $a>1$.
+By \eqref{nat:durations}, $\phi(x)\le Ax$ for $x\ge1$ with
+$A=C\phi(1)$. Put $u_j=W(a^j)$ and take an integer $m>a$.
+In \eqref{nat:tail} use $\varepsilon=(\log a)/(2m)$ and choose an
+integer $n\ge1$ with $n\log a\ge BA$. For $N_\ell=nm^\ell$ we have
+\[
+ j\ge N_\ell
+ \ \Longrightarrow\ j\log a\ge B\phi(a^\ell)
+ \ \Longrightarrow\ j u_j\le\frac{u_\ell}{2m}.
+\]
+Thus $\sum_{N_\ell\le j<N_{\ell+1}}u_j\le u_\ell/2$. With
+$S_k=\sum_{j<k}u_j$, summing over $\ell<k$ gives
+$S_k\le S_{N_k}\le S_n+S_k/2$. This proves summability without
+using any infinite sum in the estimate. On each interval
+$[a^j,a^{j+1}]$ the integral of $\phi(y)y^{-2}$ is at most
+$(a-1)u_{j+1}$ by monotonicity. Its convergence follows.
+
+\emph{Building the profile.}
+Choose $k\ge1$ with $a^k\ge b$ and put
+\[
+ S'_j=\sup_{n\ge0} a^{-n}\phi(a^{j+n}).
+\]
+The term $n=0$ and \eqref{nat:durations} give
+$\phi(a^j)\le S'_j\le C\phi(a^j)$. Each term increases weakly in $j$.
+Applying \eqref{nat:growth} term by term gives the first inequality in
+\[
+ 2 S'_j\le S'_{j+k}\le a^k S'_j.
+\]
+The second follows by restricting the supremum to indices at least
+$k$ in $S'_j$. Take the geometric mean
+$G_j=(\prod_{i=0}^{k-1}S'_{j+i})^{1/k}$. Then
+\[
+ \phi(a^j)\le G_j\le C a^k\phi(a^j),\qquad
+ \frac{G_{j+1}}{G_j}=\left(\frac{S'_{j+k}}{S'_j}\right)^{1/k}
+       \in[2^{1/k},a].
+\]
+Consequently $w_j=G_j/(G_0a^j)$ is normalized, summable by the
+preceding step, nonincreasing, and has the required lower ratio
+$d=2^{1/k}/a$.
+
+Finally \eqref{nat:durations} yields
+$\phi(2x)\le 2C\phi(x)$ for $x\ge1$. Iterating this bound and
+using monotonicity compares weight values at arguments in any fixed
+ratio interval. For the part below one the constant extension gives
+the same conclusion. Hence \eqref{nat:window} holds, and the
+equivalence proved after \eqref{nat:cell} gives \eqref{nat:weak}.
+Lemma~\ref{nat:discrete} finishes the proof.
+\end{proof}
+
+\begin{corollary}[Weights with oscillations]\label{nat:oscillations}
+For an arbitrary real function $\phi$ on $[1,\infty)$, existence of
+a representing profile satisfying $\mathcal C_2$ on one grid is
+equivalent to its existence on every grid and
+to $\phi(1)>0$ together with
+\eqref{nat:growth}--\eqref{nat:tail}.
+\end{corollary}
+\begin{proof}
+The argument from a grid used only \eqref{nat:cell} and the
+profile properties. For the converse, iterating \eqref{nat:growth}
+from one gives $\phi(b^k)>0$. For each $y\ge1$ choose $b^k\ge y$.
+By \eqref{nat:durations}, $W(y)>0$. If $1\le x\le y$, take the
+first $z=b^n x>y$, so $z\le by$. Then
+$\phi(x)\le\phi(z)\le C b\,\phi(y)$. Consequently
+\[
+ \psi(y)=\sup_{1\le t\le y}\phi(t),\qquad
+ \phi(y)\le\psi(y)\le D\phi(y),\qquad D=Cb,
+\]
+defines a positive nondecreasing weight. It satisfies
+$\psi(by)\ge2\psi(y)$ by taking a supremum over $bt$.
+The duration bound holds for $\psi$ with constant $DC$.
+Condition \eqref{nat:tail} holds for $\psi$ by using tolerance
+$\varepsilon/D$ for $\phi$, since $B\psi(x)\ge B\phi(x)$.
+Apply Theorem~\ref{nat:theorem} to $\psi$ and use the comparison
+to recover \eqref{nat:window} for $\phi$. Thus the schedule can
+be found with a monotone majorant while the radius is tested with
+the original values $\phi(n)$. No measurability of $\phi$ is needed
+for this discrete conclusion. The series $\sum_{j\ge0}W(a^j)$
+converges on every grid by comparison with the series for $\psi$.
+If $\phi$ is measurable then
+$\int_1^\infty \phi(y)y^{-2}\,dy<\infty$ by the same comparison.
+\end{proof}
+
+\subsection{Which part of the phase test is restrictive?}\label{fb:count}
+
+Write $\mathcal C_r$ for \eqref{sch:test} with exponent $r>1$.
+Call an index $j$ heavy for $\ell$ at scale $X$ if
+$X a^\ell w_j\ge1$. The issue is how many such indices remain
+after deleting a band around $\ell$.
+
+\begin{proposition}\label{fb:count-iff}
+Under the profile hypotheses, each $\mathcal C_r$ with $r>1$
+is equivalent to $\mathcal C_2$. They are also equivalent to the
+following condition. For every $\varepsilon>0$ one can choose
+$K\in\N$ and find arbitrarily large integers $J$ such that
+\[
+ \#\{j>\ell+K:J^2 a^\ell w_j\ge1\}
+ \le\varepsilon J^2a^\ell w_\ell
+ \qquad\text{for all }\ell\ge0.
+\]
+In particular, under \eqref{nat:window} this last condition is
+equivalent to \eqref{nat:tail}.
+\end{proposition}
+
+\begin{proof}
+Any $\mathcal C_r$ gives the count bound, even with all $j\ge0$.
+Conversely, fix $\eta>0$ and use the count bound with
+$\varepsilon=\eta/(2a)$. Since
+\[
+ \ell+K+1\le\bigl(K+1+(ad-1)^{-1}\bigr)a^\ell w_\ell
+\]
+by $(ad)^\ell\ge1+\ell(ad-1)$, we can choose one good $J$ so
+large that adding the omitted indices gives
+\[
+ N_\ell(Y):=\#\{j\ge0:Y a^\ell w_j\ge1\}
+   \le(\eta/a)Y a^\ell w_\ell,\qquad Y=J^2.
+\]
+For any real $X\ge Y$ choose $m\ge0$ with
+$a^m\le X/Y<a^{m+1}$. Then
+\[
+ N_\ell(X)\le N_{\ell+m+1}(Y)
+ \le(\eta/a)Y a^{\ell+m+1} w_{\ell+m+1}
+ \le\eta X a^\ell w_\ell.
+\]
+
+Fix $r>1$ and a finite set of indices. Let $S_\ell(X)$ be the sum
+of $\min\{1,(X a^\ell w_j)^r\}$ on this set. Splitting at phase
+$1/2$ gives
+\[
+ S_\ell(X)\le N_\ell(2X)+2^{-r}S_\ell(2X).
+\]
+Iterate this inequality at $X,2X,\ldots$ and divide by
+$X a^\ell w_\ell$. The remainder tends to zero since the sum
+is bounded by the cardinality of the fixed set. This gives
+\[
+ \frac{S_\ell(X)}{X a^\ell w_\ell}
+ \le 2\eta\sum_{k\ge0}2^{(1-r)k}
+ =\frac{2\eta}{1-2^{1-r}}
+ \qquad(X\ge Y).
+\]
+The bound is uniform in the finite set and in $\ell$. Letting
+$\eta$ decrease proves $\mathcal C_r$. The last equivalence follows
+from the comparison between \eqref{nat:weak} and \eqref{nat:tail}.
+\end{proof}
+
+Thus improving only the exponent of the small phases cannot
+enlarge this class of profiles while charging one unit per heavy
+generation. A method which cancels such charges could have a
+different range of applicability.
+\begin{proposition}[A limitation of the test]\label{nat:plateau}
+There is a strictly increasing, $1$-Lipschitz weight on $(0,\infty)$
+with $\phi(2x)\ge\frac32\phi(x)$, $\phi(x)/x$ nonincreasing and
+$\int_1^\infty\phi(x)x^{-2}\dd x<\infty$ for which no grid admits
+a representing sequence satisfying $\mathcal C_2$.
+\end{proposition}
+
+\begin{proof}
+Put $m_0=1$, $m_{n+1}=m_n+2^{m_n}+11$, $L_n=2^{m_n-n}$ and
+\[
+ U_j=\sum_{i\ge0}2^{-m_i}(3/4)^{(j-L_i)_+},\qquad w_j=U_j/U_0 .
+\]
+The $i$th summand costs at most $5\cdot 2^{-i}$ on summing over $j$.
+Hence $w$ is summable, and $\frac34 w_j\le w_{j+1}\le w_j$.
+For $i<n$ we have $m_n-L_i\ge5n$ by the recursion, and for $i\ge n$
+we have $m_i\ge i+2n$. Since $(3/4)^5<1/4$, each summand at
+$j=m_n$ is bounded by $2^{-i}4^{-n}$. Thus $U_{m_n}\le 2\cdot4^{-n}$.
+On the other hand $2^{m_n}U_j\ge1$ for $0\le j<L_n$.
+For every fixed $J^2\ge U_0$ the ratio in \eqref{sch:test} at
+$a=2$ and $\ell=m_n$ is at least
+\[
+ \frac{L_n}{J^2 2^{m_n}w_{m_n}}\ge\frac{U_0}{2J^2}2^n .
+\]
+
+Interpolate by
+\[
+ \phi(x)=\sup_{j\ge0} w_j\min\{x,\sqrt{x}\,2^{j/2}\}.
+\]
+Monotonicity of $2^{j/2}w_j$ and of $1/w_j$ gives
+$\phi(2^j)=2^jw_j$. Each term is $1$-Lipschitz. For $s\ge1$,
+$\sqrt s\,\phi(x)\le\phi(sx)\le s\phi(x)$. Shifting the index
+by one gives $\phi(2x)\ge\frac32\phi(x)$. Integrating on dyadic
+intervals proves the stated convergence. This weight is represented
+by $w$ on the dyadic grid. Any other representing sequence there
+would be comparable with $w$, so the same diverging count, after
+a fixed adjustment of $J$, excludes $\mathcal C_2$.
+Theorem~\ref{nat:theorem} rules out every other grid.
+\end{proof}
+
+The integral condition is therefore weaker than the uniform phase
+test, even under substantial regularity. Existence of a singular
+solution for the weight in Proposition~\ref{nat:plateau} remains
+outside this argument.
+
+\subsection{Two tests for iterated logarithms}\label{sch:section}
+
+Put $\ell(x)=\log\max\{\ee,x\}$, $\tau_0=1$ and
+$\tau_{n+1}=\exp(\tau_n)$. For $q\in\R$ and $L>\tau_n$ set
+\begin{equation}\label{sch:iter-def}
+ \begin{aligned}
+ A_0(y)&=y^{q-1}, & A_{n+1}(y)&=\ell(y)A_n(\ell(y)),\\
+ \Phi_{q,n}(x)&=\frac{x}{\ell(x)A_n(\ell(x))},&
+ f_n(j)&=\frac1{(L+j)A_n(L+j)} .
+ \end{aligned}
+\end{equation}
+Here $x,y>0$ and $q$ is suppressed in $A_n,f_n$.
+We also retain the shifted version at depth one,
+\begin{equation}\label{sch:double-def}
+ \Phi_q(x)=\frac{x}{\log(\ee+x)\,[\log\log(\ee^{\ee}+x)]^q}.
+\end{equation}
+Depth zero uses the shifted power schedule of
+\cite[Section~8]{XuG}. We give the comparison for both tests because
+the difference first occurs at depth one.
+
+\begin{lemma}\label{iv:iter-tail}
+Write $L_0(x)=x$ and $L_{k+1}(x)=\log L_k(x)$ wherever defined.
+In the notation of \eqref{sch:iter-def}, take $L>\tau_n$.
+The series $\sum_{j\ge0} f_n(j)$ converges exactly when $q>1$.
+In that case, for every $j\ge0$,
+\[
+ \frac{L_n(L+j)^{1-q}}{q-1}
+ \ \le\ \sum_{k\ge j} f_n(k)
+ \le\ \left(\frac1{q-1}+1\right)L_n(L+j)^{1-q}.
+\]
+For $n=1$ one may take any $L>1$, replacing the last $1$ by
+$1/\log L$ and using $f_1(j)=1/((L+j)\log^q(L+j))$ without a floor.
+\end{lemma}
+
+\begin{proof}
+Above $\tau_n$ all $n$ floors disappear and $L_n(x)>1$.
+For $q>1$ set $P_n(x)=L_n(x)^{1-q}/(q-1)$.
+Differentiating at depth zero and using
+$P_{n+1}=P_n\circ\log$ gives $-P_n'(x)=1/(xA_n(x))$.
+The right side decreases. Hence for $x=L+j$,
+\[
+ f_n(j+1)\le P_n(x)-P_n(x+1)\le f_n(j).
+\]
+Telescoping and $P_n(\infty)=0$ bound the tail between $P_n(x)$
+and $P_n(x)+f_n(j)$. The product
+$A_n(x)L_n(x)^{1-q}=\prod_{m=1}^{n}L_m(x)$ is at least one,
+with empty product one. Thus $f_n(j)\le L_n(x)^{1-q}$.
+At depth one the same proof on $x>1$ uses $x\log x\ge\log L$.
+For $q=1$, the increasing function $L_{n+1}(x)$ has derivative
+$1/(x A_n(x))$, which decreases. Its integer increments sum to
+infinity and are bounded above by the corresponding waits.
+For $q<1$ the waits dominate those for $q=1$ on a tail.
+\end{proof}
+
+\begin{theorem}\label{sch:classification}
+For each fixed $a>1$, a schedule representing $\Phi_{q,n}$ and
+satisfying $\mathcal C_2$ exists exactly when $q>1$. For
+$\mathcal C_1$ the exact ranges are
+\[
+ (n=0\ \text{and}\ q>1)\qquad\text{or}\qquad
+ (n=1\ \text{and}\ q>2).
+\]
+The same assertions at $n=1$ hold for $\Phi_q$. In all positive
+cases one may take $w_j=f_n(j)/f_n(0)$ with $L$ sufficiently large.
+\end{theorem}
+
+\begin{proof}
+\emph{Representation.}
+For $D\ge1$ and $0<y\le Dx$,
+$\ell(y)\le\log D+\ell(x)\le D\ell(x)$. For $q\ge1$ the functions
+$A_n$ are nondecreasing, and induction gives
+\begin{equation}\label{sch:dilation}
+ yA_n(y)\le D^{q+n} x A_n(x).
+\end{equation}
+In the induction step apply the preceding bound at $\ell(y),\ell(x)$
+and use $y\le Dx$. On a fixed window,
+\[
+ \max\{1,j\log a+\log V\}\le\ell(x)\le j\log a+\log(\ee+U),
+\]
+so $\ell(x)\asymp L+j$. By \eqref{sch:dilation} in both directions,
+$\Phi_{q,n}(x)\asymp a^j f_n(j)$. Moreover $\Phi_q/\Phi_{q,1}$
+is continuous and positive on $(0,\infty)$ and tends to one at both
+ends, for every real $q$.
+
+If $q\le1$, then $\Phi_{q,n}\ge\Phi_{1,n}$ because every value of $\ell$ is at least one. Taking $x=a^j$ would force summability
+of the waits at exponent one, contrary to Lemma~\ref{iv:iter-tail}.
+For $q>1$ the proposed $w$ is summable by the same lemma. Choose
+$1<R<a$ and increase $L$ until $(1+1/L)^{q+n}\le R$.
+Then \eqref{sch:dilation} yields $w_j/R\le w_{j+1}\le w_j$,
+so $d=1/R$ works.
+
+\emph{Quadratic sum.}
+For the proposed schedule it suffices that $A=A_n$ satisfy
+\begin{equation}\label{sch:exp}
+ yA(y)=o\bigl(A(\ee^{cy})\bigr)\quad(y\to\infty)
+ \qquad\text{for every }c>0.
+\end{equation}
+Indeed, take $c=\log(ad)$ and $\eta>0$. Choose $B\ge L$ such that
+$\ee^{cy}\ge L$ and $yA(y)\le\eta A(\ee^{cy})$ for $y\ge B$.
+Assume $\eta J^2\ge\ee^{cB}$. Write $X=J^2a^l$ and
+$P=\eta Xw_l$. Since $w_l\ge d^l$, we have
+$P\ge\ee^{c(B+l)}>1$. For $j\ge\lceil P\rceil$,
+\[
+ (L+l)A(L+l)\le (B+l)A(B+l)
+ \le\eta A(\ee^{c(B+l)})\le\eta A(L+j).
+\]
+Thus $Xw_j\le P/(L+j)$. The indices below $\lceil P\rceil$
+cost at most $2P$. Those above or at it cost at most
+$2P^2/(L+\lceil P\rceil)\le2P$, by telescoping
+$y^{-2}\le2(y^{-1}-(y+1)^{-1})$ for $y\ge1$.
+The quotient in \eqref{sch:test} is bounded by $4\eta$.
+
+At depth zero \eqref{sch:exp} follows from
+$y^q=o(\ee^{c(q-1)y})$. At the next depth put $z=\ell(y)$.
+For large $y$, $\ee^{z/2}\le cy$ and $\ell(\ee^{cy})=cy$.
+By monotonicity,
+\[
+ \frac{y A_{n+1}(y)}{A_{n+1}(\ee^{cy})}
+ =\frac{zA_n(z)}{c A_n(cy)}
+ \le\frac{z A_n(z)}{c A_n(\ee^{z/2})}\longrightarrow0
+\]
+by the induction hypothesis.
+
+\emph{Linear sum in the positive cases.}
+Let $b=ad>1$ and $m_l=\lceil b^l\rceil\le 2a^l w_l$.
+By Lemma~\ref{iv:iter-tail},
+\[
+ \frac1{w_l}\sum_{j\ge m_l}w_j=
+ \begin{cases}
+ O\bigl((L+l)^q b^{-(q-1)l}\bigr)& n=0,\\
+ O\bigl((L+l)^{2-q}\log^q(L+l)\bigr)& n=1 .
+ \end{cases}
+\]
+Here $\log(L+m_l)\ge l\log b$ in the second line. The ratio
+tends to zero in the respective ranges. Cutting the sum at $m_l$
+bounds the quotient by $2/J^2$ plus this ratio. For any remaining
+finite set of $l$, move the cuts far enough to make the tail ratios
+small by summability, then let $J\to\infty$.
+
+\emph{Moments forced by the linear sum.}
+Now consider any schedule satisfying $\mathcal C_1$. With
+$P_0(x)=1$ and $P_{r+1}(x)=\ell(x)P_r(\ell(x))$, we claim
+\begin{equation}\label{sch:moments}
+ \sum_{j\ge0} P_r(j)w_j<\infty,\qquad
+ \sum_{j\ge0} P_r(j)\frac{\phi(a^j)}{a^j}<\infty
+ \qquad(r\ge0)
+\end{equation}
+whenever $w$ represents $\phi$. To see this, first fix $J$ for
+which the supremum in \eqref{sch:test} is at most one. The indices
+with $J^2a^l w_j\ge1$ form an initial segment of length at most
+$J^2a^l w_l$. The remaining terms have total mass at most $w_l$.
+Since $w_l\to0$, for each fixed $T\ge1$ we obtain
+\[
+ \sum_{j:\,a^l\le\max\{T,j\}}w_j\le C_T w_l .
+\]
+Indeed $a^l>T$ and $J^2w_l\le1$ for large $l$, and summability
+handles the finite exceptions.
+
+Set $K=\max\{1,4\log a\}$, $D_j=\lceil\ell(j)/K\rceil$ and
+$I_j=\{D_j,\ldots,2D_j\}$. For $l\in I_j$,
+\[
+ l\log a\le(\ell(j)+K)/2\le\max\{\ell(j),K\},
+ \qquad a^l\le\max\{\ee^K,j\}.
+\]
+Using \eqref{sch:dilation} at exponent one and $\ell(j)\le KD_j$,
+\[
+ P_{r+1}(j)\le K^{r+1}D_j P_r(D_j)
+ \le K^{r+1}\sum_{l\in I_j}P_r(l).
+\]
+Multiplying by $w_j$ and exchanging the nonnegative sums proves
+\[
+ \sum_j P_{r+1}(j)w_j
+ \le K^{r+1} C_{\ee^K}\sum_l P_r(l)w_l .
+\]
+This gives \eqref{sch:moments} by induction and comparison at $x=a^j$.
+
+In particular no such $\phi$ can dominate a positive multiple of
+$\Phi_{2,1}$ on a tail of the grid. Otherwise the second series
+in \eqref{sch:moments} at $r=1$ dominates a constant times
+$\sum_{j\ge3}1/(j\log j)$ on a tail. This rules out $n=1$ with
+$q\le2$. For $q>1$ and $k\ge0$, \eqref{sch:dilation} with $x=1$
+and $A_k(1)=1$ gives
+$A_{k+1}(y)\le\ell(y)^{q+k}=o(y)$.
+Thus for $n\ge2$ we have $A_n(y)\le\ell(y)^2$ eventually, so
+$\Phi_{q,n}\ge\Phi_{2,1}$ eventually. This excludes all remaining
+cases for the linear test.
+\end{proof}
+
+The obstruction concerns the linear estimate on transfer. The
+quadratic estimate admits the entire summable range at each fixed
+depth.

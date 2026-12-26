@@ -1,0 +1,445 @@
+\section{Sharp rates from a single dilation bound}\label{dil:section}
+
+For which weights can one invert the comparison
+$T-t\asymp F_\phi(M(t))$ in \eqref{eq:cont-clock}?
+A strict upper bound on the growth of $\phi$ under one dilation
+suffices. The quotient $W(x)=\phi(x)/x$ may oscillate, and $\phi$
+itself may have jumps.
+
+Fix $X>0$. Suppose $\phi$ is positive and nondecreasing on
+$[X,\infty)$ and that for some $b>1$ and $0<D<b$,
+\begin{equation}\label{dil:upper}
+ \phi(bx)\le D\phi(x)\qquad(x\ge X).
+\end{equation}
+Necessarily $D\ge1$. For small $h>0$ put
+\begin{equation}\label{dil:inverse}
+ Y(h)=F_\phi^{-1}(h),\qquad
+ N_\phi(h)=\sup\{x\ge1:W(x)\ge h\},\qquad
+ F_\phi(x)=\int_x^\infty\frac{\phi(y)}{y^2}\dd y .
+\end{equation}
+We take the ordinary inverse on $[X,\infty)$. The two frequency
+scales in \eqref{dil:inverse} will be shown to be comparable.
+
+\begin{theorem}[Rates under dilation bounds]\label{dil:theorem}
+If in addition to \eqref{dil:upper} there is a $p>1$ with
+\begin{equation}\label{dil:lower}
+ \phi(bx)\ge p\phi(x)\qquad(x\ge X),
+\end{equation}
+one solution has all the regularity, spectral and terminal
+conclusions of Theorem~\ref{thm:schedule} and satisfies, as
+$h\downarrow0$,
+\begin{equation}\label{dil:sharp}
+ M(T-h)\asymp Y(h),\quad I(h)\asymp hY(h)^2,\quad
+ Z_\sigma(T-h)\asymp Y(h)^{4\sigma}\quad(\sigma>0).
+\end{equation}
+
+Under \eqref{dil:upper} alone, every smooth solution on $[0,T)$
+with $0<T<\infty$, unbounded $M$ and an admitted radius $r>0$
+for $\phi$ satisfies
+\begin{equation}\label{dil:necessary}
+ \liminf_{h\downarrow0}\frac{I(h)}{hY(h)^2}>0,\qquad
+ \limsup_{h\downarrow0}\frac{M(T-h)}{Y(h)}>0 .
+\end{equation}
+For $\sigma>0$ and $\alpha=4\sigma$ we also have
+\begin{equation}\label{dil:moments}
+ \limsup_{h\downarrow0}\frac{Z_\sigma(T-h)}{Y(h)^\alpha}>0
+\end{equation}
+if $b\phi(x)\le b^\alpha\phi(bx)$ for $x\ge X$.
+This includes $\sigma\ge 1/4$ and, under \eqref{dil:lower},
+all orders with $p b^{4\sigma}\ge b$.
+If the lower limit in \eqref{dil:necessary} is finite, then
+\eqref{dil:moments} holds for every $\sigma>0$.
+In all these assertions $N_\phi$ can replace $Y$.
+\end{theorem}
+
+\begin{proof}
+\emph{Stability of inversion.}
+For $b^m x\le y<b^{m+1}x$ with $m\ge0$ integral and $x\ge X$,
+\[
+ W(y)\le D(D/b)^m W(x).
+\]
+Consequently for each $\eps>0$ there is an $A\ge1$ such that
+\begin{equation}\label{dil:separation}
+ W(y)<\eps W(x)\qquad(x\ge X,\ y\ge Ax).
+\end{equation}
+Integrating the constant lower bound $\phi(x)$ and using the
+upper endpoint on each geometric interval gives
+\begin{equation}\label{dil:tail}
+ W(x)\le F_\phi(x)
+ \le (b-1)\sum_{j\ge1}W(b^j x)\le C W(x),
+ \qquad C=\frac{b-1}{1-D/b}.
+\end{equation}
+Here $W(b^j x)\le(D/b)^j W(x)$. Thus $F_\phi$ is finite,
+continuous and strictly decreasing to zero on $[X,\infty)$.
+
+By \eqref{dil:separation} the superlevel set in
+\eqref{dil:inverse} is bounded for every $h>0$, and its supremum
+tends to infinity as $h\downarrow0$. For $N=N_\phi(h)$ large,
+take a superlevel point in $(N/2,N]$ and compare also with $2N$.
+Monotonicity of $\phi$ gives $h/2\le W(N)\le2h$, whether or not
+the supremum is attained. More generally, if $x\to\infty$ and
+$c_1 h\le W(x)\le c_2 h$ for fixed positive constants, choose
+$\eps<\min(c_1,1/c_2)$ in \eqref{dil:separation}. Then
+$W(x/A)>h$ and $W(y)<h$ for every $y\ge Ax$, so
+$x/A\le N_\phi(h)\le Ax$. Applying this to $x=Y(h)$ proves
+$N_\phi\asymp Y$ and also justifies inversion whenever
+$F_\phi(x)\asymp h$ and $x\to\infty$.
+
+\smallskip\noindent\emph{Selecting the waits.}
+Assume \eqref{dil:lower}. Extend $\phi$ constantly below $X$ for
+this step. This changes only finitely many terms in each spectral
+test and preserves \eqref{dil:upper} on the entire positive axis.
+Fix the frequency ratio $a>1$ from Theorem~\ref{thm:schedule}.
+Choose positive integers $r_0,m$ so that
+$a<b^{r_0}$ and $D^{r_0}<(b/D)^m$. Take $k$ with
+$a^{k-1}\le b^m<a^k$. Then
+\[
+ b\le a^k\le b^{m+r_0},\qquad q:=D^{m+r_0}<b^m<a^k.
+\]
+Hence $S_j=\phi(Xa^j)$ satisfies
+$p S_j\le S_{j+k}\le q S_j$. To turn these bounds into adjacent
+ratios, form the geometric means
+\[
+ B_j=\left(\prod_{i=0}^{k-1}S_{j+i}\right)^{1/k},
+ \qquad w_j=\frac{B_j}{a^j B_0}.
+\]
+Monotonicity gives $S_j\le B_j\le qS_j$, and cancellation gives
+\[
+ \frac{p^{1/k}}{a}\le\frac{w_{j+1}}{w_j}
+ =\frac1a\left(\frac{S_{j+k}}{S_j}\right)^{1/k}
+ \le\frac{q^{1/k}}{a}=:\rho<1 .
+\]
+The lower ratio gives strict growth of $a^jw_j$. The upper ratio
+gives summability and even $\mathcal C_1$ in \eqref{sch:test}.
+Indeed, cutting the numerator at $\ell+n$ bounds the quotient by
+$(\ell+n)/(J^2 p^{\ell/k})+\rho^n/(1-\rho)$.
+First send $J$ to infinity uniformly in $\ell$, then $n$ to
+infinity. On the windows in \eqref{nat:window}, a bounded number
+of applications of \eqref{dil:upper} compares $\phi(x)$ with
+$S_j$ in both directions, since $x/(Xa^j)\in[V/X,U/X]$.
+
+By Theorem~\ref{thm:schedule} we now have a single solution
+for which $h=T-t\asymp w_j\asymp W(a^j)$ in generation $j$ as
+$j\to\infty$. It follows that $a^j\asymp Y(h)$, giving the
+comparisons for $M$ and $Z_\sigma$ by \eqref{eq:bandrate}.
+For the integral put $P_j=a^{2j}w_j$. By \eqref{eq:partition}
+and \eqref{eq:bandrate}, a complete interval contributes
+$\asymp P_j$ to the integral of $M^2$. We have
+$aP_j\le P_{j+1}\le a^2P_j$. The sum up to and including the
+current interval costs $O(P_j)$, and the preceding complete
+interval contributes at least a fixed positive multiple of $P_j$.
+This proves $I(h)\asymp P_j\asymp hY(h)^2$, including at the seams.
+
+\smallskip\noindent\emph{Universal lower bounds.}
+From now on we use \eqref{dil:upper} alone unless an additional
+hypothesis is indicated. Write $Y=Y(h)$ and retain the notation
+of Section~\ref{nec:section}. The first term in \eqref{nec:grid}
+with $a=2$ gives, for all sufficiently large $x$,
+\[
+ I(h)\le (r/4)x\phi(x)\quad\Longrightarrow\quad
+ h\ge K W(x),\qquad K=\frac{r}{2(E+1)} .
+\]
+Use \eqref{dil:separation} with $\eps=K/C$ and put $x=Y/A$.
+By \eqref{dil:tail}, $h\le C W(Y)<K W(x)$, whence
+\begin{equation}\label{dil:mass}
+ I(h)>(r/4)x\phi(x)>B hY^2,\qquad B=\frac{r}{4KA^2}.
+\end{equation}
+Since $hY\ge\phi(Y)\ge\phi(X)>0$, we have $\sqrt h\,I(h)\to\infty$.
+Its derivative must be negative for arbitrarily small $h>0$.
+At those times
+\begin{equation}\label{dil:peak}
+ h M(T-h)^2>I(h)/2,
+\end{equation}
+which proves the second assertion of \eqref{dil:necessary}.
+
+\smallskip\noindent\emph{Fractional moments.}
+Put $I=I(h)$ and fix $\eps>0$. The energy bound,
+\eqref{nec:mode} and \eqref{nec:moment} give
+\begin{equation}\label{dil:split}
+ M(T-h)^2\le E\eps^2Y^2+C_r+
+  \sum_{\substack{n\ge\eps Y\\rn\phi(n)\le I+|\beta(0)|}}
+       n^2\mathcal E_n(T-h).
+\end{equation}
+Indeed the first term controls $n<\eps Y$, while the exponent in
+\eqref{nec:mode} is at most $r\phi(n)$ if $rn\phi(n)>I+|\beta(0)|$.
+In the displayed sum $rn\phi(n)\le2I$ for small $h$.
+
+Suppose $b\phi(x)\le b^\alpha\phi(bx)$ on the tail.
+Then $H(x)=W(x)x^\alpha$ satisfies $H(bx)\ge H(x)$.
+For $u\le x\le bu$ with $u\ge X$ we have $H(x)\ge H(u)/b$.
+Thus $H(x)\ge H(u)/b$ for every $x\ge u$ by iteration.
+Choose $A\ge1/\eps$ large enough that $W(Y)<W(Y/A)$
+by \eqref{dil:separation}. For small $h$ this gives
+\[
+ H(x)\ge b^{-1}H(Y/A)\ge c_\eps hY^\alpha\qquad(x\ge\eps Y)
+\]
+by \eqref{dil:tail}. The remaining modes in \eqref{dil:split}
+satisfy $n^2\le 2I n^\alpha/(r c_\eps hY^\alpha)$.
+Choose $\eps$ with $E\eps^2\le B/8$. At the times
+\eqref{dil:peak}, the first two terms in \eqref{dil:split}
+are at most $I/(4h)$ for small $h$ by \eqref{dil:mass}.
+Since $\sum_n n^\alpha\mathcal E_n=Z_\sigma$, the sum gives
+$Z_\sigma(T-h)\ge (r c_\eps/8)Y^\alpha$.
+
+\smallskip\noindent\emph{A finite lower limit.}
+Assume now that $I(h)<R hY^2$ for arbitrarily small $h$, with
+$R>0$ fixed. For $X\le x\le y$, \eqref{dil:tail} implies
+\[
+ xF_\phi(x)\le C\phi(x)\le C yF_\phi(y).
+\]
+Choose $L>1$ with $BL>2RC$ and set $g=F_\phi(LY)<h$.
+Then $Y(g)=LY$ and \eqref{dil:mass} gives
+$I(g)>B g(LY)^2\ge (BL/C)hY^2>2R hY^2$.
+Moving from $h$ down towards $g$, stop when $I$ reaches
+$2R hY^2$. The mean value theorem up to this point gives
+$v\in(g,h)$ with
+\[
+ M(T-v)^2>R Y^2,\qquad I(v)\le2R hY^2.
+\]
+Writing $y=Y(v)$, we have $Y\le y\le LY$ and $hY\le Cvy$.
+Thus $M(T-v)^2>(R/L^2)y^2$ while $I(v)\le2RCvy^2$.
+For these $v$ the sum in \eqref{dil:split}, evaluated at $v$,
+contains only modes $n\le C_1y$. Indeed for $n\ge y$,
+\[
+ rn\phi(y)\le 2I(v)\le4RCvy^2\le4RC^2y\phi(y).
+\]
+Fix $\eps$ so that $E\eps^2<R/(4L^2)$.
+For every $\alpha>0$, the remaining modes satisfy
+$n^2\le C_1^2\eps^{-\alpha} y^{2-\alpha}n^\alpha$.
+The bounded term $C_r$ is $o(y^2)$, so
+$Z_\sigma(T-v)\gtrsim y^\alpha$. Since $v<h$ and the original
+$h$ can be arbitrarily small, this proves the last assertion.
+\end{proof}
+
+\subsection{When inversion preserves constants}
+
+The upper bound in \eqref{dil:upper} also characterizes stability
+of the clock under inversion. This criterion concerns the weight
+alone and imposes no lower dilation bound.
+
+\begin{proposition}\label{dil:stability}
+Suppose $\phi$ is positive and nondecreasing on $[X,\infty)$,
+where $X>0$ and $F_\phi(X)<\infty$. Write $Y=F_\phi^{-1}$
+on $(0,F_\phi(X)]$. The following are equivalent.
+\begin{enumerate}
+\item There exist $b>1$ and $0<D<b$ such that
+$\phi(bx)\le D\phi(x)$ for all sufficiently large $x$.
+\item $Y(h/2)=O(Y(h))$ as $h\downarrow0$.
+\item $F_\phi(x)=O(W(x))$ as $x\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $F=F_\phi$. Positivity and integrability ensure that $F$
+is continuous and strictly decreasing to zero. Under the first
+condition, \eqref{dil:separation} and \eqref{dil:tail} give
+$F(Ax)\le F(x)/2$ on a tail for some $A>1$, hence the second.
+Conversely, the second gives this same inequality by taking
+$h=F(x)$. For large $y=Ax$ it follows that
+\[
+ F(y)\le F(x)-F(y)\le (1/x-1/y)\phi(y)=(A-1)W(y).
+\]
+Finally, if $F\le CW$ eventually, then
+$F(x)-F(2x)\ge W(x)/2\ge F(x)/(2C)$ there.
+Summing over $n$ dyadic intervals and using $W\le F$ gives
+\[
+ n W(2^n x)\le n F(2^n x)\le 2C F(x)\le 2C^2 W(x).
+\]
+Taking $n>2C^2$ yields the first condition with
+$b=2^n$ and $D=2C^2 b/n$.
+\end{proof}
+
+\begin{corollary}\label{dil:ratio}
+Under the assumptions of Proposition~\ref{dil:stability}, suppose
+$\phi(ax)/\phi(x)\to q$ for a single $a>1$. Then the inverse
+is stable under halving if and only if $q<a$.
+\end{corollary}
+
+\begin{proof}
+If $q<a$, we may take $b=a$ and any $D$ between $q$ and $a$.
+Conversely, stability gives \eqref{dil:separation}. Choose $n$
+large enough that $W(a^n x)\le W(x)/2$ eventually. Taking limits
+in the product of $n$ successive ratios gives $q^n\le a^n/2$.
+\end{proof}
+
+\subsection{Weights beyond regular variation}\label{dil:examples}
+
+For an eventually positive nondecreasing weight it is enough that
+$\phi(bx)/\phi(x)$ tend to a number in $(1,b)$ at a single
+$b>1$. This includes the eventually nondecreasing regularly
+varying weights of index strictly between zero and one.
+The next example shows why there is no need to assume a ratio limit.
+
+Fix $1<p<D<b$ and choose any sequence $p\le r_j\le D$.
+On $b^k\le x<b^{k+1}$, $k\ge0$, set
+$\phi(x)=\prod_{0\le j<k} r_j$. This nondecreasing weight has
+$\phi(bx)/\phi(x)=r_k$, so Theorem~\ref{dil:theorem} applies.
+Choose $r_0=p$ and let $r_j$ alternate between $p$ and $D$
+on successive blocks $2^m\le j<2^{m+1}$. This weight is not
+comparable even up to fixed factors with any positive $\psi$ for
+which $\psi(bx)/\psi(x)$ has a finite limit $q$.
+Indeed, suppose $c_1\phi\le\psi\le c_2\phi$ eventually.
+If $q>p$, take $p<z<q$. On a sufficiently late block of $n$
+successive ratios equal to $p$ we obtain $(z/p)^n\le c_2/c_1$.
+If $q\le p$, take $p<z<D$ and use a block of ratios equal to $D$
+to obtain $(D/z)^n\le c_2/c_1$. Both bounds contradict the
+unbounded block lengths.
+
+The weight in Proposition~\ref{nat:plateau} exhibits unbounded amplification of a factor two
+when the clock is inverted. In fact $\phi(bx)\ge\sqrt b\,\phi(x)$
+for every $b>1$. If any such $b$ also admitted a strict upper bound
+\eqref{dil:upper} on a tail, the construction of the geometric means
+in Theorem~\ref{dil:theorem} would give a schedule satisfying the
+linear test, contrary to the saturation estimate. By
+Proposition~\ref{dil:stability}, both $Y(h/2)/Y(h)$ as $h\downarrow0$
+and $F_\phi(x)/W(x)$ as $x\to\infty$ are unbounded.
+
+\section{Inversion and optimality at every logarithmic depth}
+\label{iv:section}
+
+Let $\phi=\Phi_{q,n}$ as in \eqref{sch:iter-def}, $n\ge0$.
+The statements also hold with $n=1$ and the shifted weight
+$\phi=\Phi_q$ of \eqref{sch:double-def}. The lowest depth corresponds
+to the one-logarithm scale of
+\cite[Theorem~1, Section~8 and Corollary~10]{XuG}.
+There the denominator is $\log^q(\ee+x)$. Its ratio to
+$\ell(x)^q$ tends to one, so the two positive-radius data
+classes coincide by changing the radius by a constant factor.
+
+\begin{theorem}\label{iv:bounds}
+Suppose \eqref{nec:data} holds with $r>0$ and $M$ is unbounded
+on the finite smooth interval $[0,T)$. Then $q>1$.
+Put $b_0=2$ and $b_n=1$ for $n\ge1$. For $D=E$ and each $c>0$,
+\begin{equation}\label{iv:necessary}
+\begin{aligned}
+ cD<\frac{8r b_n^{q-1}}{q-1}
+ &\ \Longrightarrow\quad
+ h L_{n+1}(I(h))^{q-1}>c,\\
+ cD<\frac{8r}{q-1}
+ &\ \Longrightarrow\quad
+ h L_{n+1}(M(T-h))^{q-1}>c.
+\end{aligned}
+\end{equation}
+The first conclusion holds for all sufficiently small $h>0$.
+The second holds for arbitrarily small $h>0$ with $M(T-h)$ above
+any prescribed threshold. If every $r>0$ is admitted, both
+conclusions hold for every $c>0$. The same implications hold
+for $D=\Delta$ from \eqref{nec:defect}, including $\Delta=0$.
+At a finite positive critical radius $r_*$ they hold with $r_*$
+in place of $r$, even when the series diverges at $r_*$.
+
+For the solutions obtained by applying the construction to the
+schedules in Theorem~\ref{sch:classification}, one has, simultaneously
+for all $\sigma>0$, with $\alpha=1/(q-1)$,
+\begin{equation}\label{iv:rates}
+ L_{n+1}(Z_\sigma(T-h))\asymp L_{n+1}(M(T-h))
+ \asymp L_{n+1}(I(h))\asymp h^{-\alpha}.
+\end{equation}
+The comparisons hold throughout a terminal interval which may depend on $\sigma$.
+\end{theorem}
+
+\begin{proof}
+First consider $\Phi_{q,n}$. For $0<x\le y$,
+$\ell(y)-\ell(x)\le\log(y/x)$, so
+$\ell(x)\log(\ell(y)/\ell(x))\le\log(y/x)$.
+Since $\ell(x)\ge1$, induction gives
+\[
+ \log\frac{A_n(y)}{A_n(x)}
+ \le (|q-1|+n)\log\frac yx .
+\]
+Consequently $\Phi_{q,n}$ is nondecreasing once
+$\ell(x)\ge1+|q-1|+n$. It is positive for $x>0$.
+Take $a=\ee$, $N=\ee^m$ for a sufficiently large integer $m$
+and $h=T$ in \eqref{nec:grid}. Since $I(T)=0$, the series with
+terms $\phi(\ee^j)/\ee^j=1/(j A_n(j))$ converges from $j=m$
+onwards. Restoring the finite prefix down to $j=1$ and applying
+Lemma~\ref{iv:iter-tail} gives $q>1$.
+
+Set $G(x)=x\phi(x)$, continuous and eventually increasing.
+By the primitive calculation in Lemma~\ref{iv:iter-tail} at
+depth $n+1$, for $x>\tau_{n+1}$,
+\[
+ F_\phi(x)=\frac{L_{n+1}(x)^{1-q}}{q-1},\qquad
+ \frac{\phi(x)}x L_{n+1}(x)^{q-1}
+ =\frac1{\prod_{m=1}^{n+1}L_m(x)}\longrightarrow0.
+\]
+Thus $J_G(x)L_{n+1}(x)^{q-1}\to2/(q-1)$.
+The increment bound above with lower argument one gives
+$\log A_{n+1}(x)=O(\log\log x)$, since $A_n(1)=1$.
+For fixed $z,A>0$,
+\[
+ \frac{L_{n+1}(zG(x))}{L_{n+1}(x)}\longrightarrow b_n,\qquad
+ \frac{L_{n+1}(Ax)}{L_{n+1}(x)}\longrightarrow1 .
+\]
+Indeed the first logarithms have ratios tending to two and one,
+respectively. The logarithms of two divergent positive quantities
+with a finite positive limiting ratio have ratio tending to one.
+
+Choose $0<z<4r$. For $N=N(h)$ from Theorem~\ref{asm:both},
+$N\to\infty$, $zG(N)=I(h)$ and $zJ_G(N)\le Dh$.
+Consequently
+\[
+ Dh L_{n+1}(I(h))^{q-1}
+ \ \ge\ zJ_G(N)L_{n+1}(zG(N))^{q-1}
+ \ \longrightarrow\ \frac{2z b_n^{q-1}}{q-1},
+\]
+where the limit refers to the right side. For the instantaneous
+bound take $A=\sqrt D$ and $\eta=z/D$ in \eqref{asm:peaks}.
+At arbitrarily small $h$ with $x=M(T-h)/A$ arbitrarily large,
+\[
+ Dh L_{n+1}(M(T-h))^{q-1}
+ > zJ_G(x)L_{n+1}(Ax)^{q-1}.
+\]
+The right side tends to $2z/(q-1)$ as $x\to\infty$.
+Taking $z$ sufficiently close to $4r$ proves \eqref{iv:necessary}.
+If every radius is admitted one may choose $r$ as large as needed.
+
+By Theorem~\ref{nec:defect-clock} the same proof works for
+every $D>\Delta$. Each strict hypothesis in \eqref{iv:necessary}
+persists for some $D>\Delta$ whenever it holds at $D=\Delta$.
+
+For the shifted weight $\Phi_q$, the ratio
+$\Phi_{q,1}(x)/\Phi_q(x)$ tends to one. Indeed
+$\log(a+x)/\log x\to1$ for each fixed $a>0$, and the same
+holds after taking one more logarithm in numerator and denominator.
+Thus every $0<s<r$ is admitted at $\Phi_{q,1}$, by a termwise
+comparison on the tail. Choosing $s$ sufficiently close to $r$
+preserves either strict hypothesis in \eqref{iv:necessary}.
+
+For either weight, a finite positive supremum $r_*$ can be
+approached through admitted radii. The strict inequalities therefore
+give the claims at $r_*$ without assuming endpoint convergence.
+
+Now let $j$ denote the active generation of a constructed solution,
+and $a>1$ its frequency ratio. The band estimates, including all
+joining times, give $j\to\infty$ and
+\[
+ h\asymp\sum_{k\ge j}w_k,\qquad
+ M(T-h)\asymp a^j,\qquad Z_\sigma(T-h)\asymp (a^j)^{4\sigma}.
+\]
+Lemma~\ref{iv:iter-tail} gives $h\asymp L_n(L+j)^{1-q}$,
+and $L_n(L+j)\asymp L_{n+1}(a^j)$ since
+$(L+j)/\log(a^j)\to1/\log a$.
+If $Y\asymp(a^j)^p$ with fixed $p>0$, then
+$\log Y=pj\log a+O(1)$. Taking $n$ further logarithms gives
+$L_{n+1}(Y)\asymp h^{-\alpha}$. This applies to $p=1$ and to
+each $p=4\sigma$ on the same orbit.
+
+Finally fix $s\in(0,T)$ so late that the upper estimate for
+$L_{n+1}(M)$ holds from $s$ onwards. For $T-h>s$ the mean value
+theorem gives $s<v<T-h$ with
+\[
+ I(h)-I(T-s)=M(v)^2(T-h-s).
+\]
+By \eqref{iv:necessary}, $I(h)\to\infty$, so $M(v)\to\infty$.
+Eventually $I(h)\le (|I(T-s)|+T)M(v)^2$. Taking $n+1$
+logarithms bounds $L_{n+1}(I(h))$ by a constant times
+$L_{n+1}(M(v))$, hence by a constant times $(T-v)^{-\alpha}
+\le h^{-\alpha}$. The first inequality in \eqref{iv:necessary}
+provides the reverse bound. This proves \eqref{iv:rates}.
+\end{proof}
+
+At depth one the comparison is between $\log\log M$ and
+$h^{-\alpha}$. The two constants remain inside both exponentials
+when one returns to $M$. The same distinction applies at higher
+depths.

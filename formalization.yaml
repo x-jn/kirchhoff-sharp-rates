@@ -1,0 +1,254 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Optimal blow-up rates and spectral regularity for the classical Kirchhoff string
+  authors: [Jianuo Xu]
+  responsible_maintainers: [Jianuo Xu]
+  license: CC-BY-4.0
+  description: >-
+    Consider the real unforced Dirichlet string on (0,π), with stiffness
+    one plus the squared L² norm of the slope. For each real s > 1 there
+    are data of positive finite Gevrey-s radius whose unique smooth
+    solution has finite lifetime T and grows in the D(A) × D(A^(1/2))
+    norm M like h^(-s/(s-1)), where A is the positive Dirichlet Laplacian
+    and h = T-t. For the weight n^γ log(e+n)^b at frequency n, with
+    0 < γ < 1 and b real, the attained scale is
+    f(h) = h^(-1/(1-γ)) log(1/h)^(b/(1-γ)). For a single such wave
+    all positive spectral moments Z_σ are comparable with f^(4σ)
+    throughout a final interval. The integral of M² up to T-h is
+    comparable with h f(h)². Any smooth solution with unbounded M
+    on a finite interval and positive initial radius at this weight
+    has corresponding lower bounds, eventual for the integral and
+    along arbitrarily late times for M. We give an intrinsic criterion
+    for a family of realizable weights, a comparison using the sampled
+    spectral costs, inverse-tail estimates and examples at every
+    finite iterated logarithmic depth. The results also treat growth
+    without a spectral weight, the spatial Gevrey radius, and weak
+    terminal traces. The examples have smooth weak traces with a
+    strict loss of energy.
+classification:
+  arxiv: [math.AP, math.DS]
+  msc2020: [35L72, 35B44, 35L05, 35B65]
+
+sources:
+  - title: Optimal blow-up rates and spectral regularity for the classical Kirchhoff string
+    authors: [Jianuo Xu]
+    type: paper
+    location: paper/rates.tex and paper/rates.pdf in this revision
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The accompanying manuscript and this formalization were developed
+      together. See the theorem map for the exact statements, quantifiers
+      and distinction between new results and inherited lemmas.
+  - title: Gevrey data and finite-time blow-up for the unforced classical Kirchhoff string
+    authors: [Jianuo Xu]
+    type: paper
+    id: "https://hexagonmath.org/pdf/2612.08078v1"
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      The Gevrey construction provides the finite matching method, the
+      passive energy analysis and the endpoint argument. We extend the
+      waiting schedules, replace the distant return estimate and derive
+      simultaneous sharp rates and new necessary bounds. The pure-power
+      necessary inequalities growth and positive_limsup are reused.
+  - title: Finite-time blow-up for the unforced classical Kirchhoff string
+    authors: [Jianuo Xu]
+    type: paper
+    id: "https://hexagonmath.org/pdf/2612.07938v1"
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      The four transverse connections, their interval certificates,
+      and the classical string setting are inherited through the Gevrey
+      project. Only version one on the fixed interval is used.
+  - title: Kirchhoff equations from quasi-analytic to spectral-gap data
+    authors: [M. Ghisi, M. Gobbino]
+    type: paper
+    id: "arXiv:1003.5995v1"
+    relationship: background
+    note: The quasi-analytic global existence criterion motivates the boundary comparison.
+  - title: A road map to the blow-up for a Kirchhoff equation with external force
+    authors: [M. Ghisi, M. Gobbino]
+    type: paper
+    id: "arXiv:2211.06711v1"
+    relationship: background
+    note: Energy transfer on geometric frequency scales in the forced setting.
+  - title: Billiards, refraction, and blow-up for Kirchhoff equations
+    authors: [M. Ghisi, M. Gobbino]
+    type: paper
+    id: "arXiv:2609.14502v1"
+    relationship: background
+    note: The infinite-dimensional application there uses a chosen law and forcing.
+  - title: On the existence time for the Kirchhoff equation with periodic boundary conditions
+    authors: [P. Baldi, E. Haus]
+    type: paper
+    id: "arXiv:1805.01189v1"
+    relationship: background
+    note: Normal-form cancellations provide context for the auxiliary energy estimates.
+  - title: The modified energy method for quasilinear wave equations of Kirchhoff type
+    authors: [R. Martinez]
+    type: paper
+    id: "arXiv:2501.06384v1"
+    relationship: background
+    note: A comparison for the fractional-order estimates in the paper.
+related_formalizations:
+  - id: "https://github.com/x-jn/kirchhoff-gevrey/tree/ce2beb3e420baa4b9fc26f1520cacfe27ef0c743"
+    relationship: adapts
+    note: >-
+      Direct source of the retained string modules and the finite matching
+      proof. The rate family and quadratic summation test use the new
+      Sharp modules and modified Gevrey dependencies. See UPSTREAM.md.
+  - id: "https://github.com/x-jn/kirchhoff-blowup/tree/4b330a2d82b80b1d2d35148af923ff28271aed96"
+    relationship: builds-on
+    note: The original real Dirichlet string and kernel-checked certificates.
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Coordinated research, formal proof development, individual lemma
+        checks, manuscript drafting, literature checks, code repair,
+        incremental builds and independent agent review.
+  notes: >-
+    Jianuo Xu specified the problem, target estimates and starting work.
+    AI systems generated most of the new mathematical exposition and
+    proof code. Numerical data in the inherited returns are checked in Lean.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Separate agents checked the written estimates, the formal hypotheses
+    and the correspondence between the principal conclusions and the
+    manuscript. These are automated checks. There is no claim that a
+    human read and understood the new proofs or reviewed them line by line.
+status:
+  scope: >-
+    The comparator checks the declarations below. Challenge contains
+    one specification placeholder per target, isolated from the proof.
+    Solution imports the proof closure for all targets and the further
+    theorems in the accompanying map.
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kirchhoff.Necessary.growth
+      file: Kirchhoff/Gevrey/Necessary.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Necessary.positive_limsup
+      file: Kirchhoff/Gevrey/Necessary.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.power_log_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.gevrey_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.necessary_rates
+      file: Kirchhoff/Sharp/NecessaryRates.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.necessary_exact_radius
+      file: Kirchhoff/Sharp/ThresholdRadius.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.weighted_log_rate
+      file: Kirchhoff/Sharp/ThresholdEnergy.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.trace_pair
+      file: Kirchhoff/Sharp/WeakTrace.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.critical_integral_escape
+      file: Kirchhoff/Sharp/NecessaryDefectConverse.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.positive_clock
+      file: Kirchhoff/Sharp/NecessaryClipped.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.costTail_peaks
+      file: Kirchhoff/Sharp/AsymptoticCostPeak.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.general_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.natural_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.physicalWeight_iff
+      file: Kirchhoff/Sharp/PeriodicPhysical.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.iterated_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.double_string
+      file: Kirchhoff/Sharp/Core.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.iter_necessary
+      file: Kirchhoff/Sharp/InverseIterNecessary.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.double_necessary
+      file: Kirchhoff/Sharp/InverseDoubleNecessary.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.TracePair.bounded_iff
+      file: Kirchhoff/Sharp/WeakTraceCriterion.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.TracePair.bounded_iff_eighth
+      file: Kirchhoff/Sharp/AsymptoticPrefixTailCriterion.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.universal_mass
+      file: Kirchhoff/Sharp/AsymptoticSupercritical.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.universal_sobolev
+      file: Kirchhoff/Sharp/AsymptoticEndpoint.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.universal_fractional
+      file: Kirchhoff/Sharp/AsymptoticPrefixFull.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.Threshold.spatial_radius
+      file: Kirchhoff/Sharp/SpatialRadius.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.Dilation.Upper.necessary_exact
+      file: Kirchhoff/Sharp/DilationExact.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.dilation_string
+      file: Kirchhoff/Sharp/DilationString.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.sampled_string
+      file: Kirchhoff/Sharp/InverseString.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.natural_sampled_string
+      file: Kirchhoff/Sharp/InverseString.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.integerWeight_iff_window
+      file: Kirchhoff/Sharp/InverseIntegerCriterion.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.integerWeight_iff_every_window
+      file: Kirchhoff/Sharp/InverseIntegerCriterion.lean
+      comparator_config: comparator.json
+    - declaration: Kirchhoff.Sharp.integer_tail_string
+      file: Kirchhoff/Sharp/InverseIntegerString.lean
+      comparator_config: comparator.json
+alignment:
+  source: Theorems in paper/rates.tex, identified by the labels in THEOREMS.md
+  note: >-
+    Frequency n in the paper corresponds to the code index n-1. The
+    weight is applied to frequency. Membership means Summable. The
+    weak trace uses convergence of all energy coordinates together
+    with a uniform norm bound. The product-space weak topology is
+    also treated in the proof. A lower bound on a limit superior is
+    expressed through arbitrarily late strict inequalities with every
+    smaller constant, and the lower-limit statement uses eventual
+    inequalities. The construction has two-sided estimates at all
+    sufficiently late times, with one solution for all positive moments.
+fidelity:
+  divergences: >-
+    We compare named statements with transparent physical definitions.
+    The Solution also includes intermediate return estimates and
+    auxiliary refinements beyond the selected comparison targets.
+    No claim of a best numerical coefficient or of an unrestricted
+    classification of all possible blow-up weights is made.
+  known_gaps: >-
+    No discrepancy with the selected mathematical statements is known.
+    The necessary bound for M from the initial power-logarithmic
+    radius alone concerns a limit superior. Critical-radius endpoint
+    membership is not prescribed. The iterated-logarithm results
+    compare quantities after taking the specified number of logarithms.
+    Weak evolution after the smooth lifespan is outside the scope.
+    Automated reviews do not establish priority.

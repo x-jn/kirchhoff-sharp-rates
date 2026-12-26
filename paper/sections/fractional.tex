@@ -1,0 +1,589 @@
+\section{Further necessary growth of spectral moments}\label{sec:fractional}
+
+\subsection{Pointwise growth without a spectral weight}
+\label{asm:pointwise}
+
+Let $M$ be unbounded on $[0,T)$, with $0<T<\infty$.
+No smallness of the energy or regularity of the trace is assumed.
+Keep the notation of Section~\ref{nec:section}, in particular
+$h=T-t$, $C_*=\sqrt{1+2E}$ and $Z_\sigma=\sum n^{4\sigma}\mathcal E_n$.
+Recall the classical energy estimate and continuation alternative
+in \cite[Lemma~3.1 and Theorem~A]{GGalmost}. The first moment already
+controls modal growth in \cite[(3.17)--(3.18)]{GGqa}. We use that
+first-order method with explicit constants, then a quartic correction.
+The cancellation of the cubic contribution to the energy in normal
+form is familiar from \cite[(4.43), Lemma~4.8 and Remark~1.4]{BHtime}.
+Martinez \cite[Section~1.2, Theorem~1]{Martinez} obtains modified
+energies with a quintic bound controlled by the square of the
+energy at Sobolev regularity $H^{5/4}\times H^{1/4}$, assuming
+smallness in the energy space. In our notation the corresponding
+squared norm is $Z_{1/8}$. Here we use finite projections and treat
+the two alternatives for the terminal energy separately.
+
+\begin{theorem}\label{asm:critical}
+For every $t\in[0,T)$,
+\begin{equation}\label{asm:first-order}
+ hM(t)\ge 4/\sqrt{C_*},\qquad hZ_{1/4}(t)\ge 2/\sqrt{C_*}.
+\end{equation}
+Both $\int_0^T M(v)\,dv$ and $\int_0^T |c'(v)|\,dv$ diverge.
+In fact
+\begin{equation}\label{asm:full-limit}
+ \lim_{h\downarrow0} h^{4\sigma} Z_\sigma(T-h)=\infty
+ \qquad(\sigma\ge 1/4).
+\end{equation}
+In particular $hM(T-h)\to\infty$.
+
+The set
+\begin{equation}\label{asm:half}
+ \mathcal P=\{h\in(0,T):\sqrt{C_*}\,h^{1/2}Z_{1/8}(T-h)>1\}
+\end{equation}
+accumulates at zero. Along this same set,
+$h^{4\sigma} Z_\sigma(T-h)\to\infty$ for every $\sigma>1/8$.
+The constant in \eqref{asm:half} concerns peaks. Theorem~\ref{asm:prefix} gives a pointwise bound with a different constant.
+\end{theorem}
+
+\begin{proof}
+\emph{The first-order estimate.}
+Write $D_n=(p_n^2+cn^2q_n^2)/\sqrt c$ as in the proof of
+\eqref{nec:mode}, and set
+\[
+ a_n=(p_n^2-cn^2q_n^2)/\sqrt c,\qquad b_n=2n q_np_n,
+ \qquad z=c'=\sum_n n b_n .
+\]
+The formula for $z$ follows from integration by parts and Parseval.
+The modal equations give
+\[
+ a_n^2+b_n^2=D_n^2,\qquad
+ D_n'=-\frac{z}{2c} a_n,\qquad
+ a_n'=-2\sqrt c\,n b_n-\frac{z}{2c}D_n,\qquad
+ b_n'=2\sqrt c\,n a_n .
+\]
+For $w=M$ or $w=|z|$ put $d(t)=\exp(-\int_0^t w(v)\,dv/4)$.
+In either case $|z|\le cw$ by $(c')^2\le4(c-1)M^2$.
+Each $D_n d^2$ is nonincreasing. As
+$\mathcal E_n/\sqrt{C_*}\le D_n\le\sqrt{C_*}\mathcal E_n$,
+we have $M(v)d(v)\le\sqrt{C_*}M(t)d(t)$ for $v\ge t$.
+Thus $d(v)\to0$ at $T$. Taking $w=M$ and integrating
+$-4d'=Md$ from $t$ to $T$ proves the first bound in
+\eqref{asm:first-order}. For $w=|z|$ use
+\[
+ -2(d^2)'(v)=|z(v)|d(v)^2
+ \le\sum_n nD_n(t)d(t)^2
+ \le\sqrt{C_*}Z_{1/4}(t)d(t)^2 .
+\]
+This proves the second bound.
+
+\emph{A finite correction.}
+For a finite set $F$ write $Y=\sum_F nD_n$, $H=\sum_F n a_n$,
+$P=\sum_F n b_n$. Set
+\[
+ k_{nm}=\frac{nm}{n+m},\quad L_{nm}=a_na_m-b_nb_m,\quad
+ K_F=\sum_{n,m\in F} k_{nm}D_nD_m,\quad
+ W=Y-\sum_{n,m\in F}\frac{k_{nm} L_{nm}}{8c^{3/2}} .
+\]
+The terms with a frequency from differentiating $L_{nm}$ have
+the common factor $-2\sqrt c\,(n+m)$ multiplying
+$b_na_m+a_nb_m$. Consequently
+\[
+ W'=\frac{P-z}{2c}H+z\sum_{n,m\in F} k_{nm}
+     \frac{3L_{nm}+D_na_m+a_nD_m}{16c^{5/2}} .
+\]
+In particular
+\begin{equation}\label{asm:quartic}
+ |W-Y|\le K_F,\quad |W'|\le |P-z|Y+|z|K_F,\quad
+ |z|\le Y+|P-z|.
+\end{equation}
+On any compact time interval before $T$ and for any $\eta>0$,
+take $F=\{1,\ldots,N\}$ with $N$ sufficiently large. Then uniformly
+there,
+\begin{equation}\label{asm:truncate}
+ |P-z|\le\eta,\qquad Z_{1/4}\le\sqrt{C_*}Y+\eta,\qquad
+ Y\le\sqrt{C_*} Z_{1/4}.
+\end{equation}
+Indeed $|b_n|\le\mathcal E_n$ and the omitted first moment is
+bounded by $M^2/N$. All later comparisons may use a different
+finite $F$ for each compact interval.
+
+\emph{The full limit.}
+If $\Delta>0$, Proposition~\ref{weak:barrier} gives the limit for
+all $\sigma>0$. Assume $\Delta=0$. For every $\varepsilon>0$
+the sum of $\mathcal E_n$ off some fixed finite set is at most
+$\varepsilon$ for all sufficiently late times, by the finite
+projection argument in Theorem~\ref{nec:defect-clock}.
+Using $k_{nm}\le m$ for $m$ in that set and $k_{nm}\le n$
+outside it, we obtain
+\[
+ K_F\le A_\varepsilon+\sqrt{C_*}\varepsilon Y
+\]
+uniformly in $F$, since $\sum D_n\le \sqrt{C_*}E$.
+
+Fix $0<\eta\le1/2$ and choose $\sqrt{C_*}\varepsilon\le\eta/2$.
+For late enough times and any cutoff satisfying \eqref{asm:truncate},
+we have $Y\ge1$ and $K_F\le\eta Y$ by \eqref{asm:first-order}.
+Thus $Y/2\le W\le2Y$ and $|W'|\le3\eta Y^2\le12\eta W^2$.
+Given late times $s<t<T$, choose a single such cutoff on $[s,t]$.
+Integration of the reciprocal gives
+\[
+ \frac{1}{2\sqrt{C_*} Z_{1/4}(s)}
+ \le \frac1{W(s)}
+ \le \frac1{W(t)}+12\eta(t-s)
+ \le \frac{4\sqrt{C_*}}{Z_{1/4}(t)}+12\eta(T-s).
+\]
+For fixed $\eta$ let $t\uparrow T$. This gives
+$(T-s)Z_{1/4}(s)\ge1/(24\sqrt{C_*}\,\eta)$ for all $s$ sufficiently
+close to $T$, with the interval depending on $\eta$. Letting $\eta$
+decrease to zero proves \eqref{asm:full-limit} for $\sigma=1/4$.
+
+\emph{The half-frequency moment.}
+The kernel bound $2k_{nm}\le\sqrt{nm}$ gives
+$2K_F\le C_*Z_{1/8}^2$. Suppose $\mathcal P$ misses an interval
+$(0,h_0)$. Choose $\eta=1/8$ in \eqref{asm:truncate}. At every
+sufficiently late time and for any cutoff as in that estimate,
+$h\le1$, $2hK_F\le1$ and $hY\ge4$, the last by the critical limit.
+Hence $K_F\le Y/8$ and
+\[
+ hW'\le hY/8+h(Y+1/8)K_F\le Y/8+(Y+1/8)/2
+ \le W .
+\]
+Thus $(T-t)W(t)$ is nonincreasing on each such compact interval.
+By \eqref{asm:truncate} and $Y/2\le W\le2Y$, for late $s<t<T$,
+\[
+ (T-t)Z_{1/4}(t)\le 4 C_* (T-s)Z_{1/4}(s)+1 .
+\]
+Fixing $s$ and sending $t$ to $T$ contradicts the critical limit.
+
+\emph{Passage to higher moments.}
+For zero defect, fix $\alpha>0$, $\beta>\alpha$ and $A>1$.
+If $F_0$ is a fixed finite set with
+$\sum_{n\notin F_0}\mathcal E_n\le\varepsilon$ at late times,
+split its complement at $hn=A$ to get
+\[
+ h^\alpha Z_{\alpha/4}(t)
+ \le O_{F_0}(h^\alpha)+A^\alpha\varepsilon+
+       A^{\alpha-\beta} h^\beta Z_{\beta/4}(t).
+\]
+On any set where the left side has a fixed positive lower bound,
+$h^\beta Z_{\beta/4}(t)\to\infty$. Indeed, choose $A$ arbitrarily
+large, then $\varepsilon$ sufficiently small, then $h$ small.
+Apply this with $\alpha=1$ on the full interval and with
+$\alpha=1/2$ on $\mathcal P$. Positive defect was already covered
+by Proposition~\ref{weak:barrier}.
+\end{proof}
+
+The full limit $hM(T-h)\to\infty$ and the stronger peak bound
+\eqref{asm:smooth} are compatible. Neither gives a pointwise
+power-logarithmic lower bound at the scale of Theorem~\ref{nec:rates}.
+
+\subsection{A pointwise bound at the eighth power}
+\label{asm:prefix-section}
+
+A second modified energy gives a lower limit at the eighth power
+for arbitrary conserved energy. We use coefficients depending on
+lower frequencies, as in the approach of
+\cite[Sections~2 and~3, especially Definition~3.1]{Martinez}.
+For the affine Kirchhoff law we retain a strict initial segment at
+each frequency and include half of the diagonal interaction. This
+makes the uncancelled term at a finite cutoff explicit.
+
+\begin{theorem}\label{asm:prefix}
+Under the hypotheses of Theorem~\ref{asm:critical} set
+\[
+ S=\sqrt{C_*},\qquad A=C_*+3E,\qquad K=1+16(2S)^3 .
+\]
+Then
+\begin{equation}\label{asm:eighth-liminf}
+ \liminf_{h\downarrow0}\sqrt h\,Z_{1/8}(T-h)
+ \ \ge\ \frac{1}{A\sqrt{2K}} .
+\end{equation}
+For every $\sigma>1/8$,
+\begin{equation}\label{asm:fractional}
+ \lim_{h\downarrow0} h^{4\sigma}Z_\sigma(T-h)=+\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $\Delta>0$, Proposition~\ref{weak:barrier} gives divergence for
+every $\sigma>0$. Suppose $\Delta=0$. Write
+$e_i=\mathcal E_i$, $w_i=\sqrt i$, $U=\sum_i w_i e_i=Z_{1/8}$,
+$U_N=\sum_{i<N}w_i e_i$, using positive integer frequencies.
+Set
+\[
+ \begin{gathered}
+ s_i=i^2q_i^2,\qquad b_i=2i q_i p_i,\qquad z_i=i b_i=s_i',\\
+ c_i=1+\sum_{n<i}s_n,\qquad d_i=c_i'=\sum_{n<i}z_n,\qquad
+ r_i=\sqrt{c_i},\qquad g_i=c-c_i .
+ \end{gathered}
+\]
+Since $|b_i|\le e_i$, we have
+\[
+ 1\le c_i\le C_*,\qquad |d_i|\le w_iU,\qquad
+ 0\le w_i g_i\le U.
+\]
+In particular $i g_j\le w_j U$ when $i\le j$.
+
+\emph{Two-frequency cancellation.}
+For $i\le j$ let
+\[
+ a_{ji}=p_i^2/c_j-s_i,\qquad y_{ji}=p_i^2/c_j+s_i .
+\]
+The modal equations give
+\begin{align*}
+ a_{ji}'&=-2z_i+H_{ji},&
+ y_{ji}'&=H_{ji},&
+ b_i'&=2i c_j a_{ji}+J_{ji},\\
+ H_{ji}&=-\frac{g_j z_i+d_j p_i^2/c_j}{c_j},&&&
+ J_{ji}&=-2 i g_j s_i .
+\end{align*}
+Thus $|a_{ji}|\le y_{ji}\le e_i$ and
+$|H_{ji}|,|J_{ji}|\le 2w_j U e_i$.
+Both $(1/c_j)'$ and $(1/(2r_j))'$ are bounded in absolute value
+by $w_j U$.
+
+For the diagonal part of the energy take
+\[
+ B_i=\frac{w_i}{r_i}\left(p_i^2+c_i s_i+\tfrac12 s_i^2\right),
+ \qquad \Phi_i=\frac{w_i z_i}{r_i}.
+\]
+Direct differentiation gives
+\[
+ B_i'=\Omega_i-\frac{w_i}{2r_i}a_{ii}d_i-\Phi_i g_{i+1},
+ \qquad
+ \Omega_i=-\frac{w_i d_i s_i^2}{4 c_i r_i}.
+\]
+Here $|\Omega_i|\le U(w_i e_i)^2$ and $|\Phi_i|\le i^2 e_i$.
+For $i<j$ define
+\[
+ \lambda_{ij}=\frac{i}{2(w_i+w_j)(i+j)},\quad
+ P_{ij}=\frac{1}{2r_j}
+ \left(w_i s_i y_{jj}+i\lambda_{ij}a_{ji}a_{jj}
+                 +j\lambda_{ij}\frac{b_i b_j}{c_j}\right).
+\]
+Both coefficients $i\lambda_{ij}$ and $j\lambda_{ij}$ lie in $[0,w_i]$.
+Using $2\lambda_{ij}(j^2-i^2)=(w_j-w_i)i$, we find
+\[
+ P_{ij}'=\frac{z_i}{2r_j}
+       \left(w_i y_{jj}+(w_j-w_i)a_{jj}\right)+R_{ij},
+ \qquad
+ |R_{ij}|\le 14 U(w_i e_i)(w_j e_j).
+\]
+Indeed, in units of $U(w_i e_i)(w_j e_j)$ the three terms inside
+the parentheses defining $P_{ij}$ contribute errors at most
+$2$, $4$ and $5$, respectively. These arise from $H$, $J$ and
+$(1/c_j)'$. Differentiating the prefactor contributes at most $3$.
+The leading term equals
+\[
+ \frac{w_j}{2r_j} a_{jj}z_i+\Phi_i s_j+L_{ij},\qquad
+ L_{ij}=w_i z_i s_j(1/r_j-1/r_i).
+\]
+Since $|1/r_j-1/r_i|\le c_j-c_i\le g_i$,
+$|L_{ij}|\le U(w_i e_i)(w_j e_j)$.
+
+\emph{The finite identity.}
+Let $W_N=\sum_{j<N}(B_j+\sum_{i<j}P_{ij})$.
+Using $g_{i+1}=\sum_{i<j<N}s_j+g_N$ gives
+\begin{align}
+ W_N'&=\sum_{j<N}\biggl(\Omega_j+\sum_{i<j}(L_{ij}+R_{ij})\biggr)
+               -g_N\sum_{i<N}\Phi_i,\label{asm:prefix-finite}\\
+ |W_N'|&\le16 U^3+M^2g_N.\label{asm:prefix-error}
+\end{align}
+Only finite sums have been differentiated. Moreover
+\[
+ w_i e_i/S\le B_i\le C_* w_i e_i,\qquad
+ \sum_{i<j}|P_{ij}|\le 3U_j e_j .
+\]
+The upper bound on $B_i$ uses $c_i+s_i\le C_*$.
+In particular $W_N\le A U$ for all $N$.
+
+\emph{Comparison on late intervals.}
+As the defect vanishes, choose a finite set $F$ with
+$\sum_{j\notin F}e_j\le1/(6S)$ for all sufficiently late times.
+For $j\in F$ use $U_j\le w_j E$, and for $j<N$ outside $F$
+use $U_j\le U_N$. For some fixed $B\ge0$ this yields
+\[
+ \sum_{j<N}\sum_{i<j}|P_{ij}|\le B+U_N/(2S),\qquad
+ U_N\le 2S(B+W_N).
+\]
+For any late $s<t<T$ take a single $N$ so large that
+$U-U_N\le1$ and $M^2g_N\le1$ on $[s,t]$. Indeed
+$w_N(U-U_N)\le M^2$ and $w_N g_N\le U\le M^2$, while $M^2$ is
+continuous on this compact interval. For $V_N=1+B+W_N$ we now have
+\[
+ V_N\ge1,\qquad U\le2S V_N,\qquad
+ V_N\le1+B+AU,\qquad |V_N'|\le K V_N^3 .
+\]
+Consequently $V_N(s)^{-2}\le V_N(t)^{-2}+2K(t-s)$.
+Choose $T-t\in\mathcal P$ as in \eqref{asm:half}.
+Then $V_N(t)^{-2}\le4S^4(T-t)$, so
+\[
+ 1\le \bigl(4S^4(T-t)+2K(T-s)\bigr)(1+B+A U(s))^2 .
+\]
+The cutoff has disappeared. For fixed $s$ let $t$ tend to $T$
+through these times, then let $s$ tend to $T$. This gives
+\eqref{asm:eighth-liminf}. The final moment splitting argument
+of Theorem~\ref{asm:critical} with $\alpha=1/2$ now works on the
+whole late interval and yields \eqref{asm:fractional}.
+\end{proof}
+
+\subsection{A trace criterion at the eighth power}
+\label{asm:trace-section}
+
+The comparison in Theorem~\ref{asm:prefix} can be run backwards
+from the terminal state if one also includes a weighted tail.
+To do this we need to correct interactions across the cutoff.
+
+\begin{theorem}\label{asm:trace}
+Let a smooth solution on $[0,T)$, $0<T<\infty$, have modal trace
+$(x^*,p^*)$ in strain and velocity coordinates, so that
+$x_i^*=\lim_{t\uparrow T}i q_i(t)$ and $p_i^*=\lim_{t\uparrow T}p_i(t)$.
+Then
+\[
+ \sup_{0\le t<T} M(t)<\infty
+ \quad\Longleftrightarrow\quad
+ \Delta=0\ \text{ and }\
+ \sum_i \sqrt i\,\bigl((x_i^*)^2+(p_i^*)^2\bigr)<\infty .
+\]
+The condition $\Delta=0$ is equivalent to strong convergence in the energy space.
+\end{theorem}
+\begin{proof}
+Necessity follows from the first-moment criterion and
+$\sqrt i\le i$. For sufficiency suppose both trace conditions hold
+but $M$ is unbounded. Retain the notation of the proof of
+Theorem~\ref{asm:prefix}. Define
+\[
+ H_N=E-\sum_{i<N}(p_i^2+s_i)
+        -\tfrac12\left(\sum_{i<N}s_i\right)^2,\quad
+ Y_N=U_N+w_N H_N,\quad D_N=H_N/c_N .
+\]
+The exact identities and bounds
+\begin{align*}
+ H_N&=\sum_{j\ge N}p_j^2+c_N g_N+\tfrac12g_N^2,&
+ H_N'&=d_N g_N,\\
+ \sum_{j\ge N}e_j&\le H_N\le (1+C_*)\sum_{j\ge N}e_j,&
+ D_N'&=d_N(g_N-D_N)/c_N
+\end{align*}
+follow from conservation of energy and the finite equations.
+For each $i\le N$ we have $|d_i|\le w_iY_N$ and $w_i g_i\le Y_N$.
+Indeed, split $g_i$ into $\sum_{i\le j<N}s_j+g_N$.
+Consequently the double sum and diagonal in
+\eqref{asm:prefix-finite} have total absolute value at most $16Y_N^3$.
+
+\emph{Corrections across the cutoff.}
+For integers $i<N\le j$ put
+\[
+ \mu_{ij}=\frac{(w_N-w_i)i}{2(j^2-i^2)},\qquad
+ Q_{ij}=\frac{\mu_{ij}}{2r_N}
+     \left(i a_{Ni}a_{Nj}+j\,b_i b_j/c_N\right).
+\]
+Here $a_{Nj}=p_j^2/c_N-s_j$ also for $j\ge N$.
+The two coefficients $i\mu_{ij},j\mu_{ij}$ are nonnegative
+and bounded by $w_i$. Moreover $j^2\mu_{ij}\le w_i N$, since
+$w_N-w_i=(N-i)/(w_N+w_i)$ and
+$j(N-i)\le N(j-i)$. Thus
+\begin{align*}
+ |Q_{ij}|&\le 2 w_i e_i e_j,\\
+ Q_{ij}'&=\frac{w_N-w_i}{2r_N}z_i a_{Nj}+\widetilde R_{ij},&
+ |\widetilde R_{ij}|&\le 11Y_N(w_i e_i)(w_N e_j).
+\end{align*}
+For the last inequality, use the formulas for $H_{Ni},J_{Ni}$
+and $H_{Nj},J_{Nj}$ in the preceding proof, with the common
+coefficient $c_N$. Each term involving $j g_N$ is multiplied by
+$i\mu_{ij}$ or $j\mu_{ij}$. Hence its coefficient is at most
+$w_i N g_N\le w_i w_N Y_N$. The two products inside $Q_{ij}$
+contribute errors at most $4$ and $5$ in the displayed units,
+and differentiating $1/(2r_N)$ contributes at most $2$.
+
+For $L\ge N$ form the finite energy
+\[
+ P_{N,L}=W_N+\frac{w_N H_N}{r_N}
+       +\sum_{i<N}\frac{w_i s_i D_N}{2r_N}
+       +\sum_{i<N}\sum_{N\le j<L} Q_{ij}.
+\]
+The derivative of the second term is
+$w_N d_N(2g_N-D_N)/(2r_N)$.
+In the third term, the part from differentiating $D_N/(2r_N)$
+is bounded in absolute value after summation by $3Y_N^3$,
+using $|D_N'|\le2w_NY_N H_N$.
+After including the boundary term of \eqref{asm:prefix-finite}
+and the leading terms of $Q_{ij}'$, what remains to be estimated is
+\[
+ \sum_{i<N}w_i z_i g_N(1/r_N-1/r_i)
+ -\sum_{i<N}\frac{(w_N-w_i)z_i}{2r_N}
+ \left(D_N-2g_N-\sum_{N\le j<L}a_{Nj}\right).
+\]
+The first sum is bounded by $Y_N^3$ since
+$|1/r_N-1/r_i|\le g_i$ and $i g_i\le w_NY_N$.
+Subtracting the two finite energy formulas at $N,L$ gives
+\[
+ D_N-2g_N-\sum_{N\le j<L}a_{Nj}
+   =\frac{H_L+(c_L-c_N)^2/2}{c_N}-2g_L.
+\]
+Its absolute value is bounded by $H_N^2+3H_L$, since
+$0\le c_L-c_N\le g_N\le H_N$ and $g_L\le H_L$.
+Using $\sum_{i<N}|z_i|\le w_NU_N$ and $w_N H_N\le Y_N$ now gives
+\begin{equation}\label{asm:trace-derivative}
+ |P_{N,L}'|\le 32Y_N^3+3N U_N H_L.
+\end{equation}
+For any fixed $N$ the last term can be made at most one
+throughout any compact interval before $T$ by increasing $L$,
+since $U_N\le M^2$ and $w_L H_L\le(1+C_*)M^2$.
+
+\emph{Comparison at the trace.}
+For all sufficiently large $N$ and all sufficiently late times,
+$H_N\le 1/(12S)$ by the zero defect and energy tightness.
+Indeed, $H_N\le C_*\sum_{j\ge N}e_j$, so one cutoff suffices
+for all larger $N$.
+As proved above, $U_N\le2S(B+W_N)$ with $B\ge0$ independent of $N$.
+The last two terms in $P_{N,L}$ have total absolute value at most
+$3 U_N H_N\le U_N/(4S)$. The bound $W_N\le A U_N$ follows from
+$\sum_{i<j}|P_{ij}|\le3 U_j e_j$.
+Consequently $V=1+B+P_{N,L}$ satisfies
+\[
+ 1\le V,\qquad Y_N\le4S V,\qquad
+ V\le1+B+(C_*+6E+1)Y_N .
+\]
+For an $L$ chosen on a compact interval as above, we have
+$|(V^{-2})'|\le 2K'$ there, with $K'=1+32(4S)^3$.
+
+For fixed $N$ the quantity $Y_N$ involves only finitely many
+coordinates and the conserved energy, so it has a terminal limit
+$Y_N^*$. Since $\Delta=0$, the same estimate for $H_N$ at the trace
+gives $Y_N^*\le (2+E)\sum_j w_j e_j^*$, using $C_*\le1+E$.
+Thus choose
+$D>\sup_N Y_N^*$ and let $J=1+B+(C_*+6E+1)D$.
+Take $s$ so late that $2K'(T-s)\le1/(2J^2)$.
+For each sufficiently large $N$ choose $t\in(s,T)$ with $Y_N(t)<D$,
+then choose $L$ on $[s,t]$. We get
+\[
+ 1/J^2\le V(t)^{-2}\le V(s)^{-2}+2K'(t-s),
+ \qquad U_N(s)\le4S V(s)\le8SJ .
+\]
+Letting $N\to\infty$ gives a uniform bound on $U(s)$ at all such
+late times, contrary to \eqref{asm:half}.
+\end{proof}
+
+\subsection{From integrated growth to fractional energies}
+
+Put $P=1/(1-\gamma)$, $k=2P-1$, $q=2bP$,
+$L=\log(1/h)$, $f=h^{-P}L^{bP}$ and $G=hf^2=h^{-k}L^q$.
+All comparisons in this subsection are for $0<h<1$ close to zero.
+The primitive satisfies $I'(h)=-M(T-h)^2$ and
+\[
+  -G'(h)=f^2(k+q/L).
+\]
+If $M(T-h)^2\le a f^2$ eventually and $d>a/k$, take
+$a/k<c<d$. Then $(I-cG)'\ge0$ near zero, so
+$I\le cG+O(1)\le dG$ there, since $G\to\infty$.
+Reversing the inequalities gives the companion lower comparison.
+Consequently $M(T-h)\asymp f$ implies $I\asymp G$, and
+$\liminf I/G\ge B>0$ implies $\limsup M(T-h)/f\ge\sqrt{kB}$.
+Only this last implication uses a limit superior.
+
+\begin{proposition}\label{prop:fractional-peaks}
+Suppose $M$ is unbounded on $[0,T)$ and the initial data have
+positive radius for $\phi(x)=x^\gamma\log(\mathrm e+x)^b$, where
+$0<\gamma<1$ and $b$ is real. Then
+\begin{equation}\label{eq:fractional-peaks}
+  \limsup_{h\downarrow0}\frac{Z_\sigma(T-h)}{f(h)^{4\sigma}}>0
+\end{equation}
+if $4\sigma>1-\gamma$, or if $4\sigma=1-\gamma$ and $b\ge-1$.
+If $\liminf_{h\downarrow0} I(h)/G(h)<\infty$, the same conclusion
+holds for every $\sigma>0$.
+\end{proposition}
+
+\begin{proof}
+Write $\alpha=4\sigma$ and $I=I(h)$. The integral lower bound gives
+$I\ge B_0G$ eventually for some $B_0>0$. Fix a summable radius $r>0$.
+The coarse modal estimate gives constants $a_0,C_0\ge0$ such that
+\[
+  E_n(T-h)\le C_0 E_n(0)\exp((I+a_0)/n).
+\]
+At each fixed smooth time this bound implies summability of every
+polynomial energy moment. At the modes with $rn\phi(n)\ge I+a_0$,
+the sum of $n^2 E_n(T-h)$ is uniformly bounded by
+$C_0\sum_n n^2\exp(r\phi(n)) E_n(0)<\infty$.
+
+First let $4\sigma$ meet the stated power or endpoint condition.
+Since $\log I\gtrsim L$, the function $(\log I)/\sqrt L$ tends
+to infinity. Its derivative is negative for arbitrarily small $h$,
+which gives
+\[
+  hM(T-h)^2>\tfrac12 J,\qquad J=I\frac{\log I}{L}\gtrsim G .
+\]
+Choose $\varepsilon>0$ small. Modes below $\varepsilon f$ contribute at
+most $E\varepsilon^2f^2$ to $M^2$, where $E$ is the doubled energy.
+On the remaining modes it suffices to treat
+$n\ge\varepsilon f$ and $rn\phi(n)\le I+a_0\le2I$.
+Then $n\le I$ for small $h$, since $r\phi(n)\to\infty$.
+The function
+\[
+  x^{\alpha-1}\phi(x)\log(\mathrm e+x)
+     =x^{\alpha+\gamma-1}\log(\mathrm e+x)^{b+1}
+\]
+is eventually nondecreasing, including at equality when $b=-1$.
+At $\varepsilon f$ it is comparable with $hf^\alpha L$ by
+$\log(\mathrm e+\varepsilon f)/L\to P$ and $hf^{1-\gamma}=L^b$.
+Hence $hf^\alpha L\,n^2\lesssim I n^\alpha\log I$. Summation gives
+\[
+  M^2\le E\varepsilon^2 f^2+O(1)+
+             C_\varepsilon\frac{J}{hf^\alpha} Z_\sigma .
+\]
+At the selected times the first two terms are at most $J/(4h)$
+by the choice of $\varepsilon$ and then of $h$. This proves
+\eqref{eq:fractional-peaks}.
+
+For the last assertion take $R>0$ with $I<RG$ for arbitrarily
+small $h$. Set $d=k/2$. There are arbitrarily small $h$ with both
+$I<RG$ and $hM^2>d I$. Indeed, $h^d I\to\infty$, so the second
+inequality holds arbitrarily close to zero. If the two never hold
+together near zero, then $(RG-I)'\le0$ wherever $RG-I>0$ there,
+since $k+q/L>d$. By the mean value theorem on the positive set,
+one positive value forces positivity at all smaller $h$, a
+contradiction.
+
+At these common times the middle modes satisfy
+$rn\phi(n)\le2RG$. For fixed $A>0$,
+\[
+  \frac{rAf\,\phi(Af)}{G}\longrightarrow
+        r A^{1+\gamma}P^b .
+\]
+Choosing $A$ large and using eventual monotonicity gives
+$n\le Af$. Thus on $\varepsilon f\le n\le Af$,
+$n^2\le A^2\varepsilon^{-\alpha}f^{2-\alpha}n^\alpha$ for every
+$\alpha>0$. The same low and high estimates as before now imply
+\eqref{eq:fractional-peaks} from $M^2>dI/h\ge dB_0 f^2$.
+\end{proof}
+
+\clearpage
+\subsection{A compensation by the spectral weight}
+
+\begin{proposition}\label{prop:compensated}
+Let $M$ be unbounded and suppose $r>0$ is an admitted radius for any
+real spectral weight $\phi$. Put $y_n=n\max(1,\phi(n))$. Then
+\[
+  \limsup_{h\downarrow0} h\log(1/h)
+    \sum_{n\ge1}\frac{n^2 E_n(T-h)}{y_n\log(\mathrm e+y_n)}\ge4r .
+\]
+If $0<\gamma<1$, $b\in\mathbb R$, $\phi(n)=n^\gamma\log(\mathrm e+n)^b$, and $M(T-h)\asymp f(h)$,
+the series is comparable to $1/(h\log(1/h))$ on a terminal interval.
+\end{proposition}
+\begin{proof}
+Denote the series by $D_\phi$. It converges since $y_n\ge1$.
+Fix $0<z<c<4r$ and $c/2<d<2r$. As $I\to\infty$, the corrected
+modal exponent is at most $dI/(cn)$ at all sufficiently late times.
+Thus modes with $cy_n\ge I$ contribute $O(1)$ to $M^2$, by
+$\sum n^2\exp(d\max(1,\phi(n)))E_n(0)<\infty$.
+For $cy_n<I$ one has $z y_n\log(\mathrm e+y_n)\le I\log I$
+eventually, since $\log(\mathrm e+I/c)=\log I+O(1)$. Hence
+$zM^2\le I\log I\,D_\phi+O(1)$. Put $L=\log(1/h)$.
+For each $0<s<1$ the function $(\log I)/L^s$ tends to infinity,
+by the smooth integral bound. At arbitrarily small $h$ its derivative
+is negative, so $hM^2>sI\log I/L$. Therefore
+$hLD_\phi>zs-o(1)$ along such a sequence. Send $s\uparrow1$ and $z\uparrow4r$.
+
+For the last assertion, $I\asymp hf^2$ and $\log I\asymp L$.
+Hence $zM^2\le I\log I\,D_\phi+O(1)$ gives $D_\phi\gtrsim1/(hL)$.
+The multiplier is bounded by $V(n)=n^{1-\gamma}\log(\mathrm e+n)^{-1-b}$.
+Both $V(x)$ and $x^2/V(x)$ increase eventually, and
+$V(f)\asymp1/(hL)$. Splitting at $f$ therefore gives
+$D_\phi\lesssim V(f)(E+M^2/f^2)\lesssim1/(hL)$.
+\end{proof}

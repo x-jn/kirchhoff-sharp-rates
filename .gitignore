@@ -1,0 +1,14 @@
+.private/
+.lake/
+.codex/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.toc
+build/
+.DS_Store
+.codebase-memory/
+/output/
+/rates-hexagon.zip

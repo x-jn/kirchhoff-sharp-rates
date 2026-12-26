@@ -1,0 +1,345 @@
+\section{Selection of a common sequence of waits}\label{sec:selection}
+
+We now apply the estimates to the fixed points of
+Section~\ref{sec:finite}. We first remove the radial constraints on
+the provisional passive variables. The remaining conditions involve
+angles of products on bounded bands of generations. To select the
+integer counts we must control all possible values of these angles
+for a common prefix of a count list.
+
+\subsection{Passive bounds and removal of the constraints}
+\label{subsec:sel-remove}
+
+We may now use Proposition~\ref{prop:far}. Its recurrence input
+is Lemma~\ref{rec:measured}, obtained from
+Lemmas~\ref{lem:field-drift} and~\ref{rc:pair} and
+\eqref{sel:stationary}. These estimates use only the trial bounds
+and active equations. On any far
+subpath, in either direction, the gain is at most
+$C_K\ee^{\xi H_\ell}$. This is where the quadratic condition
+\eqref{sch:test} replaces the linear sum in \cite[(6.2)]{XuG}.
+The coefficient multiplying the geometric error $a^{-K}H_\ell$
+was fixed on the original compact box. Terms depending on the
+chosen period and inverse constants are absorbed by increasing
+$J$ afterwards.
+
+\paragraph{The products inside a band.}
+We recall the reduction in \cite[Section~6.2, (6.3)--(6.8)]{XuG}
+to specify precisely which angle is tested. Every normalized
+subproduct has norm at most $C_K$. Up to signs the full chronological
+product is, with uniform error $o(1)$, a product of fixed invertible
+flight matrices and the following half matrices. At a hyperbolic
+end the factor has rank one. At an elliptic end it is a fixed
+invertible matrix on the cut side and a rotation in fixed coordinates
+on the mark side, of angle $\sum_s\theta(W_{i,s})$.
+
+Indeed, $\|L-W\|\le C_K\ee^{-\mu d_s}$ by the convergence of
+$L^0$ to $U$. The normalized comparison matrices on a half
+come from
+\[
+ F_W(t)=\cos t\,\Id+\sin t\,\frac{W-\cos\theta(W)\Id}{\sin\theta(W)}
+ \quad\text{or}\quad
+ F_W(t)=\Pi_W+t(\Id-\Pi_W),
+\]
+respectively in the elliptic and hyperbolic cases. Here $\Pi_W$
+is the projection onto the expanding eigenspace along the
+contracting line. In the
+second formula take the sign of the expanding root out of each
+factor and set $t$ equal to the inverse square of its modulus.
+In the first formula use $t=\theta(W)$. The parameters compose
+by addition or multiplication, respectively. For real angles and
+for $0\le t\le1$ in the second case, dependence on $W$ is
+uniformly Lipschitz. Compare each partial product with $F_W$
+at its last matrix and composed parameter. The error of one
+recurrence is bounded by $C_K(\ee^{-\mu d_s}+\|\Delta W\|)$.
+Telescoping on all deep subintervals bounds the maximum product
+norm by $C_K$ plus itself times an arbitrarily small number,
+by the variation bound above. The bounded number of shallow
+steps restores the full estimate. Passing first to long halves,
+then increasing the shallow cutoff, gives the asserted factors
+by the nominal tail limits in \cite[Section~6.2]{XuG}. In particular
+the contracting parameter tends to zero, while the whole elliptic
+rotation is retained at the mark.
+
+If $L_{\rm ch}$ is the chronological transfer, reverse travel
+uses $\op{adj}(L_{\rm ch}/D)=L_{\rm ch}^{-1}/D$, since
+$\det L_{\rm ch}=1$. Adjugation preserves the Euclidean operator
+norm in dimension two. The inner half of every nonempty band is
+hyperbolic in the orientation towards its switch. Its limiting image
+is the line of $e$, using the chronological kernel for reverse
+travel. Hence $\|(\Id-ee^\mt)\mathsf{Q}\|=o(1)$ on these bands, even if
+the limiting product vanishes.
+
+\paragraph{Scalar tests.}
+Write each rank-one factor as a nonzero column times a nonzero
+row. In chronological order, the scalar for a gap pairs the
+earlier column with the later row through the intervening
+invertible matrices. At a common hyperbolic mark the intervening contraction
+is nonzero by the complementary lines. Across a single flight a
+zero would connect the backward decaying line to the forward
+decaying line, contrary to the frequency exclusions. The identification
+of these lines uses the tail dichotomy of \cite[(6.5)]{XuG}.
+In every other gap the elliptic halves occur in complete marks.
+Their adjacent rotations add. At the last such mark $m$, the
+remaining test in fixed elliptic coordinates is
+\begin{equation}\label{sel:test}
+ \frac{|b^\mt\rot(\Phi_{i,m})v|}{|b|\,|v|}\ge \tau_*,
+ \qquad
+ \Phi_{i,m}=\sum_{s\text{ on both halves at }m}\theta(W_{i,s}).
+\end{equation}
+Here $\rot$ is ordinary planar rotation, $b$ is fixed and
+$v$ depends Lipschitz continuously on the earlier angles in that
+gap. Both vectors have lengths uniformly bounded above and below
+by positive constants, by the finite list of invertible factors
+and their inverses. All $2n_m$ returns contribute in forward time,
+also for a band after removal.
+
+Take $0<\tau_*<1/4$ so small that
+$4\tau_*\le|\sin(2q\theta(U))|$ for every nominal elliptic type
+and every integer $1\le q\le W_0$. This uses a finite list of irrational angles
+in units of $\pi$, and is vacuous for the empty list.
+If all tests in a band pass, its model product has norm bounded
+away from zero by the contractions and the exterior invertible
+factors. Since $\|\mathsf{Q}\|\le|\mathsf{Q}^\mt e|+\|(\Id-ee^\mt)\mathsf{Q}\|$,
+the uniform product error and the perpendicular estimate give
+$|\mathsf{Q}^\mt e|\ge 2b_0$ for some fixed $0<b_0<1/2$.
+For an empty band $\mathsf{Q}=\Id$. This chooses the floor in
+\eqref{sel:line} using only the finite model. The preceding bounds
+were uniform over all trial tables satisfying the active equations,
+independently of that floor.
+
+Thus we can fix $K$, then the period and factors, then $\chi$
+and $b_0$, before taking $J$ large. All further lower bounds on
+$J$ are uniform for $R\ge\ee^{4J}$ and precede the choice of
+counts. Even before imposing the tests,
+$|h-e|\le b_0^{-1}o(1)$ on a nonempty band and $h=e$ otherwise.
+Hence $h_\chi=h$ for large $J$. By \eqref{sel:trialpass},
+$D_r/D\le1$, the subproduct bound and the far estimate,
+\[
+ |\widehat Z_r|
+ \le C_K\ee^{\xi H_\ell}|Z_\diamond|
+ \le C_K\ee^{-(4r_*-\xi)H_\ell}=o(R_\ell).
+\]
+Thus both radial modifications are inactive at every capped fixed
+point. We call such a point a clipped solution, retaining only the
+denominator floor in \eqref{sel:line}. All far steps now obey the
+ordinary transfer equation. It remains to secure the tests for
+every switch.
+
+\subsection{Comparison at a fixed prefix}\label{subsec:sel-prefix}
+
+Consider two clipped solutions at the same $J,R$, retaining the
+same test ending at $m$. Their cutoffs may differ. Suppose the
+counts agree strictly before $m$ and write $q=n_m^{(2)}-n_m^{(1)}$.
+We claim, uniformly in both continuations and both solutions,
+\begin{equation}\label{sel:phase}
+ \begin{aligned}
+ \Phi_{i,m}^{(2)}-\Phi_{i,m}^{(1)}&=2q\theta(U_{i,m})+o(1),\\
+ \Phi_{i,h}^{(2)}-\Phi_{i,h}^{(1)}&=o(1)
+ \qquad (h<m\text{ elliptic in the gap}).
+ \end{aligned}
+\end{equation}
+We verify the common-prefix argument of \cite[Lemma~7]{XuG}
+with the present hypotheses. In particular we use the new
+bidirectional far estimate in the comparison of two different
+trajectories.
+
+Put $k=j(m)$ and $b'=4(k+1)$. Both halves at $m$ are present,
+so $0<m<4N$ at either cutoff and both lists reach mark $b'$.
+Use the smaller count at each mark before $b'$ and end on the
+planar incoming half at $b'$ after $\lfloor H_{k+1}/2\rfloor$
+returns from its cut. This leaves a further genuine central return
+in each list. To match a common half of length $n$ to one of
+length $n+r$, index returns from the cut starting at zero. Keep
+indices below $\lfloor n/2\rfloor$ and add $r$ to the rest.
+Match sources of the selected steps, identifying flights directly.
+Thus any intervening extra returns occur after the selected step
+in chronological order, also when the cut indices decrease.
+All skips are in the central third for large $J$, since
+$r\le W_0$. They involve at most four marks, in generations
+$k-1$ or $k$ when present. Each table has at most $8W_0$
+of them. The artificial end and the following step are central
+even when $N=k+1$.
+
+Let $A$ be the maximum unweighted active difference on the
+matched rows, and $B$ the maximum Euclidean passive difference after
+multiplication by $\ee^{-2\xi H_\ell}$. Extend missing slots
+by zero and put $\D=\max(A,B)$. At every matched source
+\[
+ \sum_{i\ {\rm passive}} R_\ell|\Delta Z_i|
+ \le 2B\sum_\ell\ee^{-(r_*-2\xi)H_\ell}=o(1)B .
+\]
+On a matched step in generation $j$, for a common tested label,
+\cite[Lemma~3, (3.5)]{XuG} gives
+\begin{equation}\label{sel:matched}
+ \|\Delta L_{i,s}^{\pm1}\|\le C a^{\ell-j}\D,\qquad
+ \|\Delta Y_s-A_s\Delta u_s\|\le o(1)\D .
+\end{equation}
+Indeed the two matched inputs either use the same nominal step or
+both lie deep on one half. In the latter case the derivative at
+the common nominal step tends to the marked derivative. The
+difference estimate uses equal actual frequencies in the two
+systems on every common label. Its passive feedback term is
+absorbed by $\sum_\ell a^\ell R_\ell^2=o(1)$ and its lift and
+crossing estimates use only the uniform local bounds already proved.
+In particular the error in the second estimate is proportional to
+the joint difference, which can be much smaller than $\eps^2$.
+
+For this comparison call a label old if $\ell+K+3\le k$.
+The active interval and bands of each such label lie strictly
+before $m$, since its future band ends by mark $4(\ell+K+1)$.
+Both cutoffs retain these bands unchanged. They contain
+$O_K(H_\ell)$ steps by \eqref{sel:clock}. Each normalized
+factor and each logarithmic divisor changes by $O_K(\D)$.
+Telescoping between bounded normalized subproducts and summing
+logarithms on the complementary segments gives
+\[
+ \|\Delta \mathsf{Q}_r\|+|\Delta(D_r/D)|+
+ |\Delta\zeta|+|\Delta h|\le C_K H_\ell\D .
+\]
+Here the exponential is Lipschitz on the nonpositive real axis
+and the floor $b_0^2$ is fixed. Projecting the external endpoint
+difference perpendicular to the first solution's line therefore
+costs $O_K(H_\ell R_\ell^4)\D=o(1)\D$ by \eqref{sel:end}.
+For the remaining labels the radii themselves are $o(\delta_k)$
+by \eqref{sel:tail}. This covers all missing labels.
+
+On each skip the active change is $O_K(\delta_k)$ by
+\eqref{sel:stationary} and $\delta_{k-1}=a\delta_k$ if $k>0$.
+Thus the aligned recurrence errors are bounded by
+$C_K\delta_k+o(1)\D$. Internal join differences and the initial
+perpendicular datum vanish. At the artificial end use the next
+return, writing $u,u^+$ for its input and output. The two
+increments are $O_K(\delta_k)$, and \eqref{sel:matched} at
+that source gives $\Delta u^+=A_{\rm end}\Delta u+o(1)\D$
+with the marked derivative. Hyperbolicity bounds
+$(\Id-A_{\rm end})^{-1}$, giving the same estimate for the
+terminal discrepancy as for the recurrence errors. Applying the
+unweighted inverse on the shortened prefix yields
+$A\le C_K\delta_k+o(1)\D$.
+
+Throughout an old band \eqref{sel:trialpass} now gives a difference
+$O_K(\D)$, since $|\Delta\kappa|\le C A$ and
+$H_\ell R_\ell^4$ is bounded. Start at the common outer node
+and follow the exact far transfers to a matched row. Insert
+identities opposite all skips. If $U_t,V_t$ denote the two
+transfer lists in order of travel and $Z_t,Z'_t$ the two
+propagated pairs, then
+\[
+ \Delta Z_{t+1}=U_t\Delta Z_t+(U_t-V_t)Z'_t .
+\]
+Every remaining product of $U_t$'s is a true far subpath upon
+deleting identities, so costs at most $C_K\ee^{\xi H_\ell}$
+even across skips. We have $|Z'_t|\le C R_\ell$.
+Matched differences sum to at most
+$C\sum_j H_j a^{\ell-j}\D\le C J^2a^\ell\D$.
+The skips are in the far future of this old label, each with
+$\|L-\Id\|\le C a^{1+\ell-k}$ by integration. Thus
+\[
+ |\Delta Z_i|
+ \le C_K\ee^{\xi H_\ell}
+ \bigl((1+J^2a^\ell R_\ell)\D+a^{\ell-k}R_\ell\bigr).
+\]
+Multiplication by $\ee^{-2\xi H_\ell}$ makes the coefficient of
+$\D$ uniformly small. For the other term division by $\delta_k$
+leaves at most $C_K\ee^J a^\ell\ee^{-(r_*+\xi)H_\ell}=o(1)$.
+Together with the recent labels this gives
+$B\le o(1)\D+o(\delta_k)$, hence $\D\le C_K\delta_k$.
+
+Finally, at a matched elliptic return in the gap, the nominal
+matrices agree except possibly for shifted indices at $m$.
+There the nominal mismatch is $O_K(\ee^{-\mu H_k/3})$ by
+the depth bound. Smoothness of the angle and \eqref{sel:matched}
+therefore give an error $O_K(\delta_k)$ per matched return.
+There are $O(H_k)$ of them per mark and $H_k\delta_k=o(1)$.
+Each extra return contributes $\theta(U_{i,m})+O_K(\eps)$.
+The two halves contribute with the same sign, giving \eqref{sel:phase}.
+
+\subsection{All witnesses and a common subsequence}
+
+\begin{proposition}[Simultaneous finite selection]\label{prop:finite-selection}
+For every sufficiently large integer $J$ and every integer
+$R\ge\ee^{4J}$ there is an infinite list of counts in
+\eqref{eq:wait} with the following property. For every $N\ge1$
+clipped solutions exist, and each one gives an exact finite
+trajectory of \eqref{sel:modal}. In the auxiliary time each generation
+$j<N$ has duration comparable to $J^2w_j/R$. Every retained
+label satisfies
+\begin{equation}\label{sel:bothways}
+ |Z_i(t')|\le C_K\exp(C_KH_\ell)|Z_i(t)|
+\end{equation}
+for all pairs of times on that trajectory, in either order.
+The constants are independent of $N$.
+\end{proposition}
+
+\begin{proof}
+Consider the entire tree of finite count prefixes. Put the tests
+on the infinite itinerary. A cutoff can delete a chronological
+suffix of a future band. For a retained label its past band is
+complete. Thus every finite test belongs to the original list
+with both halves of each intermediate mark present.
+At most $W_0$ tests end at any one mark $m$, since the tested
+label is passive on its outgoing edge, $|\ell-j(m)|\le K$,
+and each label contributes at most once there.
+
+At an arbitrary prefix strictly before $m$, forbid a candidate
+integer for a given test if there exists \emph{any} permitted
+continuation, cutoff retaining the test and clipped solution
+failing \eqref{sel:test}. Suppose two different integers are
+forbidden, with difference $q>0$. Use their two witnesses in
+\eqref{sel:phase}. The earlier rotations give unit input vectors
+that differ by $o(1)$, and the final row $b^\mt$ is fixed.
+If $x$ is the angle from $b$ to the first rotated input,
+the two failures imply
+\[
+ 4\tau_*\le|\sin(2q\theta(U_{i,m}))|
+ \le |\cos x|+|\cos(x+2q\theta(U_{i,m}))|
+ \le 2\tau_*+o(1).
+\]
+This is impossible uniformly for large $J$. Hence each test
+forbids at most one integer. Of the $W_0+1$ successors at least
+one survives at every prefix. One may choose any surviving
+successor recursively. The protection at $m$ holds on the whole
+subtree below that choice, even if later counts vary arbitrarily.
+The same argument works on any tree of admissible prefixes with
+more available successors at each node than tests ending there.
+For the full tree this is the argument of
+\cite[Proposition~8]{XuG}. Multiple fixed points with identical
+counts are allowed throughout.
+
+For the selected list every retained test passes at every clipped
+solution. Thus $|\mathsf{Q}^\mt e|\ge2b_0$, so $e^\mt \mathsf{Q}\zeta=1$ and
+$\mathsf{Q}\zeta=h$. Formula \eqref{sel:trialpass} now continues exactly
+to $Z_\diamond$. All stored equations agree, and at each join
+the omitted velocity is the same positive root of the energy
+equation on both sides. Returning to the auxiliary time variable gives the
+same autonomous system with frequencies $\lambda_i$ on every
+arc. Uniqueness joins these arcs.
+
+The duration follows from the upper and lower step bounds and
+\eqref{sel:clock}. For \eqref{sel:bothways} use the two far
+estimates outside $|j-\ell|\le K$. Within this range there are
+at most $C_KH_\ell$ steps by \eqref{sel:clock}. Each has bounded
+gain in either direction, including partial steps, by the local
+energy estimate for a test oscillator. This applies also to a
+label while it is active, since its equation in the actual
+coefficient is linear.
+\end{proof}
+
+\paragraph{The diagonal choice.}
+Keep $J,R$, the infinite frequencies and the selected list fixed.
+Choose one trajectory for each cutoff. Extend absent labels by zero
+and extend the trajectories constantly past their endpoints to a
+common compact time interval, available by $\sum_jw_j<\infty$.
+Energy bounds the pairs uniformly and bounds the Lipschitz
+constant of each fixed pair by $C\lambda_i$.
+By compactness of bounded duration intervals and Arzel\`a--Ascoli,
+one diagonal subsequence gives convergence of every fixed step
+duration and uniform convergence of each fixed pair. Since counts
+are fixed, every fixed generation duration converges as well.
+The endpoint times converge to the sum of the limiting durations
+by the summable majorant. Consequently the terminal pairs, the
+bounds on passive entries and \eqref{sel:bothways} can be used on
+this same subsequence in Section~\ref{sec:limit}. The terminal
+estimate and the preterminal orbit thus come from the same finite
+solutions.
